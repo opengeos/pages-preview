@@ -5766,17 +5766,7 @@ If None, auto-selects the best available device
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>geoai/segment.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 752</span>
-<span class="normal"> 753</span>
-<span class="normal"> 754</span>
-<span class="normal"> 755</span>
-<span class="normal"> 756</span>
-<span class="normal"> 757</span>
-<span class="normal"> 758</span>
-<span class="normal"> 759</span>
-<span class="normal"> 760</span>
-<span class="normal"> 761</span>
-<span class="normal"> 762</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 762</span>
 <span class="normal"> 763</span>
 <span class="normal"> 764</span>
 <span class="normal"> 765</span>
@@ -6082,7 +6072,17 @@ If None, auto-selects the best available device
 <span class="normal">1065</span>
 <span class="normal">1066</span>
 <span class="normal">1067</span>
-<span class="normal">1068</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">CLIPSegmentation</span><span class="p">:</span>
+<span class="normal">1068</span>
+<span class="normal">1069</span>
+<span class="normal">1070</span>
+<span class="normal">1071</span>
+<span class="normal">1072</span>
+<span class="normal">1073</span>
+<span class="normal">1074</span>
+<span class="normal">1075</span>
+<span class="normal">1076</span>
+<span class="normal">1077</span>
+<span class="normal">1078</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">CLIPSegmentation</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class for segmenting high-resolution satellite imagery using text prompts with CLIP-based models.</span>
 
@@ -6512,17 +6512,7 @@ If None, auto-selects the best available device
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/segment.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">775</span>
-<span class="normal">776</span>
-<span class="normal">777</span>
-<span class="normal">778</span>
-<span class="normal">779</span>
-<span class="normal">780</span>
-<span class="normal">781</span>
-<span class="normal">782</span>
-<span class="normal">783</span>
-<span class="normal">784</span>
-<span class="normal">785</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">785</span>
 <span class="normal">786</span>
 <span class="normal">787</span>
 <span class="normal">788</span>
@@ -6545,7 +6535,17 @@ If None, auto-selects the best available device
 <span class="normal">805</span>
 <span class="normal">806</span>
 <span class="normal">807</span>
-<span class="normal">808</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<span class="normal">808</span>
+<span class="normal">809</span>
+<span class="normal">810</span>
+<span class="normal">811</span>
+<span class="normal">812</span>
+<span class="normal">813</span>
+<span class="normal">814</span>
+<span class="normal">815</span>
+<span class="normal">816</span>
+<span class="normal">817</span>
+<span class="normal">818</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"CIDAS/clipseg-rd64-refined"</span><span class="p">,</span>
     <span class="n">device</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -6722,17 +6722,7 @@ If None, auto-selects the best available device
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/segment.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 810</span>
-<span class="normal"> 811</span>
-<span class="normal"> 812</span>
-<span class="normal"> 813</span>
-<span class="normal"> 814</span>
-<span class="normal"> 815</span>
-<span class="normal"> 816</span>
-<span class="normal"> 817</span>
-<span class="normal"> 818</span>
-<span class="normal"> 819</span>
-<span class="normal"> 820</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 820</span>
 <span class="normal"> 821</span>
 <span class="normal"> 822</span>
 <span class="normal"> 823</span>
@@ -6937,7 +6927,17 @@ If None, auto-selects the best available device
 <span class="normal">1022</span>
 <span class="normal">1023</span>
 <span class="normal">1024</span>
-<span class="normal">1025</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_image</span><span class="p">(</span>
+<span class="normal">1025</span>
+<span class="normal">1026</span>
+<span class="normal">1027</span>
+<span class="normal">1028</span>
+<span class="normal">1029</span>
+<span class="normal">1030</span>
+<span class="normal">1031</span>
+<span class="normal">1032</span>
+<span class="normal">1033</span>
+<span class="normal">1034</span>
+<span class="normal">1035</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_image</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">input_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -7309,17 +7309,7 @@ If None, auto-selects the best available device
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/segment.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1027</span>
-<span class="normal">1028</span>
-<span class="normal">1029</span>
-<span class="normal">1030</span>
-<span class="normal">1031</span>
-<span class="normal">1032</span>
-<span class="normal">1033</span>
-<span class="normal">1034</span>
-<span class="normal">1035</span>
-<span class="normal">1036</span>
-<span class="normal">1037</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1037</span>
 <span class="normal">1038</span>
 <span class="normal">1039</span>
 <span class="normal">1040</span>
@@ -7350,7 +7340,17 @@ If None, auto-selects the best available device
 <span class="normal">1065</span>
 <span class="normal">1066</span>
 <span class="normal">1067</span>
-<span class="normal">1068</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_image_batch</span><span class="p">(</span>
+<span class="normal">1068</span>
+<span class="normal">1069</span>
+<span class="normal">1070</span>
+<span class="normal">1071</span>
+<span class="normal">1072</span>
+<span class="normal">1073</span>
+<span class="normal">1074</span>
+<span class="normal">1075</span>
+<span class="normal">1076</span>
+<span class="normal">1077</span>
+<span class="normal">1078</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_image_batch</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">input_paths</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -8431,7 +8431,17 @@ and handles proper georeferencing in the outputs.</p>
 <span class="normal">746</span>
 <span class="normal">747</span>
 <span class="normal">748</span>
-<span class="normal">749</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">GroundedSAM</span><span class="p">:</span>
+<span class="normal">749</span>
+<span class="normal">750</span>
+<span class="normal">751</span>
+<span class="normal">752</span>
+<span class="normal">753</span>
+<span class="normal">754</span>
+<span class="normal">755</span>
+<span class="normal">756</span>
+<span class="normal">757</span>
+<span class="normal">758</span>
+<span class="normal">759</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">GroundedSAM</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class for segmenting remote sensing imagery using text prompts with Grounding DINO + SAM.</span>
 
@@ -8506,9 +8516,11 @@ and handles proper georeferencing in the outputs.</p>
         <span class="p">)</span>
 
         <span class="c1"># Load SAM</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">segmentator</span> <span class="o">=</span> <span class="n">AutoModelForMaskGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">segmenter_id</span>
-        <span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">segmentator</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">AutoModelForMaskGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">segmenter_id</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+            <span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+        <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">processor</span> <span class="o">=</span> <span class="n">AutoProcessor</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">segmenter_id</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">image</span><span class="p">:</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">,</span> <span class="n">labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="n">DetectionResult</span><span class="p">]:</span>
@@ -8773,7 +8785,8 @@ and handles proper georeferencing in the outputs.</p>
             <span class="n">images</span><span class="o">=</span><span class="n">image</span><span class="p">,</span> <span class="n">input_boxes</span><span class="o">=</span><span class="n">boxes</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span>
         <span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
 
-        <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">segmentator</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">outputs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">segmentator</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
         <span class="n">masks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">processor</span><span class="o">.</span><span class="n">post_process_masks</span><span class="p">(</span>
             <span class="n">masks</span><span class="o">=</span><span class="n">outputs</span><span class="o">.</span><span class="n">pred_masks</span><span class="p">,</span>
             <span class="n">original_sizes</span><span class="o">=</span><span class="n">inputs</span><span class="o">.</span><span class="n">original_sizes</span><span class="p">,</span>
@@ -8900,13 +8913,19 @@ and handles proper georeferencing in the outputs.</p>
                                 <span class="p">)</span>
                                 <span class="k">continue</span>
 
-                            <span class="c1"># Normalize to 0-255 range if needed</span>
-                            <span class="k">if</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                                <span class="n">rgb_tile</span> <span class="o">=</span> <span class="p">(</span>
-                                    <span class="p">(</span><span class="n">rgb_tile</span> <span class="o">-</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
-                                    <span class="o">/</span> <span class="p">(</span><span class="n">rgb_tile</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
-                                    <span class="o">*</span> <span class="mi">255</span>
-                                <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+                            <span class="c1"># Normalize to 0-255 range safely (handling constant/float tiles)</span>
+                            <span class="k">if</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">:</span>
+                                <span class="n">tile_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
+                                    <span class="n">rgb_tile</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span>
+                                <span class="p">)</span>
+                                <span class="n">lo</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tile_f</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+                                <span class="n">hi</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tile_f</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+                                <span class="k">if</span> <span class="n">hi</span> <span class="o">&gt;</span> <span class="n">lo</span><span class="p">:</span>
+                                    <span class="n">rgb_tile</span> <span class="o">=</span> <span class="p">((</span><span class="n">tile_f</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">*</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span>
+                                        <span class="n">np</span><span class="o">.</span><span class="n">uint8</span>
+                                    <span class="p">)</span>
+                                <span class="k">else</span><span class="p">:</span>
+                                    <span class="n">rgb_tile</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">rgb_tile</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
 
                             <span class="c1"># Convert to PIL Image</span>
                             <span class="n">pil_image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">(</span><span class="n">rgb_tile</span><span class="p">)</span>
@@ -9083,8 +9102,9 @@ and handles proper georeferencing in the outputs.</p>
             <span class="n">result_files</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"segmentation"</span><span class="p">:</span> <span class="n">output_path</span><span class="p">}</span>
 
             <span class="c1"># Export bounding boxes if requested</span>
+            <span class="n">output_stem</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">output_path</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">export_boxes</span> <span class="ow">and</span> <span class="n">all_boxes</span><span class="p">:</span>
-                <span class="n">boxes_path</span> <span class="o">=</span> <span class="n">output_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".tif"</span><span class="p">,</span> <span class="s2">"_boxes.geojson"</span><span class="p">)</span>
+                <span class="n">boxes_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_stem</span><span class="si">}</span><span class="s2">_boxes.geojson"</span>
                 <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">all_boxes</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">crs</span><span class="p">)</span>
                 <span class="n">gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">boxes_path</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">"GeoJSON"</span><span class="p">)</span>
                 <span class="n">result_files</span><span class="p">[</span><span class="s2">"boxes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">boxes_path</span>
@@ -9094,7 +9114,7 @@ and handles proper georeferencing in the outputs.</p>
 
             <span class="c1"># Export instance polygons if requested</span>
             <span class="k">if</span> <span class="n">export_polygons</span> <span class="ow">and</span> <span class="n">all_polygons</span><span class="p">:</span>
-                <span class="n">polygons_path</span> <span class="o">=</span> <span class="n">output_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".tif"</span><span class="p">,</span> <span class="s2">"_polygons.geojson"</span><span class="p">)</span>
+                <span class="n">polygons_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_stem</span><span class="si">}</span><span class="s2">_polygons.geojson"</span>
                 <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">all_polygons</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">crs</span><span class="p">)</span>
                 <span class="n">gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">polygons_path</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">"GeoJSON"</span><span class="p">)</span>
                 <span class="n">result_files</span><span class="p">[</span><span class="s2">"polygons"</span><span class="p">]</span> <span class="o">=</span> <span class="n">polygons_path</span>
@@ -9543,10 +9563,7 @@ and handles proper georeferencing in the outputs.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/segment.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">428</span>
-<span class="normal">429</span>
-<span class="normal">430</span>
-<span class="normal">431</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">431</span>
 <span class="normal">432</span>
 <span class="normal">433</span>
 <span class="normal">434</span>
@@ -9864,7 +9881,17 @@ and handles proper georeferencing in the outputs.</p>
 <span class="normal">746</span>
 <span class="normal">747</span>
 <span class="normal">748</span>
-<span class="normal">749</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_image</span><span class="p">(</span>
+<span class="normal">749</span>
+<span class="normal">750</span>
+<span class="normal">751</span>
+<span class="normal">752</span>
+<span class="normal">753</span>
+<span class="normal">754</span>
+<span class="normal">755</span>
+<span class="normal">756</span>
+<span class="normal">757</span>
+<span class="normal">758</span>
+<span class="normal">759</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">segment_image</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">input_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -9977,13 +10004,19 @@ and handles proper georeferencing in the outputs.</p>
                             <span class="p">)</span>
                             <span class="k">continue</span>
 
-                        <span class="c1"># Normalize to 0-255 range if needed</span>
-                        <span class="k">if</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                            <span class="n">rgb_tile</span> <span class="o">=</span> <span class="p">(</span>
-                                <span class="p">(</span><span class="n">rgb_tile</span> <span class="o">-</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
-                                <span class="o">/</span> <span class="p">(</span><span class="n">rgb_tile</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
-                                <span class="o">*</span> <span class="mi">255</span>
-                            <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
+                        <span class="c1"># Normalize to 0-255 range safely (handling constant/float tiles)</span>
+                        <span class="k">if</span> <span class="n">rgb_tile</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">:</span>
+                            <span class="n">tile_f</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
+                                <span class="n">rgb_tile</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">),</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span>
+                            <span class="p">)</span>
+                            <span class="n">lo</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tile_f</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+                            <span class="n">hi</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tile_f</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
+                            <span class="k">if</span> <span class="n">hi</span> <span class="o">&gt;</span> <span class="n">lo</span><span class="p">:</span>
+                                <span class="n">rgb_tile</span> <span class="o">=</span> <span class="p">((</span><span class="n">tile_f</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">*</span> <span class="mi">255</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span>
+                                    <span class="n">np</span><span class="o">.</span><span class="n">uint8</span>
+                                <span class="p">)</span>
+                            <span class="k">else</span><span class="p">:</span>
+                                <span class="n">rgb_tile</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">rgb_tile</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>
 
                         <span class="c1"># Convert to PIL Image</span>
                         <span class="n">pil_image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">fromarray</span><span class="p">(</span><span class="n">rgb_tile</span><span class="p">)</span>
@@ -10160,8 +10193,9 @@ and handles proper georeferencing in the outputs.</p>
         <span class="n">result_files</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"segmentation"</span><span class="p">:</span> <span class="n">output_path</span><span class="p">}</span>
 
         <span class="c1"># Export bounding boxes if requested</span>
+        <span class="n">output_stem</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">output_path</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">if</span> <span class="n">export_boxes</span> <span class="ow">and</span> <span class="n">all_boxes</span><span class="p">:</span>
-            <span class="n">boxes_path</span> <span class="o">=</span> <span class="n">output_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".tif"</span><span class="p">,</span> <span class="s2">"_boxes.geojson"</span><span class="p">)</span>
+            <span class="n">boxes_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_stem</span><span class="si">}</span><span class="s2">_boxes.geojson"</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">all_boxes</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">crs</span><span class="p">)</span>
             <span class="n">gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">boxes_path</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">"GeoJSON"</span><span class="p">)</span>
             <span class="n">result_files</span><span class="p">[</span><span class="s2">"boxes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">boxes_path</span>
@@ -10171,7 +10205,7 @@ and handles proper georeferencing in the outputs.</p>
 
         <span class="c1"># Export instance polygons if requested</span>
         <span class="k">if</span> <span class="n">export_polygons</span> <span class="ow">and</span> <span class="n">all_polygons</span><span class="p">:</span>
-            <span class="n">polygons_path</span> <span class="o">=</span> <span class="n">output_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">".tif"</span><span class="p">,</span> <span class="s2">"_polygons.geojson"</span><span class="p">)</span>
+            <span class="n">polygons_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">output_stem</span><span class="si">}</span><span class="s2">_polygons.geojson"</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">all_polygons</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">crs</span><span class="p">)</span>
             <span class="n">gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">polygons_path</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="s2">"GeoJSON"</span><span class="p">)</span>
             <span class="n">result_files</span><span class="p">[</span><span class="s2">"polygons"</span><span class="p">]</span> <span class="o">=</span> <span class="n">polygons_path</span>

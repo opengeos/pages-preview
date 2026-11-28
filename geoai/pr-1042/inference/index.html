@@ -6961,7 +6961,8 @@ predict_geotiff(
 <span class="normal">625</span>
 <span class="normal">626</span>
 <span class="normal">627</span>
-<span class="normal">628</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_geotiff</span><span class="p">(</span>
+<span class="normal">628</span>
+<span class="normal">629</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_geotiff</span><span class="p">(</span>
     <span class="n">model</span><span class="p">:</span> <span class="s2">"torch.nn.Module"</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -7235,6 +7236,7 @@ predict_geotiff(
         <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="n">out_count</span> <span class="o">=</span> <span class="n">output_array</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">output_array</span><span class="o">.</span><span class="n">ndim</span> <span class="o">==</span> <span class="mi">3</span> <span class="k">else</span> <span class="mi">1</span>
+    <span class="n">profile</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"photometric"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
     <span class="n">profile</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
         <span class="n">count</span><span class="o">=</span><span class="n">out_count</span><span class="p">,</span>
         <span class="n">dtype</span><span class="o">=</span><span class="n">output_dtype</span><span class="p">,</span>
@@ -7625,8 +7627,7 @@ with a correspondingly updated affine transform (pixel sizes divided by
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">631</span>
-<span class="normal">632</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">632</span>
 <span class="normal">633</span>
 <span class="normal">634</span>
 <span class="normal">635</span>
@@ -7911,7 +7912,8 @@ with a correspondingly updated affine transform (pixel sizes divided by
 <span class="normal">914</span>
 <span class="normal">915</span>
 <span class="normal">916</span>
-<span class="normal">917</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_geotiff_superres</span><span class="p">(</span>
+<span class="normal">917</span>
+<span class="normal">918</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_geotiff_superres</span><span class="p">(</span>
     <span class="n">model</span><span class="p">:</span> <span class="s2">"torch.nn.Module"</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>

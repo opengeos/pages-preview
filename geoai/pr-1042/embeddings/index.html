@@ -6245,7 +6245,7 @@ similarity = geoai.compare_embeddings(emb_2020, emb_2024)</p>
 
 
 <h2 id="geoai.embeddings.download_google_satellite_embedding" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">download_google_satellite_embedding</span><span class="p">(</span><span class="n">bbox</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bands</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mf">10.0</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s1">'EPSG:4326'</span><span class="p">,</span> <span class="n">dequantize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">download_google_satellite_embedding</span><span class="p">(</span><span class="n">bbox</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="s1">'.'</span><span class="p">,</span> <span class="n">years</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">bands</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="s1">'EPSG:4326'</span><span class="p">,</span> <span class="n">dequantize</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></code>
 
 <a href="#geoai.embeddings.download_google_satellite_embedding" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -6347,7 +6347,7 @@ If <code>None</code>, all 64 bands (A00-A63) are downloaded.</p>
                 <code>resolution</code>
             </td>
             <td>
-                  <code><span title="float">float</span></code>
+                  <code><span title="typing.Optional">Optional</span>[<span title="float">float</span>]</code>
             </td>
             <td>
               <div class="doc-md-description">
@@ -6356,7 +6356,7 @@ If <code>None</code>, all 64 bands (A00-A63) are downloaded.</p>
               </div>
             </td>
             <td>
-                  <code>10.0</code>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -6820,12 +6820,20 @@ print(files)</p>
 <span class="normal">1538</span>
 <span class="normal">1539</span>
 <span class="normal">1540</span>
-<span class="normal">1541</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_google_satellite_embedding</span><span class="p">(</span>
+<span class="normal">1541</span>
+<span class="normal">1542</span>
+<span class="normal">1543</span>
+<span class="normal">1544</span>
+<span class="normal">1545</span>
+<span class="normal">1546</span>
+<span class="normal">1547</span>
+<span class="normal">1548</span>
+<span class="normal">1549</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_google_satellite_embedding</span><span class="p">(</span>
     <span class="n">bbox</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
     <span class="n">years</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">bands</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">resolution</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">10.0</span><span class="p">,</span>
+    <span class="n">resolution</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">crs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"EPSG:4326"</span><span class="p">,</span>
     <span class="n">dequantize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">overwrite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -7099,24 +7107,32 @@ print(files)</p>
 
         <span class="c1"># --- Reproject to target CRS if needed ---</span>
         <span class="k">if</span> <span class="n">crs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">merge_crs</span><span class="p">)</span> <span class="o">!=</span> <span class="n">crs</span><span class="p">:</span>
+            <span class="n">transform_kwargs</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+            <span class="k">if</span> <span class="n">resolution</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">transform_kwargs</span><span class="p">[</span><span class="s2">"resolution"</span><span class="p">]</span> <span class="o">=</span> <span class="n">resolution</span>
             <span class="n">dst_transform</span><span class="p">,</span> <span class="n">dst_width</span><span class="p">,</span> <span class="n">dst_height</span> <span class="o">=</span> <span class="n">calculate_default_transform</span><span class="p">(</span>
                 <span class="n">merge_crs</span><span class="p">,</span>
                 <span class="n">crs</span><span class="p">,</span>
                 <span class="n">mosaic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span>
                 <span class="n">mosaic</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
                 <span class="o">*</span><span class="n">mosaic_bounds</span><span class="p">,</span>
-                <span class="n">resolution</span><span class="o">=</span><span class="n">resolution</span><span class="p">,</span>
+                <span class="o">**</span><span class="n">transform_kwargs</span><span class="p">,</span>
             <span class="p">)</span>
 
-            <span class="n">dst_mosaic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="n">out_bands</span><span class="p">,</span> <span class="n">dst_height</span><span class="p">,</span> <span class="n">dst_width</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">out_dtype</span><span class="p">)</span>
+            <span class="n">fill_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span> <span class="k">if</span> <span class="n">dequantize</span> <span class="k">else</span> <span class="o">-</span><span class="mi">128</span>
+            <span class="n">dst_mosaic</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span>
+                <span class="p">(</span><span class="n">out_bands</span><span class="p">,</span> <span class="n">dst_height</span><span class="p">,</span> <span class="n">dst_width</span><span class="p">),</span> <span class="n">fill_value</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">out_dtype</span>
+            <span class="p">)</span>
 
             <span class="n">reproject</span><span class="p">(</span>
                 <span class="n">source</span><span class="o">=</span><span class="n">mosaic</span><span class="p">,</span>
                 <span class="n">destination</span><span class="o">=</span><span class="n">dst_mosaic</span><span class="p">,</span>
                 <span class="n">src_transform</span><span class="o">=</span><span class="n">mosaic_transform</span><span class="p">,</span>
                 <span class="n">src_crs</span><span class="o">=</span><span class="n">merge_crs</span><span class="p">,</span>
+                <span class="n">src_nodata</span><span class="o">=</span><span class="n">fill_value</span><span class="p">,</span>
                 <span class="n">dst_transform</span><span class="o">=</span><span class="n">dst_transform</span><span class="p">,</span>
                 <span class="n">dst_crs</span><span class="o">=</span><span class="n">crs</span><span class="p">,</span>
+                <span class="n">dst_nodata</span><span class="o">=</span><span class="n">fill_value</span><span class="p">,</span>
                 <span class="n">resampling</span><span class="o">=</span><span class="n">Resampling</span><span class="o">.</span><span class="n">nearest</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">mosaic</span> <span class="o">=</span> <span class="n">dst_mosaic</span>
