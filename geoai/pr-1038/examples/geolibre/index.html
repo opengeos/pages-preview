@@ -14,15 +14,15 @@
         <meta name="author" content="opengeos">
       
       
-        <link rel="canonical" href="https://opengeoai.org/examples/visualization/">
+        <link rel="canonical" href="https://opengeoai.org/examples/geolibre/">
       
       
       
       
-        <link rel="prev" href="../view_metadata/">
+        <link rel="prev" href="../foundation_models/">
       
       
-        <link rel="next" href="../water_detection/">
+        <link rel="next" href="../geometric_properties/">
       
       
         
@@ -33,7 +33,7 @@
     
     
       
-        <title>visualization - GeoAI</title>
+        <title>geolibre - GeoAI</title>
       
     
     
@@ -123,7 +123,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              visualization
+              geolibre
             
           </span>
         </div>
@@ -1457,6 +1457,218 @@
   
 
       </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  geolibre
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  geolibre
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#visualize-vector-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Visualize vector data
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualize-raster-data-cog-with-a-legend" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Visualize raster data (COG) with a legend
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay-choropleth-vector-footprints-on-aerial-imagery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overlay choropleth vector footprints on aerial imagery
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#create-split-panel-comparison-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Create split-panel comparison maps
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Create split-panel comparison maps">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compare-a-raster-layer-with-the-basemap" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Compare a raster layer with the basemap
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-segmentation-masks-with-aerial-imagery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Compare segmentation masks with aerial imagery
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compare-vector-polygons-with-aerial-imagery-horizontal-swipe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Compare vector polygons with aerial imagery (horizontal swipe)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#change-ui-chrome-after-the-map-is-shown" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Change UI chrome after the map is shown
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-defaults-with-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set defaults with environment variables
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switch-rendering-engines-and-linked-multi-pane-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Switch rendering engines and linked multi-pane views
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#visualize-local-geoai-raster-and-vector-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Visualize local GeoAI raster and vector files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-to-html-and-save-a-geolibre-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Export to HTML and save a GeoLibre project
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -3023,235 +3235,6 @@
   
 
       </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  visualization
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="././" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  visualization
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-
-<nav class="md-nav md-nav--secondary" aria-label="On this page">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#visualize-remote-raster-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Visualize remote raster data
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#visualize-vector-data-interactively" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Visualize vector data interactively
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#create-split-panel-comparison-maps" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Create split-panel comparison maps
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Create split-panel comparison maps">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#compare-two-basemaps" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Compare two basemaps
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#compare-a-raster-mask-with-aerial-imagery" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Compare a raster mask with aerial imagery
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#compare-vector-polygons-with-aerial-imagery" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Compare vector polygons with aerial imagery
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#combine-multiple-layers-with-geoaileafmap" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Combine multiple layers with <code>geoai.LeafMap</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2d-and-3d-visualization-with-geoaimap-maplibre" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        2D and 3D visualization with <code>geoai.Map</code> (MapLibre)
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#visualize-local-raster-and-vector-files" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Visualize local raster and vector files
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Visualize local raster and vector files">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#interactive-map-of-a-local-geotiff" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Interactive map of a local GeoTIFF
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#quick-static-raster-preview-with-geoaiview_image" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Quick static raster preview with <code>geoai.view_image</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#static-vector-overlay-and-choropleth-with-geoaiview_vector" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Static vector overlay and choropleth with <code>geoai.view_vector</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#side-by-side-image-and-vector-overlay-with-geoaidisplay_image_with_vector" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Side-by-side image and vector overlay with <code>geoai.display_image_with_vector</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -5305,10 +5288,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#visualize-remote-raster-data" class="md-nav__link">
+  <a href="#visualize-vector-data" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Visualize remote raster data
+        Visualize vector data
       </span>
     </span>
   </a>
@@ -5316,10 +5299,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#visualize-vector-data-interactively" class="md-nav__link">
+  <a href="#visualize-raster-data-cog-with-a-legend" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Visualize vector data interactively
+        Visualize raster data (COG) with a legend
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#overlay-choropleth-vector-footprints-on-aerial-imagery" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Overlay choropleth vector footprints on aerial imagery
       </span>
     </span>
   </a>
@@ -5339,10 +5333,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#compare-two-basemaps" class="md-nav__link">
+  <a href="#compare-a-raster-layer-with-the-basemap" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Compare two basemaps
+        Compare a raster layer with the basemap
       </span>
     </span>
   </a>
@@ -5350,10 +5344,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#compare-a-raster-mask-with-aerial-imagery" class="md-nav__link">
+  <a href="#compare-segmentation-masks-with-aerial-imagery" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Compare a raster mask with aerial imagery
+        Compare segmentation masks with aerial imagery
       </span>
     </span>
   </a>
@@ -5361,10 +5355,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#compare-vector-polygons-with-aerial-imagery" class="md-nav__link">
+  <a href="#compare-vector-polygons-with-aerial-imagery-horizontal-swipe" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Compare vector polygons with aerial imagery
+        Compare vector polygons with aerial imagery (horizontal swipe)
       </span>
     </span>
   </a>
@@ -5377,10 +5371,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#combine-multiple-layers-with-geoaileafmap" class="md-nav__link">
+  <a href="#change-ui-chrome-after-the-map-is-shown" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Combine multiple layers with <code>geoai.LeafMap</code>
+        Change UI chrome after the map is shown
       </span>
     </span>
   </a>
@@ -5388,10 +5382,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2d-and-3d-visualization-with-geoaimap-maplibre" class="md-nav__link">
+  <a href="#set-defaults-with-environment-variables" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        2D and 3D visualization with <code>geoai.Map</code> (MapLibre)
+        Set defaults with environment variables
       </span>
     </span>
   </a>
@@ -5399,63 +5393,35 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#visualize-local-raster-and-vector-files" class="md-nav__link">
+  <a href="#switch-rendering-engines-and-linked-multi-pane-views" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Visualize local raster and vector files
-      </span>
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Visualize local raster and vector files">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#interactive-map-of-a-local-geotiff" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Interactive map of a local GeoTIFF
+        Switch rendering engines and linked multi-pane views
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#quick-static-raster-preview-with-geoaiview_image" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#visualize-local-geoai-raster-and-vector-files" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Quick static raster preview with <code>geoai.view_image</code>
+        Visualize local GeoAI raster and vector files
       </span>
     </span>
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
-  <a href="#static-vector-overlay-and-choropleth-with-geoaiview_vector" class="md-nav__link">
+      
+        <li class="md-nav__item">
+  <a href="#export-to-html-and-save-a-geolibre-project" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Static vector overlay and choropleth with <code>geoai.view_vector</code>
+        Export to HTML and save a GeoLibre project
       </span>
     </span>
   </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#side-by-side-image-and-vector-overlay-with-geoaidisplay_image_with_vector" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Side-by-side image and vector overlay with <code>geoai.display_image_with_vector</code>
-      </span>
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -5532,7 +5498,7 @@
     
   
   
-    <a href="https://github.com/opengeos/geoai/edit/main/docs/examples/visualization.ipynb" title="Edit this page" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/opengeos/geoai/edit/main/docs/examples/geolibre.ipynb" title="Edit this page" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-pen" viewBox="0 0 24 24"><path d="M12.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v9.34"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10.378 12.622a1 1 0 0 1 3 3.003L8.36 20.637a2 2 0 0 1-.854.506l-2.867.837a.5.5 0 0 1-.62-.62l.836-2.869a2 2 0 0 1 .506-.853z"/></svg>
     </a>
@@ -5540,72 +5506,73 @@
   
 
 
-<p><a href="https://colab.research.google.com/github/opengeos/geoai/blob/main/docs/examples/visualization.ipynb"><img alt="image" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
-<h1 id="visualize-vector-and-raster-data-with-geoai">Visualize Vector and Raster Data with GeoAI<a class="headerlink" href="#visualize-vector-and-raster-data-with-geoai" title="Permanent link">&para;</a></h1>
-<p><a href="../visualization.ipynb"><img alt="Jupyter Notebook" src="https://img.shields.io/badge/Open-Jupyter%20Notebook-orange?logo=jupyter" /></a></p>
-<p>GeoAI provides high-level helpers and interactive map classes for inspecting rasters, vector layers, and side-by-side comparisons in Jupyter notebooks.</p>
+<p><a href="https://colab.research.google.com/github/opengeos/geoai/blob/main/docs/examples/geolibre.ipynb"><img alt="image" src="https://colab.research.google.com/assets/colab-badge.svg" /></a></p>
+<h1 id="visualize-vector-and-raster-data-with-geolibre">Visualize Vector and Raster Data with GeoLibre<a class="headerlink" href="#visualize-vector-and-raster-data-with-geolibre" title="Permanent link">&para;</a></h1>
+<p><a href="../geolibre.ipynb"><img alt="Jupyter Notebook" src="https://img.shields.io/badge/Open-Jupyter%20Notebook-orange?logo=jupyter" /></a></p>
+<p><code>geolibre.Map</code> embeds the interactive <a href="https://geolibre.app">GeoLibre</a> GIS app directly inside a Jupyter notebook cell, making it easy to inspect vector layers, Cloud Optimized GeoTIFFs (COGs), local GeoAI outputs, and swipe (split-map) comparisons.</p>
 <table>
 <thead>
 <tr>
-<th>Function / Class</th>
-<th>Purpose</th>
-<th>Output</th>
+<th>Feature</th>
+<th>Method / Argument</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>geoai.view_raster</code></td>
-<td>Display a local GeoTIFF or remote Cloud Optimized GeoTIFF (COG)</td>
-<td>Interactive map (<code>folium</code> or <code>ipyleaflet</code>)</td>
+<td>Vector layers</td>
+<td><code>add_vector</code>, <code>add_geojson</code>, <code>add_choropleth</code></td>
+<td>Stream remote vector URLs or display local files and GeoDataFrames</td>
 </tr>
 <tr>
-<td><code>geoai.view_vector_interactive</code></td>
-<td>Display vector data with attribute styling and optional raster backdrop</td>
-<td>Interactive map (<code>folium</code>)</td>
+<td>Raster layers</td>
+<td><code>add_raster</code>, <code>add_cog</code></td>
+<td>Stream remote COGs or display local GeoTIFFs and xarray rasters</td>
 </tr>
 <tr>
-<td><code>geoai.create_split_map</code></td>
-<td>Compare two basemaps, rasters, or vector and raster layers with a swipe slider</td>
-<td>Interactive split map (<code>ipyleaflet</code>)</td>
+<td>Split map</td>
+<td><code>split_map</code></td>
+<td>Interactive vertical or horizontal swipe slider between layer sets</td>
 </tr>
 <tr>
-<td><code>geoai.LeafMap</code></td>
-<td>Compose custom multi-layer maps, basemaps, and legends</td>
-<td>Interactive map (<code>ipyleaflet</code>)</td>
+<td>Legends</td>
+<td><code>add_legend</code></td>
+<td>Built-in presets (such as <code>nlcd</code>, <code>esa_worldcover</code>) or custom mappings</td>
 </tr>
 <tr>
-<td><code>geoai.Map</code></td>
-<td>Render 2D and 3D globe maps with GPU-accelerated vector and COG layers</td>
-<td>Interactive map (<code>MapLibre GL JS</code>)</td>
+<td>UI chrome</td>
+<td><code>toolbar</code>, <code>layer_panel</code>, <code>style_panel</code>, <code>status_bar</code></td>
+<td>Show or hide individual UI panels via arguments, traits, or <code>GEOLIBRE_*</code> env vars</td>
 </tr>
 <tr>
-<td><code>geoai.view_image</code></td>
-<td>Quick raster or tensor preview with percentile contrast stretch</td>
-<td>Static Matplotlib figure</td>
+<td>Renderers</td>
+<td><code>renderer</code>, <code>set_renderer</code>, <code>set_map_layout</code></td>
+<td>Switch between <code>maplibre</code>, <code>cesium</code> (3D globe), <code>mapbox</code>, and <code>arcgis</code>, or sync multi-pane grids</td>
 </tr>
 <tr>
-<td><code>geoai.view_vector</code></td>
-<td>Static choropleth map or vector outline overlay on a raster</td>
-<td>Static Matplotlib figure</td>
-</tr>
-<tr>
-<td><code>geoai.display_image_with_vector</code></td>
-<td>Side-by-side comparison of raw imagery and imagery with vector overlay</td>
-<td>Static Matplotlib figure</td>
+<td>Export</td>
+<td><code>to_html</code>, <code>save_project</code></td>
+<td>Save a standalone HTML page or <code>.geolibre.json</code> project file</td>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># %pip install -U geoai-py</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># %pip install -U geoai-py geolibre</span>
 </code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">geoai</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">geoai</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">geolibre</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
 
 <span class="n">cities_url</span> <span class="o">=</span> <span class="s2">"https://data.source.coop/giswqs/opengeos/world_cities.geojson"</span>
 <span class="n">nlcd_url</span> <span class="o">=</span> <span class="s2">"https://data.source.coop/giswqs/opengeos/nlcd_2021_land_cover_30m.tif"</span>
@@ -5615,129 +5582,54 @@
 <span class="n">buildings_url</span> <span class="o">=</span> <span class="s2">"https://huggingface.co/datasets/giswqs/geospatial/resolve/main/naip_train_buildings.geojson"</span>
 <span class="n">masks_url</span> <span class="o">=</span> <span class="s2">"https://huggingface.co/datasets/giswqs/geospatial/resolve/main/naip_building_masks.tif"</span>
 </code></pre></div></td></tr></table></div>
-<h2 id="visualize-remote-raster-data">Visualize remote raster data<a class="headerlink" href="#visualize-remote-raster-data" title="Permanent link">&para;</a></h2>
-<p><code>geoai.view_raster</code> streams Cloud Optimized GeoTIFFs directly over HTTP without downloading the full file. By default it uses the <code>folium</code> backend and adds layer and opacity controls.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_raster</span><span class="p">(</span><span class="n">nlcd_url</span><span class="p">,</span> <span class="n">layer_name</span><span class="o">=</span><span class="s2">"NLCD 2021"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>Display high-resolution NAIP RGB aerial imagery directly from its remote URL.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_raster</span><span class="p">(</span><span class="n">naip_url</span><span class="p">,</span> <span class="n">layer_name</span><span class="o">=</span><span class="s2">"NAIP Imagery"</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>Pass <code>backend="ipyleaflet"</code> to use an <code>ipyleaflet</code> widget and supply another raster URL via <code>basemap</code> to overlay a prediction or mask raster on top of imagery.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_raster</span><span class="p">(</span>
-    <span class="n">masks_url</span><span class="p">,</span>
-    <span class="n">colormap</span><span class="o">=</span><span class="s2">"blues"</span><span class="p">,</span>
-    <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span>
-    <span class="n">basemap</span><span class="o">=</span><span class="n">naip_url</span><span class="p">,</span>
-    <span class="n">layer_name</span><span class="o">=</span><span class="s2">"Building Masks"</span><span class="p">,</span>
-    <span class="n">backend</span><span class="o">=</span><span class="s2">"ipyleaflet"</span><span class="p">,</span>
+<h2 id="visualize-vector-data">Visualize vector data<a class="headerlink" href="#visualize-vector-data" title="Permanent link">&para;</a></h2>
+<p>The <code>full</code> layout displays the complete desktop chrome: top toolbar, Layers and Style panels, and the bottom status bar.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">toolbar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">layer_panel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">status_bar</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<h2 id="visualize-vector-data-interactively">Visualize vector data interactively<a class="headerlink" href="#visualize-vector-data-interactively" title="Permanent link">&para;</a></h2>
-<p><code>geoai.view_vector_interactive</code> accepts a URL, a local file path (GeoJSON, Shapefile, GeoPackage, GeoParquet), or a <code>GeoDataFrame</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_vector_interactive</span><span class="p">(</span><span class="n">cities_url</span><span class="p">,</span> <span class="n">layer_name</span><span class="o">=</span><span class="s2">"World Cities"</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>Pass <code>column</code> to style vector features as a choropleth map and <code>tiles</code> to place a remote or local raster underneath the vector layer.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_vector_interactive</span><span class="p">(</span>
-    <span class="n">buildings_url</span><span class="p">,</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">"height"</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span>
-    <span class="n">tiles</span><span class="o">=</span><span class="n">naip_url</span><span class="p">,</span>
-    <span class="n">layer_name</span><span class="o">=</span><span class="s2">"Building Heights"</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<p>You can also apply a uniform custom style with <code>style_kwds</code> when overlaying footprints on imagery.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_vector_interactive</span><span class="p">(</span>
-    <span class="n">buildings_url</span><span class="p">,</span>
-    <span class="n">style_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#ef4444"</span><span class="p">,</span> <span class="s2">"fillOpacity"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">},</span>
-    <span class="n">tiles</span><span class="o">=</span><span class="n">naip_url</span><span class="p">,</span>
-    <span class="n">layer_name</span><span class="o">=</span><span class="s2">"Buildings"</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<h2 id="create-split-panel-comparison-maps">Create split-panel comparison maps<a class="headerlink" href="#create-split-panel-comparison-maps" title="Permanent link">&para;</a></h2>
-<p><code>geoai.create_split_map</code> creates an interactive swipe slider to compare basemaps, rasters, or vector overlays side by side.</p>
-<h3 id="compare-two-basemaps">Compare two basemaps<a class="headerlink" href="#compare-two-basemaps" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">create_split_map</span><span class="p">(</span>
-    <span class="n">left_layer</span><span class="o">=</span><span class="s2">"SATELLITE"</span><span class="p">,</span>
-    <span class="n">right_layer</span><span class="o">=</span><span class="s2">"OpenStreetMap"</span><span class="p">,</span>
-    <span class="n">left_label</span><span class="o">=</span><span class="s2">"Satellite"</span><span class="p">,</span>
-    <span class="n">right_label</span><span class="o">=</span><span class="s2">"OpenStreetMap"</span><span class="p">,</span>
-    <span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="mf">47.653</span><span class="p">,</span> <span class="o">-</span><span class="mf">117.598</span><span class="p">],</span>
-    <span class="n">zoom</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<h3 id="compare-a-raster-mask-with-aerial-imagery">Compare a raster mask with aerial imagery<a class="headerlink" href="#compare-a-raster-mask-with-aerial-imagery" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">create_split_map</span><span class="p">(</span>
-    <span class="n">left_layer</span><span class="o">=</span><span class="n">masks_url</span><span class="p">,</span>
-    <span class="n">right_layer</span><span class="o">=</span><span class="n">naip_url</span><span class="p">,</span>
-    <span class="n">left_label</span><span class="o">=</span><span class="s2">"Building Masks"</span><span class="p">,</span>
-    <span class="n">right_label</span><span class="o">=</span><span class="s2">"NAIP Imagery"</span><span class="p">,</span>
-    <span class="n">left_args</span><span class="o">=</span><span class="p">{</span><span class="s2">"colormap"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"255"</span><span class="p">:</span> <span class="s2">"#2563eb"</span><span class="p">},</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">},</span>
-    <span class="n">basemap</span><span class="o">=</span><span class="n">naip_url</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<h3 id="compare-vector-polygons-with-aerial-imagery">Compare vector polygons with aerial imagery<a class="headerlink" href="#compare-vector-polygons-with-aerial-imagery" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">create_split_map</span><span class="p">(</span>
-    <span class="n">left_layer</span><span class="o">=</span><span class="n">buildings_url</span><span class="p">,</span>
-    <span class="n">right_layer</span><span class="o">=</span><span class="n">naip_url</span><span class="p">,</span>
-    <span class="n">left_label</span><span class="o">=</span><span class="s2">"Buildings"</span><span class="p">,</span>
-    <span class="n">right_label</span><span class="o">=</span><span class="s2">"NAIP Imagery"</span><span class="p">,</span>
-    <span class="n">left_args</span><span class="o">=</span><span class="p">{</span><span class="s2">"style"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#ef4444"</span><span class="p">,</span> <span class="s2">"fillOpacity"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">}},</span>
-    <span class="n">basemap</span><span class="o">=</span><span class="n">naip_url</span><span class="p">,</span>
-<span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<h2 id="combine-multiple-layers-with-geoaileafmap">Combine multiple layers with <code>geoai.LeafMap</code><a class="headerlink" href="#combine-multiple-layers-with-geoaileafmap" title="Permanent link">&para;</a></h2>
-<p><code>geoai.LeafMap</code> subclasses <code>leafmap.Map</code> (backed by <code>ipyleaflet</code>) for composing basemaps, COGs, and vector overlays in a single interactive canvas.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">LeafMap</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="mi">40</span><span class="p">,</span> <span class="o">-</span><span class="mi">100</span><span class="p">],</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_basemap</span><span class="p">(</span><span class="s2">"Esri.WorldImagery"</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_cog_layer</span><span class="p">(</span><span class="n">nlcd_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NLCD 2021"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.75</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span><span class="n">cities_url</span><span class="p">,</span> <span class="n">layer_name</span><span class="o">=</span><span class="s2">"World Cities"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_vector</span><span class="p">(</span><span class="n">cities_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"World Cities"</span><span class="p">,</span> <span class="n">circleRadius</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fillColor</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">)</span>
 <span class="n">m</span>
 </code></pre></div></td></tr></table></div>
-<h2 id="2d-and-3d-visualization-with-geoaimap-maplibre">2D and 3D visualization with <code>geoai.Map</code> (MapLibre)<a class="headerlink" href="#2d-and-3d-visualization-with-geoaimap-maplibre" title="Permanent link">&para;</a></h2>
-<p><code>geoai.Map</code> subclasses <code>leafmap.maplibregl.Map</code> for WebGL-accelerated rendering, custom paint expressions, 3D globe projection, and standalone HTML export.</p>
+<h2 id="visualize-raster-data-cog-with-a-legend">Visualize raster data (COG) with a legend<a class="headerlink" href="#visualize-raster-data-cog-with-a-legend" title="Permanent link">&para;</a></h2>
+<p>Hide the side panels to give a Cloud Optimized GeoTIFF the full width of the cell while keeping the top toolbar and a built-in NLCD land cover legend.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">layer_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span><span class="n">nlcd_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NLCD 2021"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_legend</span><span class="p">(</span><span class="n">builtin</span><span class="o">=</span><span class="s2">"nlcd"</span><span class="p">)</span>
+<span class="n">m</span>
+</code></pre></div></td></tr></table></div>
+<h2 id="overlay-choropleth-vector-footprints-on-aerial-imagery">Overlay choropleth vector footprints on aerial imagery<a class="headerlink" href="#overlay-choropleth-vector-footprints-on-aerial-imagery" title="Permanent link">&para;</a></h2>
+<p>Combine a high-resolution NAIP raster with graduated building footprint polygons styled by their <code>height</code> attribute, keeping only the Layers panel visible.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -5751,22 +5643,34 @@
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">117.598</span><span class="p">,</span> <span class="mf">47.653</span><span class="p">],</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">"liberty"</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_cog_layer</span><span class="p">(</span><span class="n">naip_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NAIP"</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span>
-    <span class="n">buildings_url</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"Buildings"</span><span class="p">,</span>
-    <span class="n">layer_type</span><span class="o">=</span><span class="s2">"fill"</span><span class="p">,</span>
-    <span class="n">paint</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"fill-color"</span><span class="p">:</span> <span class="s2">"#ef4444"</span><span class="p">,</span>
-        <span class="s2">"fill-opacity"</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span>
-        <span class="s2">"fill-outline-color"</span><span class="p">:</span> <span class="s2">"#facc15"</span><span class="p">,</span>
-    <span class="p">},</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">117.598</span><span class="p">,</span> <span class="mf">47.653</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">toolbar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">layer_panel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">status_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_layer_control</span><span class="p">()</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span><span class="n">naip_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NAIP Imagery"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_choropleth</span><span class="p">(</span>
+    <span class="n">buildings_url</span><span class="p">,</span>
+    <span class="n">column</span><span class="o">=</span><span class="s2">"height"</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Building Heights"</span><span class="p">,</span>
+    <span class="n">class_count</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+    <span class="n">colormap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span>
+    <span class="n">scheme</span><span class="o">=</span><span class="s2">"quantile"</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="n">m</span>
 </code></pre></div></td></tr></table></div>
-<p>Set <code>projection="globe"</code> to render global vector and raster layers on a 3D globe.</p>
+<h2 id="create-split-panel-comparison-maps">Create split-panel comparison maps<a class="headerlink" href="#create-split-panel-comparison-maps" title="Permanent link">&para;</a></h2>
+<p><code>split_map</code> adds an interactive Layer Swipe slider between two layer sets. Pass layer IDs returned by <code>add_raster</code> or <code>add_vector</code>, or <code>"__basemap__"</code> to compare against the basemap.</p>
+<h3 id="compare-a-raster-layer-with-the-basemap">Compare a raster layer with the basemap<a class="headerlink" href="#compare-a-raster-layer-with-the-basemap" title="Permanent link">&para;</a></h3>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -5778,37 +5682,127 @@
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_globe</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span>
-    <span class="n">center</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">],</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s2">"positron"</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">"globe"</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_nlcd</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+    <span class="n">basemap</span><span class="o">=</span><span class="s2">"liberty"</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">m_globe</span><span class="o">.</span><span class="n">add_cog_layer</span><span class="p">(</span><span class="n">nlcd_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NLCD 2021"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
-<span class="n">m_globe</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span>
-    <span class="n">cities_url</span><span class="p">,</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">"World Cities"</span><span class="p">,</span>
-    <span class="n">layer_type</span><span class="o">=</span><span class="s2">"circle"</span><span class="p">,</span>
-    <span class="n">paint</span><span class="o">=</span><span class="p">{</span><span class="s2">"circle-radius"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"circle-color"</span><span class="p">:</span> <span class="s2">"#ef4444"</span><span class="p">},</span>
+<span class="n">nlcd_id</span> <span class="o">=</span> <span class="n">m_nlcd</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span><span class="n">nlcd_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NLCD 2021"</span><span class="p">)</span>
+<span class="n">m_nlcd</span><span class="o">.</span><span class="n">split_map</span><span class="p">(</span>
+    <span class="n">left_layers</span><span class="o">=</span><span class="n">nlcd_id</span><span class="p">,</span>
+    <span class="n">right_layers</span><span class="o">=</span><span class="s2">"__basemap__"</span><span class="p">,</span>
+    <span class="n">orientation</span><span class="o">=</span><span class="s2">"vertical"</span><span class="p">,</span>
+    <span class="n">position</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">m_globe</span><span class="o">.</span><span class="n">add_layer_control</span><span class="p">()</span>
-<span class="n">m_globe</span>
+<span class="n">m_nlcd</span><span class="o">.</span><span class="n">add_legend</span><span class="p">(</span><span class="n">builtin</span><span class="o">=</span><span class="s2">"nlcd"</span><span class="p">)</span>
+<span class="n">m_nlcd</span>
 </code></pre></div></td></tr></table></div>
-<p>Export the MapLibre map to a self-contained HTML file that can be opened in any browser.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"geoai_visualization_map.html"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"GeoAI Visualization"</span><span class="p">)</span>
+<h3 id="compare-segmentation-masks-with-aerial-imagery">Compare segmentation masks with aerial imagery<a class="headerlink" href="#compare-segmentation-masks-with-aerial-imagery" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_masks</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">117.598</span><span class="p">,</span> <span class="mf">47.653</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">naip_id</span> <span class="o">=</span> <span class="n">m_masks</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span><span class="n">naip_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NAIP Imagery"</span><span class="p">)</span>
+<span class="n">masks_id</span> <span class="o">=</span> <span class="n">m_masks</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span>
+    <span class="n">masks_url</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Building Masks"</span><span class="p">,</span>
+    <span class="n">colormap</span><span class="o">=</span><span class="s2">"blues"</span><span class="p">,</span>
+    <span class="n">rescale</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">]],</span>
+    <span class="n">opacity</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">m_masks</span><span class="o">.</span><span class="n">split_map</span><span class="p">(</span>
+    <span class="n">left_layers</span><span class="o">=</span><span class="p">[</span><span class="n">naip_id</span><span class="p">,</span> <span class="n">masks_id</span><span class="p">],</span>
+    <span class="n">right_layers</span><span class="o">=</span><span class="n">naip_id</span><span class="p">,</span>
+    <span class="n">orientation</span><span class="o">=</span><span class="s2">"vertical"</span><span class="p">,</span>
+    <span class="n">position</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">m_masks</span>
 </code></pre></div></td></tr></table></div>
-<h2 id="visualize-local-raster-and-vector-files">Visualize local raster and vector files<a class="headerlink" href="#visualize-local-raster-and-vector-files" title="Permanent link">&para;</a></h2>
-<p>Download local copies of the sample NAIP raster and building footprints to demonstrate local interactive viewing and static Matplotlib figures.</p>
+<h3 id="compare-vector-polygons-with-aerial-imagery-horizontal-swipe">Compare vector polygons with aerial imagery (horizontal swipe)<a class="headerlink" href="#compare-vector-polygons-with-aerial-imagery-horizontal-swipe" title="Permanent link">&para;</a></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_vec</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">117.598</span><span class="p">,</span> <span class="mf">47.653</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">naip_id</span> <span class="o">=</span> <span class="n">m_vec</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span><span class="n">naip_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NAIP Imagery"</span><span class="p">)</span>
+<span class="n">buildings_id</span> <span class="o">=</span> <span class="n">m_vec</span><span class="o">.</span><span class="n">add_vector</span><span class="p">(</span>
+    <span class="n">buildings_url</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Buildings"</span><span class="p">,</span>
+    <span class="n">fillColor</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">,</span>
+    <span class="n">fillOpacity</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span>
+    <span class="n">strokeColor</span><span class="o">=</span><span class="s2">"#facc15"</span><span class="p">,</span>
+    <span class="n">strokeWidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">m_vec</span><span class="o">.</span><span class="n">split_map</span><span class="p">(</span>
+    <span class="n">left_layers</span><span class="o">=</span><span class="p">[</span><span class="n">naip_id</span><span class="p">,</span> <span class="n">buildings_id</span><span class="p">],</span>
+    <span class="n">right_layers</span><span class="o">=</span><span class="n">naip_id</span><span class="p">,</span>
+    <span class="n">orientation</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">,</span>
+    <span class="n">position</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">m_vec</span>
+</code></pre></div></td></tr></table></div>
+<h2 id="change-ui-chrome-after-the-map-is-shown">Change UI chrome after the map is shown<a class="headerlink" href="#change-ui-chrome-after-the-map-is-shown" title="Permanent link">&para;</a></h2>
+<p>The UI options are live widget traits. Updating them reloads the map chrome while preserving every layer already loaded in <code>m</code>.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">naip_path</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">download_file</span><span class="p">(</span><span class="n">naip_url</span><span class="p">)</span>
-<span class="n">buildings_path</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">download_file</span><span class="p">(</span><span class="n">buildings_url</span><span class="p">)</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m</span><span class="o">.</span><span class="n">style_panel</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">m</span><span class="o">.</span><span class="n">toolbar</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="n">m</span><span class="o">.</span><span class="n">status_bar</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">toolbar</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">layer_panel</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">style_panel</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">status_bar</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
-<h3 id="interactive-map-of-a-local-geotiff">Interactive map of a local GeoTIFF<a class="headerlink" href="#interactive-map-of-a-local-geotiff" title="Permanent link">&para;</a></h3>
-<p><code>geoai.view_raster</code> also serves local GeoTIFF files via <code>localtileserver</code>.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_raster</span><span class="p">(</span><span class="n">naip_path</span><span class="p">,</span> <span class="n">layer_name</span><span class="o">=</span><span class="s2">"Local NAIP"</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<h3 id="quick-static-raster-preview-with-geoaiview_image">Quick static raster preview with <code>geoai.view_image</code><a class="headerlink" href="#quick-static-raster-preview-with-geoaiview_image" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_image</span><span class="p">(</span><span class="n">naip_path</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"NAIP Imagery"</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-<h3 id="static-vector-overlay-and-choropleth-with-geoaiview_vector">Static vector overlay and choropleth with <code>geoai.view_vector</code><a class="headerlink" href="#static-vector-overlay-and-choropleth-with-geoaiview_vector" title="Permanent link">&para;</a></h3>
-<p>Set <code>raster_path</code> and <code>outline_only=True</code> to draw vector outlines directly over a local raster, automatically reprojecting the vector layer if the CRS differs.</p>
+<h2 id="set-defaults-with-environment-variables">Set defaults with environment variables<a class="headerlink" href="#set-defaults-with-environment-variables" title="Permanent link">&para;</a></h2>
+<p>Environment variables (<code>GEOLIBRE_APP_LAYOUT</code>, <code>GEOLIBRE_THEME</code>, <code>GEOLIBRE_TOOLBAR</code>, <code>GEOLIBRE_LAYER_PANEL</code>, <code>GEOLIBRE_STYLE_PANEL</code>, <code>GEOLIBRE_STATUS_BAR</code>, <code>GEOLIBRE_RENDERER</code>) set defaults for every new <code>Map</code>, and explicit constructor arguments always take precedence.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
@@ -5816,44 +5810,109 @@
 <span class="normal">5</span>
 <span class="normal">6</span>
 <span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_vector</span><span class="p">(</span>
-    <span class="n">buildings_path</span><span class="p">,</span>
-    <span class="n">raster_path</span><span class="o">=</span><span class="n">naip_path</span><span class="p">,</span>
-    <span class="n">outline_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-    <span class="n">edge_color</span><span class="o">=</span><span class="s2">"yellow"</span><span class="p">,</span>
-    <span class="n">outline_linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">"Building Footprints over NAIP Imagery"</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"GEOLIBRE_APP_LAYOUT"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"full"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"GEOLIBRE_THEME"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"dark"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"GEOLIBRE_STYLE_PANEL"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"hide"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"GEOLIBRE_STATUS_BAR"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"hide"</span>
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="p">[</span><span class="s2">"GEOLIBRE_LAYER_PANEL"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"hide"</span>
+
+<span class="n">m_dark</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">layer_panel</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">m_dark</span><span class="o">.</span><span class="n">add_vector</span><span class="p">(</span><span class="n">cities_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"World Cities"</span><span class="p">,</span> <span class="n">circleRadius</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fillColor</span><span class="o">=</span><span class="s2">"#facc15"</span><span class="p">)</span>
+<span class="n">m_dark</span>
 </code></pre></div></td></tr></table></div>
-<p>Pass <code>column</code> and <code>classification</code> to create a static choropleth map of a numeric attribute.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
 <span class="normal">5</span>
 <span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">geoai</span><span class="o">.</span><span class="n">view_vector</span><span class="p">(</span>
-    <span class="n">buildings_path</span><span class="p">,</span>
-    <span class="n">column</span><span class="o">=</span><span class="s2">"height"</span><span class="p">,</span>
-    <span class="n">cmap</span><span class="o">=</span><span class="s2">"viridis"</span><span class="p">,</span>
-    <span class="n">classification</span><span class="o">=</span><span class="s2">"quantiles"</span><span class="p">,</span>
-    <span class="n">title</span><span class="o">=</span><span class="s2">"Building Heights"</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
+    <span class="s2">"GEOLIBRE_APP_LAYOUT"</span><span class="p">,</span>
+    <span class="s2">"GEOLIBRE_THEME"</span><span class="p">,</span>
+    <span class="s2">"GEOLIBRE_STYLE_PANEL"</span><span class="p">,</span>
+    <span class="s2">"GEOLIBRE_STATUS_BAR"</span><span class="p">,</span>
+    <span class="s2">"GEOLIBRE_LAYER_PANEL"</span><span class="p">,</span>
+<span class="p">):</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
-<h3 id="side-by-side-image-and-vector-overlay-with-geoaidisplay_image_with_vector">Side-by-side image and vector overlay with <code>geoai.display_image_with_vector</code><a class="headerlink" href="#side-by-side-image-and-vector-overlay-with-geoaidisplay_image_with_vector" title="Permanent link">&para;</a></h3>
+<h2 id="switch-rendering-engines-and-linked-multi-pane-views">Switch rendering engines and linked multi-pane views<a class="headerlink" href="#switch-rendering-engines-and-linked-multi-pane-views" title="Permanent link">&para;</a></h2>
+<p>Render the same project with MapLibre (2D/3D globe), Cesium (3D globe), Mapbox, or the ArcGIS Maps SDK using <code>renderer=</code> or <code>set_renderer()</code>, or display synchronized multi-pane grids with <code>set_map_layout()</code>.</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span>
 <span class="normal">4</span>
 <span class="normal">5</span>
 <span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span><span class="p">,</span> <span class="n">info</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">display_image_with_vector</span><span class="p">(</span>
-    <span class="n">naip_path</span><span class="p">,</span>
-    <span class="n">buildings_path</span><span class="p">,</span>
-    <span class="n">vector_color</span><span class="o">=</span><span class="s2">"yellow"</span><span class="p">,</span>
-    <span class="n">vector_linewidth</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_3d</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">renderer</span><span class="o">=</span><span class="s2">"cesium"</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Features: </span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'num_features'</span><span class="p">]</span><span class="si">}</span><span class="s2">, CRS: </span><span class="si">{</span><span class="n">info</span><span class="p">[</span><span class="s1">'image_crs'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">m_3d</span><span class="o">.</span><span class="n">add_vector</span><span class="p">(</span><span class="n">cities_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"World Cities"</span><span class="p">,</span> <span class="n">circleRadius</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fillColor</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">)</span>
+<span class="n">m_3d</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">m_3d</span><span class="o">.</span><span class="n">get_renderer</span><span class="p">())</span>
+<span class="n">m_3d</span><span class="o">.</span><span class="n">set_renderer</span><span class="p">(</span><span class="s2">"maplibre"</span><span class="p">)</span>
+<span class="n">m_3d</span><span class="o">.</span><span class="n">set_projection</span><span class="p">(</span><span class="s2">"globe"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>Show a synchronized 1x2 grid pairing a MapLibre map on the left with a Cesium 3D globe on the right.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_grid</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">zoom</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span> <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">m_grid</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span><span class="n">nlcd_url</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"NLCD 2021"</span><span class="p">)</span>
+<span class="n">m_grid</span><span class="o">.</span><span class="n">set_map_layout</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">view_kinds</span><span class="o">=</span><span class="p">[</span><span class="s2">"maplibre"</span><span class="p">,</span> <span class="s2">"cesium"</span><span class="p">],</span> <span class="n">sync_view</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">m_grid</span>
+</code></pre></div></td></tr></table></div>
+<h2 id="visualize-local-geoai-raster-and-vector-files">Visualize local GeoAI raster and vector files<a class="headerlink" href="#visualize-local-geoai-raster-and-vector-files" title="Permanent link">&para;</a></h2>
+<p>GeoLibre also works directly with local GeoTIFF and GeoJSON outputs produced by GeoAI workflows. Download sample files with <code>geoai.download_file</code> and pass the local paths to <code>add_raster</code> and <code>add_vector</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">naip_path</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">download_file</span><span class="p">(</span><span class="n">naip_url</span><span class="p">)</span>
+<span class="n">buildings_path</span> <span class="o">=</span> <span class="n">geoai</span><span class="o">.</span><span class="n">download_file</span><span class="p">(</span><span class="n">buildings_url</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_local</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
+    <span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mf">117.598</span><span class="p">,</span> <span class="mf">47.653</span><span class="p">),</span>
+    <span class="n">zoom</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span>
+    <span class="n">app_layout</span><span class="o">=</span><span class="s2">"full"</span><span class="p">,</span>
+    <span class="n">style_panel</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">m_local</span><span class="o">.</span><span class="n">add_raster</span><span class="p">(</span><span class="n">naip_path</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Local NAIP"</span><span class="p">)</span>
+<span class="n">m_local</span><span class="o">.</span><span class="n">add_vector</span><span class="p">(</span>
+    <span class="n">buildings_path</span><span class="p">,</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Local Buildings"</span><span class="p">,</span>
+    <span class="n">fillColor</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">,</span>
+    <span class="n">fillOpacity</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">strokeColor</span><span class="o">=</span><span class="s2">"#facc15"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">m_local</span>
+</code></pre></div></td></tr></table></div>
+<h2 id="export-to-html-and-save-a-geolibre-project">Export to HTML and save a GeoLibre project<a class="headerlink" href="#export-to-html-and-save-a-geolibre-project" title="Permanent link">&para;</a></h2>
+<p><code>to_html</code> writes a standalone HTML page carrying all layers, split-map settings, and UI chrome, while <code>save_project</code> saves a portable <code>.geolibre.json</code> file that can be reopened in Python or on <a href="https://geolibre.app">geolibre.app</a>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">m_masks</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"geolibre_split_map.html"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"GeoAI + GeoLibre Split Map"</span><span class="p">)</span>
+<span class="n">m_masks</span><span class="o">.</span><span class="n">save_project</span><span class="p">(</span><span class="s2">"geolibre_split_map.geolibre.json"</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 
 
@@ -5894,7 +5953,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../view_metadata/" class="md-footer__link md-footer__link--prev" aria-label="Previous: view_metadata">
+          <a href="../foundation_models/" class="md-footer__link md-footer__link--prev" aria-label="Previous: foundation_models">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -5904,20 +5963,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                view_metadata
+                foundation_models
               </div>
             </div>
           </a>
         
         
           
-          <a href="../water_detection/" class="md-footer__link md-footer__link--next" aria-label="Next: water_detection">
+          <a href="../geometric_properties/" class="md-footer__link md-footer__link--next" aria-label="Next: geometric_properties">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                water_detection
+                geometric_properties
               </div>
             </div>
             <div class="md-footer__button md-icon">
