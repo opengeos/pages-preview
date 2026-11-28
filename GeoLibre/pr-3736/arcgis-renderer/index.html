@@ -4024,10 +4024,12 @@ override draws Esri World Imagery instead.</p>
 <li><strong>USGS NLDI</strong> and <strong>Reverse Geocode</strong>, whose popups are placed through the
   control map's <code>project()</code> (<code>map-popup.ts</code> in the plugins package) in place of
   MapLibre's <code>Popup</code>, which needs a MapLibre map.</li>
+<li><strong>Timelapse</strong>, drawn from its store layer, which carries the active year's
+  tile template; recording to video needs a MapLibre or Mapbox map.</li>
 <li><strong>Controls</strong> menu entries and plugins whose plugin needs a MapLibre, Mapbox
   or Cesium map (Atmospheric Effects, Sun, Route Animation, Flight Simulator,
-  Directions, the Geo Editor, Annotations, Swipe, Street View,
-  Timelapse and others) are greyed out with the reason while ArcGIS is the
+  Directions, the Geo Editor, Annotations, Swipe, Street View
+  and others) are greyed out with the reason while ArcGIS is the
   primary renderer.</li>
 <li>If the SDK cannot be loaded from the CDN, the map's banner offers <strong>Retry</strong>,
   which reloads the page: the browser keeps a failed module import for the life

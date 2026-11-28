@@ -1,1 +1,0 @@
-import{ft as s}from"./builtin-plugin-metadata-DOErQxpm.js";import{n as m,r,t as a}from"./maplibre-usgs-dem-4efzA85X.js";export{a as DEFAULT_USGS_DEM_LABELS,s as USGS_DEM_PLUGIN_ID,m as maplibreUsgsDemPlugin,r as setUsgsDemLabels};

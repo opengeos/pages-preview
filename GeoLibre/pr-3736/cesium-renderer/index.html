@@ -3654,7 +3654,12 @@ can alternatively set <code>CESIUM_TOKEN</code> or <code>VITE_CESIUM_TOKEN</code
   rendering. Labels follow their anchor, offset, maximum width, and
   data-defined size, colour, opacity, and visibility; they are not rotated,
   not drawn along a line's path, and not thinned by collision. Points and
-  labels on the far side of the Earth are hidden.</li>
+  labels on the far side of the Earth are hidden. Extrusion height, base
+  and colour expressions that read <code>["zoom"]</code> are evaluated at the camera's
+  fractional zoom and refresh when the camera stops moving, not on every
+  frame. A polygon whose coordinates carry Z keeps its vertex heights as the
+  floor, raised by the extrusion base, so stacked floors with Z values no
+  longer all start at their vertex heights.</li>
 <li>XYZ, WMS, WMTS, COG, raster PMTiles, local MBTiles, image overlays, and other
   tile sources connected through GeoLibre's protocol bridge. COGs whose JPEG
   tiles omit their own tables (Maxar/Vantor open data) decode through
@@ -3728,6 +3733,11 @@ resizing in the panel, and Layers-panel visibility and opacity, reach the
 globe. Draped content is flat, so the Style panel's 3D extrusion does not
 apply there, and the panel's "Inspect features on click" opens no popup on
 the globe (picking draped content is not implemented yet).</p>
+<p>Timelapse has no native frame stack to add on the globe. Its one store layer
+carries the active year's tile template instead, so a year step is a store
+update the layer sync redraws as a new imagery layer (ArcGIS draws it the same
+way). Playback, the provider picker and the year badge work; recording needs
+the 2D map canvas, so Record is disabled there.</p>
 <h2 id="scene-and-camera">Scene and camera<a class="headerlink" href="#scene-and-camera" title="Permanent link">&para;</a></h2>
 <p>The globe provides 3D, 2D, and Columbus scene modes, terrain, native globe
 lighting, and a camera translated to and from GeoLibre's shared longitude,
