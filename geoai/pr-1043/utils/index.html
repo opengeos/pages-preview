@@ -10045,7 +10045,10 @@ Set to None to disable the limit.</p>
 <span class="normal">219</span>
 <span class="normal">220</span>
 <span class="normal">221</span>
-<span class="normal">222</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_file</span><span class="p">(</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_file</span><span class="p">(</span>
     <span class="n">url</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">overwrite</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -10222,11 +10225,14 @@ Set to None to disable the limit.</p>
                 <span class="p">)</span>
                 <span class="k">if</span> <span class="n">single_top_dir</span><span class="p">:</span>
                     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">staged_target</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">):</span>
-                    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">)</span>
-                <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">lexists</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">):</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">staged_target</span><span class="p">,</span> <span class="n">extract_dir</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">islink</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">):</span>
+                    <span class="c1"># Merge staged archive members without deleting unrelated files</span>
+                    <span class="n">shutil</span><span class="o">.</span><span class="n">copytree</span><span class="p">(</span><span class="n">staged_target</span><span class="p">,</span> <span class="n">extract_dir</span><span class="p">,</span> <span class="n">dirs_exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
                     <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">extract_dir</span><span class="p">)</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">staged_target</span><span class="p">,</span> <span class="n">extract_dir</span><span class="p">)</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">staged_target</span><span class="p">,</span> <span class="n">extract_dir</span><span class="p">)</span>
             <span class="k">finally</span><span class="p">:</span>
                 <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">stage_dir</span><span class="p">):</span>
                     <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">stage_dir</span><span class="p">,</span> <span class="n">ignore_errors</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -10326,10 +10332,7 @@ Set to None to disable the limit.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/utils/download.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">225</span>
-<span class="normal">226</span>
-<span class="normal">227</span>
-<span class="normal">228</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">228</span>
 <span class="normal">229</span>
 <span class="normal">230</span>
 <span class="normal">231</span>
@@ -10359,7 +10362,10 @@ Set to None to disable the limit.</p>
 <span class="normal">255</span>
 <span class="normal">256</span>
 <span class="normal">257</span>
-<span class="normal">258</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_model_from_hf</span><span class="p">(</span><span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">repo_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_model_from_hf</span><span class="p">(</span><span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">repo_id</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Download the object detection model from Hugging Face.</span>
 
@@ -30197,7 +30203,33 @@ and detection annotations. Defaults to 0 (no rotation).</p>
 <span class="normal">4057</span>
 <span class="normal">4058</span>
 <span class="normal">4059</span>
-<span class="normal">4060</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_training_data</span><span class="p">(</span>
+<span class="normal">4060</span>
+<span class="normal">4061</span>
+<span class="normal">4062</span>
+<span class="normal">4063</span>
+<span class="normal">4064</span>
+<span class="normal">4065</span>
+<span class="normal">4066</span>
+<span class="normal">4067</span>
+<span class="normal">4068</span>
+<span class="normal">4069</span>
+<span class="normal">4070</span>
+<span class="normal">4071</span>
+<span class="normal">4072</span>
+<span class="normal">4073</span>
+<span class="normal">4074</span>
+<span class="normal">4075</span>
+<span class="normal">4076</span>
+<span class="normal">4077</span>
+<span class="normal">4078</span>
+<span class="normal">4079</span>
+<span class="normal">4080</span>
+<span class="normal">4081</span>
+<span class="normal">4082</span>
+<span class="normal">4083</span>
+<span class="normal">4084</span>
+<span class="normal">4085</span>
+<span class="normal">4086</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_training_data</span><span class="p">(</span>
     <span class="n">in_raster</span><span class="p">,</span>
     <span class="n">out_folder</span><span class="p">,</span>
     <span class="n">in_class_data</span><span class="p">,</span>
@@ -30572,6 +30604,7 @@ and detection annotations. Defaults to 0 (no rotation).</p>
 
                 <span class="c1"># Read image data (boundless=True pads when raster is smaller than tile size)</span>
                 <span class="n">orig_image_data</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="n">window</span><span class="p">,</span> <span class="n">boundless</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="n">primary_band_count</span> <span class="o">=</span> <span class="n">orig_image_data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
                 <span class="n">geotiff_data</span> <span class="o">=</span> <span class="n">orig_image_data</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
                 <span class="c1"># Create a normalized copy for regular image formats</span>
@@ -30713,16 +30746,32 @@ and detection annotations. Defaults to 0 (no rotation).</p>
                         <span class="p">)</span>
                         <span class="n">work_dtype</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span> <span class="k">if</span> <span class="n">needs_f64</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span>
                         <span class="n">nodata_val</span> <span class="o">=</span> <span class="n">src</span><span class="o">.</span><span class="n">nodata</span>
+                        <span class="n">nodata_val2</span> <span class="o">=</span> <span class="n">src2</span><span class="o">.</span><span class="n">nodata</span> <span class="k">if</span> <span class="n">src2</span> <span class="k">else</span> <span class="kc">None</span>
                         <span class="n">nodata_is_nan</span> <span class="o">=</span> <span class="p">(</span>
                             <span class="n">nodata_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
                             <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nodata_val</span><span class="p">,</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">))</span>
                             <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">nodata_val</span><span class="p">)</span>
                         <span class="p">)</span>
+                        <span class="n">nodata2_is_nan</span> <span class="o">=</span> <span class="p">(</span>
+                            <span class="n">nodata_val2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                            <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">nodata_val2</span><span class="p">,</span> <span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">floating</span><span class="p">))</span>
+                            <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">nodata_val2</span><span class="p">)</span>
+                        <span class="p">)</span>
                         <span class="n">geo_work</span> <span class="o">=</span> <span class="n">geotiff_data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">work_dtype</span><span class="p">)</span>
-                        <span class="k">if</span> <span class="n">nodata_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">nodata_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">nodata_val2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                             <span class="n">valid_mask</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">geo_work</span><span class="p">)</span>
-                            <span class="k">if</span> <span class="ow">not</span> <span class="n">nodata_is_nan</span><span class="p">:</span>
-                                <span class="n">valid_mask</span> <span class="o">&amp;=</span> <span class="n">geotiff_data</span> <span class="o">!=</span> <span class="n">nodata_val</span>
+                            <span class="k">if</span> <span class="n">nodata_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">nodata_is_nan</span><span class="p">:</span>
+                                <span class="n">valid_mask</span><span class="p">[:</span><span class="n">primary_band_count</span><span class="p">]</span> <span class="o">&amp;=</span> <span class="p">(</span>
+                                    <span class="n">geotiff_data</span><span class="p">[:</span><span class="n">primary_band_count</span><span class="p">]</span> <span class="o">!=</span> <span class="n">nodata_val</span>
+                                <span class="p">)</span>
+                            <span class="k">if</span> <span class="p">(</span>
+                                <span class="n">src2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                <span class="ow">and</span> <span class="n">nodata_val2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                <span class="ow">and</span> <span class="ow">not</span> <span class="n">nodata2_is_nan</span>
+                            <span class="p">):</span>
+                                <span class="n">valid_mask</span><span class="p">[</span><span class="n">primary_band_count</span><span class="p">:]</span> <span class="o">&amp;=</span> <span class="p">(</span>
+                                    <span class="n">geotiff_data</span><span class="p">[</span><span class="n">primary_band_count</span><span class="p">:]</span> <span class="o">!=</span> <span class="n">nodata_val2</span>
+                                <span class="p">)</span>
                             <span class="n">geo_masked</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">valid_mask</span><span class="p">,</span> <span class="n">geo_work</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
                             <span class="n">geo_aug</span> <span class="o">=</span> <span class="n">rotate_fn</span><span class="p">(</span>
                                 <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">geo_masked</span><span class="p">),</span>
@@ -30741,23 +30790,32 @@ and detection annotations. Defaults to 0 (no rotation).</p>
                                 <span class="n">out</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">geo_aug</span><span class="p">),</span>
                                 <span class="n">where</span><span class="o">=</span><span class="n">valid_rot</span><span class="p">,</span>
                             <span class="p">)</span>
+                            <span class="n">fill_nodata</span> <span class="o">=</span> <span class="p">(</span>
+                                <span class="n">nodata_val</span> <span class="k">if</span> <span class="n">nodata_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">nodata_val2</span>
+                            <span class="p">)</span>
+                            <span class="n">fill_is_nan</span> <span class="o">=</span> <span class="p">(</span>
+                                <span class="n">nodata_is_nan</span>
+                                <span class="k">if</span> <span class="n">nodata_val</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                <span class="k">else</span> <span class="n">nodata2_is_nan</span>
+                            <span class="p">)</span>
                             <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">geotiff_dtype</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
                                 <span class="n">info</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">iinfo</span><span class="p">(</span><span class="n">geotiff_dtype</span><span class="p">)</span>
                                 <span class="n">geotiff_data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span>
                                     <span class="n">np</span><span class="o">.</span><span class="n">rint</span><span class="p">(</span><span class="n">geo_norm</span><span class="p">),</span> <span class="n">info</span><span class="o">.</span><span class="n">min</span><span class="p">,</span> <span class="n">info</span><span class="o">.</span><span class="n">max</span>
                                 <span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">geotiff_dtype</span><span class="p">)</span>
                                 <span class="k">if</span> <span class="p">(</span>
-                                    <span class="ow">not</span> <span class="n">nodata_is_nan</span>
-                                    <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">nodata_val</span><span class="p">)</span>
-                                    <span class="ow">and</span> <span class="n">info</span><span class="o">.</span><span class="n">min</span> <span class="o">&lt;=</span> <span class="n">nodata_val</span> <span class="o">&lt;=</span> <span class="n">info</span><span class="o">.</span><span class="n">max</span>
+                                    <span class="n">fill_nodata</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+                                    <span class="ow">and</span> <span class="ow">not</span> <span class="n">fill_is_nan</span>
+                                    <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">fill_nodata</span><span class="p">)</span>
+                                    <span class="ow">and</span> <span class="n">info</span><span class="o">.</span><span class="n">min</span> <span class="o">&lt;=</span> <span class="n">fill_nodata</span> <span class="o">&lt;=</span> <span class="n">info</span><span class="o">.</span><span class="n">max</span>
                                 <span class="p">):</span>
                                     <span class="n">geotiff_data</span><span class="p">[</span><span class="o">~</span><span class="n">valid_rot</span><span class="p">]</span> <span class="o">=</span> <span class="n">geotiff_dtype</span><span class="o">.</span><span class="n">type</span><span class="p">(</span>
-                                        <span class="nb">int</span><span class="p">(</span><span class="n">nodata_val</span><span class="p">)</span>
+                                        <span class="nb">int</span><span class="p">(</span><span class="n">fill_nodata</span><span class="p">)</span>
                                     <span class="p">)</span>
                             <span class="k">else</span><span class="p">:</span>
                                 <span class="n">geotiff_data</span> <span class="o">=</span> <span class="n">geo_norm</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">geotiff_dtype</span><span class="p">)</span>
                                 <span class="n">geotiff_data</span><span class="p">[</span><span class="o">~</span><span class="n">valid_rot</span><span class="p">]</span> <span class="o">=</span> <span class="n">geotiff_dtype</span><span class="o">.</span><span class="n">type</span><span class="p">(</span>
-                                    <span class="n">nodata_val</span>
+                                    <span class="n">np</span><span class="o">.</span><span class="n">nan</span> <span class="k">if</span> <span class="n">fill_is_nan</span> <span class="k">else</span> <span class="n">fill_nodata</span>
                                 <span class="p">)</span>
                         <span class="k">else</span><span class="p">:</span>
                             <span class="n">geo_tensor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">from_numpy</span><span class="p">(</span><span class="n">geo_work</span><span class="p">)</span>
