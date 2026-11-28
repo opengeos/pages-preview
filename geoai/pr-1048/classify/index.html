@@ -2493,6 +2493,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../examples/spatial_split_and_dataset_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  spatial_split_and_dataset_audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../examples/STAC_agents/" class="md-nav__link">
         
   
@@ -2501,6 +2528,33 @@
     
   
   STAC_agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/stac_aoi_and_pipeline_workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  stac_aoi_and_pipeline_workflows
 
     
   </span>
@@ -6151,9 +6205,12 @@ if None.</p>
     <div class="doc doc-contents ">
 
         <p>Classify multiple geospatial images using a trained semantic segmentation model.</p>
-<p>This function accepts either a list of image paths or a directory containing images
-and applies the classify_image function to each image, saving the results in the
-specified output directory.</p>
+<p>This function accepts either a list of image paths or a directory containing images,
+loads the checkpoint once outside the per-image loop (failing fast if the model
+checkpoint cannot be loaded), and applies classify_image to each image, saving the
+results in the specified output directory. When no input images are provided or
+matched, it returns an empty list without creating an output directory or loading
+the model.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -6452,7 +6509,10 @@ is a directory. Defaults to ".tif".</p>
 <span class="normal">1028</span>
 <span class="normal">1029</span>
 <span class="normal">1030</span>
-<span class="normal">1031</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_images</span><span class="p">(</span>
+<span class="normal">1031</span>
+<span class="normal">1032</span>
+<span class="normal">1033</span>
+<span class="normal">1034</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_images</span><span class="p">(</span>
     <span class="n">image_paths</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
     <span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -6465,9 +6525,12 @@ is a directory. Defaults to ".tif".</p>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Classify multiple geospatial images using a trained semantic segmentation model.</span>
 
-<span class="sd">    This function accepts either a list of image paths or a directory containing images</span>
-<span class="sd">    and applies the classify_image function to each image, saving the results in the</span>
-<span class="sd">    specified output directory.</span>
+<span class="sd">    This function accepts either a list of image paths or a directory containing images,</span>
+<span class="sd">    loads the checkpoint once outside the per-image loop (failing fast if the model</span>
+<span class="sd">    checkpoint cannot be loaded), and applies classify_image to each image, saving the</span>
+<span class="sd">    results in the specified output directory. When no input images are provided or</span>
+<span class="sd">    matched, it returns an empty list without creating an output directory or loading</span>
+<span class="sd">    the model.</span>
 
 <span class="sd">    Parameters:</span>
 <span class="sd">        image_paths (str or list): Either a directory path containing images or a list</span>
