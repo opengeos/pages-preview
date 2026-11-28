@@ -1,1 +1,0 @@
-import{G as r}from"./builtin-plugin-metadata-BQCRBHvF.js";import{t as o}from"./maplibre-osm-downloader-Br7jolC4.js";export{r as OSM_DOWNLOADER_PLUGIN_ID,o as default,o as maplibreOsmDownloaderPlugin};

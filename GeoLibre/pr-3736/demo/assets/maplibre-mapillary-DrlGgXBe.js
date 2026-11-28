@@ -1,0 +1,1 @@
+import{B as a}from"./builtin-plugin-metadata-KXikcseS.js";import{n as r,t as l}from"./maplibre-mapillary-BnIbUDid.js";export{a as MAPILLARY_PLUGIN_ID,l as maplibreMapillaryPlugin,r as setMapillaryLabels};
