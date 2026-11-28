@@ -1,0 +1,1 @@
+import{tt as t}from"./builtin-plugin-metadata-CNquu5Vk.js";import{n as a,t as e}from"./maplibre-satellite-embeddings-Bu2C50z4.js";export{t as SATELLITE_EMBEDDINGS_PLUGIN_ID,e as default,e as maplibreSatelliteEmbeddingsPlugin,a as setSatelliteEmbeddingsFileSaver};
