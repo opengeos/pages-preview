@@ -6290,14 +6290,20 @@
 <span class="normal">18</span>
 <span class="normal">19</span>
 <span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">geoai.foundation_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">FoundationSegmenter</span><span class="p">,</span> <span class="n">load_foundation_model</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">geoai.foundation_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">FoundationSegmenter</span><span class="p">,</span> <span class="n">load_foundation_model</span>
 
-<span class="c1"># Use a transformer backbone with nn.Linear projections so LoRA adapters are injected</span>
+<span class="c1"># Use a transformer backbone with nn.Linear projections so LoRA adapters are injected.</span>
+<span class="c1"># vit_tiny_patch16_224 expects 224x224 inputs by default; pass dynamic_img_size=True</span>
+<span class="c1"># (or img_size=256) to support arbitrary patch-divisible tile sizes such as 256x256.</span>
 <span class="n">backbone</span> <span class="o">=</span> <span class="n">load_foundation_model</span><span class="p">(</span>
     <span class="s2">"vit_tiny_patch16_224"</span><span class="p">,</span>
     <span class="n">backend</span><span class="o">=</span><span class="s2">"timm"</span><span class="p">,</span>
     <span class="n">pretrained</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">wrap</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="n">dynamic_img_size</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 
 <span class="n">segmenter</span> <span class="o">=</span> <span class="n">FoundationSegmenter</span><span class="p">(</span>
