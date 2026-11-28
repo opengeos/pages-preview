@@ -1440,6 +1440,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../examples/foundation_model_adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  foundation_model_adapters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../examples/foundation_models/" class="md-nav__link">
         
   
@@ -1448,6 +1475,33 @@
     
   
   foundation_models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/geo_embedding_search_and_change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  geo_embedding_search_and_change
 
     
   </span>
@@ -15300,9 +15354,7 @@ Shapefile, or GeoParquet) for polygonized change regions.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/change_detection.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2667</span>
-<span class="normal">2668</span>
-<span class="normal">2669</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2669</span>
 <span class="normal">2670</span>
 <span class="normal">2671</span>
 <span class="normal">2672</span>
@@ -15615,7 +15667,35 @@ Shapefile, or GeoParquet) for polygonized change regions.</p>
 <span class="normal">2979</span>
 <span class="normal">2980</span>
 <span class="normal">2981</span>
-<span class="normal">2982</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">embedding_change_detection</span><span class="p">(</span>
+<span class="normal">2982</span>
+<span class="normal">2983</span>
+<span class="normal">2984</span>
+<span class="normal">2985</span>
+<span class="normal">2986</span>
+<span class="normal">2987</span>
+<span class="normal">2988</span>
+<span class="normal">2989</span>
+<span class="normal">2990</span>
+<span class="normal">2991</span>
+<span class="normal">2992</span>
+<span class="normal">2993</span>
+<span class="normal">2994</span>
+<span class="normal">2995</span>
+<span class="normal">2996</span>
+<span class="normal">2997</span>
+<span class="normal">2998</span>
+<span class="normal">2999</span>
+<span class="normal">3000</span>
+<span class="normal">3001</span>
+<span class="normal">3002</span>
+<span class="normal">3003</span>
+<span class="normal">3004</span>
+<span class="normal">3005</span>
+<span class="normal">3006</span>
+<span class="normal">3007</span>
+<span class="normal">3008</span>
+<span class="normal">3009</span>
+<span class="normal">3010</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">embedding_change_detection</span><span class="p">(</span>
     <span class="n">embedding_t1</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
     <span class="n">embedding_t2</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -15723,8 +15803,10 @@ Shapefile, or GeoParquet) for polygonized change regions.</p>
                         <span class="s2">"rasters lack a CRS."</span>
                     <span class="p">)</span>
                 <span class="n">src2_data</span> <span class="o">=</span> <span class="n">src2</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+                <span class="n">invalid_src2</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">src2_data</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">nodata2</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">nodata2</span><span class="p">):</span>
-                    <span class="n">src2_data</span><span class="p">[</span><span class="n">src2_data</span> <span class="o">==</span> <span class="n">nodata2</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+                    <span class="n">invalid_src2</span> <span class="o">|=</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">src2_data</span> <span class="o">==</span> <span class="n">nodata2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="n">src2_data</span><span class="p">[:,</span> <span class="n">invalid_src2</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
                 <span class="n">arr2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span>
                     <span class="p">(</span><span class="n">t1_count</span><span class="p">,</span> <span class="n">t1_height</span><span class="p">,</span> <span class="n">t1_width</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span>
                 <span class="p">)</span>
@@ -15770,16 +15852,26 @@ Shapefile, or GeoParquet) for polygonized change regions.</p>
     <span class="n">safe_a2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">valid_mask</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:],</span> <span class="n">arr2</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">metric_key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"cosine"</span><span class="p">,</span> <span class="s2">"angular"</span><span class="p">):</span>
-        <span class="n">norm1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">safe_a1</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">norm2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">safe_a2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="n">denom</span> <span class="o">=</span> <span class="n">norm1</span> <span class="o">*</span> <span class="n">norm2</span>
-        <span class="n">dot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">safe_a1</span> <span class="o">*</span> <span class="n">safe_a2</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">a1_64</span> <span class="o">=</span> <span class="n">safe_a1</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">a2_64</span> <span class="o">=</span> <span class="n">safe_a2</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">norm1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a1_64</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">norm2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a2_64</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-        <span class="n">cos_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-        <span class="n">nonzero</span> <span class="o">=</span> <span class="n">valid_mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">denom</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">)</span>
-        <span class="n">cos_sim</span><span class="p">[</span><span class="n">nonzero</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">dot</span><span class="p">[</span><span class="n">nonzero</span><span class="p">]</span> <span class="o">/</span> <span class="n">denom</span><span class="p">[</span><span class="n">nonzero</span><span class="p">],</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+        <span class="n">nz1</span> <span class="o">=</span> <span class="n">valid_mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">norm1</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">nz2</span> <span class="o">=</span> <span class="n">valid_mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">norm2</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="n">both_nz</span> <span class="o">=</span> <span class="n">nz1</span> <span class="o">&amp;</span> <span class="n">nz2</span>
 
-        <span class="n">both_zero</span> <span class="o">=</span> <span class="n">valid_mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">norm1</span> <span class="o">&lt;=</span> <span class="mf">1e-12</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">norm2</span> <span class="o">&lt;=</span> <span class="mf">1e-12</span><span class="p">)</span>
+        <span class="n">u1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">a1_64</span><span class="p">)</span>
+        <span class="n">u2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">a2_64</span><span class="p">)</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">a1_64</span><span class="p">,</span> <span class="n">norm1</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:],</span> <span class="n">out</span><span class="o">=</span><span class="n">u1</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">nz1</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span>
+        <span class="n">np</span><span class="o">.</span><span class="n">divide</span><span class="p">(</span><span class="n">a2_64</span><span class="p">,</span> <span class="n">norm2</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:],</span> <span class="n">out</span><span class="o">=</span><span class="n">u2</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">nz2</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span>
+
+        <span class="n">cos_sim</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+        <span class="n">cos_sim</span><span class="p">[</span><span class="n">both_nz</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span>
+            <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">u1</span><span class="p">[:,</span> <span class="n">both_nz</span><span class="p">]</span> <span class="o">*</span> <span class="n">u2</span><span class="p">[:,</span> <span class="n">both_nz</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span>
+        <span class="p">)</span>
+
+        <span class="n">both_zero</span> <span class="o">=</span> <span class="n">valid_mask</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">norm1</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">norm2</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">)</span>
         <span class="n">cos_sim</span><span class="p">[</span><span class="n">both_zero</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
 
         <span class="k">if</span> <span class="n">metric_key</span> <span class="o">==</span> <span class="s2">"cosine"</span><span class="p">:</span>
@@ -15871,30 +15963,44 @@ Shapefile, or GeoParquet) for polygonized change regions.</p>
     <span class="n">gdf</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">vector_output_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">rasterio.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometry_mask</span><span class="p">,</span> <span class="n">shapes</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">rasterio.features</span><span class="w"> </span><span class="kn">import</span> <span class="n">shapes</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">ndimage</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">shape</span>
 
         <span class="n">records</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="n">geoms</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">geom_dict</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">shapes</span><span class="p">(</span>
-            <span class="n">binary_mask</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="p">(</span><span class="n">binary_mask</span> <span class="o">==</span> <span class="mi">1</span><span class="p">),</span> <span class="n">transform</span><span class="o">=</span><span class="n">out_transform</span>
-        <span class="p">):</span>
-            <span class="k">if</span> <span class="n">val</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="k">continue</span>
-            <span class="n">poly</span> <span class="o">=</span> <span class="n">shape</span><span class="p">(</span><span class="n">geom_dict</span><span class="p">)</span>
-            <span class="n">area</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">poly</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">min_area</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">area</span> <span class="o">&lt;</span> <span class="n">min_area</span><span class="p">:</span>
-                <span class="k">continue</span>
-            <span class="n">poly_mask</span> <span class="o">=</span> <span class="o">~</span><span class="n">geometry_mask</span><span class="p">(</span>
-                <span class="p">[</span><span class="n">geom_dict</span><span class="p">],</span>
-                <span class="n">out_shape</span><span class="o">=</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="n">width</span><span class="p">),</span>
-                <span class="n">transform</span><span class="o">=</span><span class="n">out_transform</span><span class="p">,</span>
-                <span class="n">invert</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">labeled</span><span class="p">,</span> <span class="n">num_features</span> <span class="o">=</span> <span class="n">ndimage</span><span class="o">.</span><span class="n">label</span><span class="p">(</span><span class="n">binary_mask</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">num_features</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">flat_labels</span> <span class="o">=</span> <span class="n">labeled</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+            <span class="n">flat_valid</span> <span class="o">=</span> <span class="n">valid_mask</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">flat_labels</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">valid_labels</span> <span class="o">=</span> <span class="n">flat_labels</span><span class="p">[</span><span class="n">flat_valid</span><span class="p">]</span>
+            <span class="n">valid_changes</span> <span class="o">=</span> <span class="n">change_map</span><span class="o">.</span><span class="n">ravel</span><span class="p">()[</span><span class="n">flat_valid</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="n">label_counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">valid_labels</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">num_features</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">label_sums</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span>
+                <span class="n">valid_labels</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">valid_changes</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">num_features</span> <span class="o">+</span> <span class="mi">1</span>
             <span class="p">)</span>
-            <span class="n">poly_vals</span> <span class="o">=</span> <span class="n">change_map</span><span class="p">[</span><span class="n">poly_mask</span> <span class="o">&amp;</span> <span class="n">valid_mask</span><span class="p">]</span>
-            <span class="n">mean_val</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">poly_vals</span><span class="p">))</span> <span class="k">if</span> <span class="n">poly_vals</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
-            <span class="n">geoms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">poly</span><span class="p">)</span>
-            <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s2">"area"</span><span class="p">:</span> <span class="n">area</span><span class="p">,</span> <span class="s2">"mean_change"</span><span class="p">:</span> <span class="n">mean_val</span><span class="p">})</span>
+            <span class="n">label_means</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">num_features</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+            <span class="n">has_pixels</span> <span class="o">=</span> <span class="n">label_counts</span> <span class="o">&gt;</span> <span class="mi">0</span>
+            <span class="n">label_means</span><span class="p">[</span><span class="n">has_pixels</span><span class="p">]</span> <span class="o">=</span> <span class="n">label_sums</span><span class="p">[</span><span class="n">has_pixels</span><span class="p">]</span> <span class="o">/</span> <span class="n">label_counts</span><span class="p">[</span><span class="n">has_pixels</span><span class="p">]</span>
+
+            <span class="n">labeled_i32</span> <span class="o">=</span> <span class="n">labeled</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int32</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">geom_dict</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">shapes</span><span class="p">(</span>
+                <span class="n">labeled_i32</span><span class="p">,</span>
+                <span class="n">mask</span><span class="o">=</span><span class="p">(</span><span class="n">labeled_i32</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span>
+                <span class="n">connectivity</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+                <span class="n">transform</span><span class="o">=</span><span class="n">out_transform</span><span class="p">,</span>
+            <span class="p">):</span>
+                <span class="n">label_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">val</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">label_id</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">label_id</span> <span class="o">&gt;</span> <span class="n">num_features</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">poly</span> <span class="o">=</span> <span class="n">shape</span><span class="p">(</span><span class="n">geom_dict</span><span class="p">)</span>
+                <span class="n">area</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">poly</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">min_area</span> <span class="o">&gt;</span> <span class="mf">0.0</span> <span class="ow">and</span> <span class="n">area</span> <span class="o">&lt;</span> <span class="n">min_area</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">geoms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">poly</span><span class="p">)</span>
+                <span class="n">records</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="p">{</span><span class="s2">"area"</span><span class="p">:</span> <span class="n">area</span><span class="p">,</span> <span class="s2">"mean_change"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">label_means</span><span class="p">[</span><span class="n">label_id</span><span class="p">])}</span>
+                <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">geoms</span><span class="p">:</span>
             <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">geoms</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">crs</span><span class="p">)</span>
