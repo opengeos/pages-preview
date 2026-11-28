@@ -6220,40 +6220,7 @@ Defaults to True.</p>
 
               <details class="mkdocstrings-source">
                 <summary>Source code in <code>geoai/inference.py</code></summary>
-                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1292</span>
-<span class="normal">1293</span>
-<span class="normal">1294</span>
-<span class="normal">1295</span>
-<span class="normal">1296</span>
-<span class="normal">1297</span>
-<span class="normal">1298</span>
-<span class="normal">1299</span>
-<span class="normal">1300</span>
-<span class="normal">1301</span>
-<span class="normal">1302</span>
-<span class="normal">1303</span>
-<span class="normal">1304</span>
-<span class="normal">1305</span>
-<span class="normal">1306</span>
-<span class="normal">1307</span>
-<span class="normal">1308</span>
-<span class="normal">1309</span>
-<span class="normal">1310</span>
-<span class="normal">1311</span>
-<span class="normal">1312</span>
-<span class="normal">1313</span>
-<span class="normal">1314</span>
-<span class="normal">1315</span>
-<span class="normal">1316</span>
-<span class="normal">1317</span>
-<span class="normal">1318</span>
-<span class="normal">1319</span>
-<span class="normal">1320</span>
-<span class="normal">1321</span>
-<span class="normal">1322</span>
-<span class="normal">1323</span>
-<span class="normal">1324</span>
-<span class="normal">1325</span>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1325</span>
 <span class="normal">1326</span>
 <span class="normal">1327</span>
 <span class="normal">1328</span>
@@ -7263,7 +7230,58 @@ Defaults to True.</p>
 <span class="normal">2332</span>
 <span class="normal">2333</span>
 <span class="normal">2334</span>
-<span class="normal">2335</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TiledRasterPredictor</span><span class="p">:</span>
+<span class="normal">2335</span>
+<span class="normal">2336</span>
+<span class="normal">2337</span>
+<span class="normal">2338</span>
+<span class="normal">2339</span>
+<span class="normal">2340</span>
+<span class="normal">2341</span>
+<span class="normal">2342</span>
+<span class="normal">2343</span>
+<span class="normal">2344</span>
+<span class="normal">2345</span>
+<span class="normal">2346</span>
+<span class="normal">2347</span>
+<span class="normal">2348</span>
+<span class="normal">2349</span>
+<span class="normal">2350</span>
+<span class="normal">2351</span>
+<span class="normal">2352</span>
+<span class="normal">2353</span>
+<span class="normal">2354</span>
+<span class="normal">2355</span>
+<span class="normal">2356</span>
+<span class="normal">2357</span>
+<span class="normal">2358</span>
+<span class="normal">2359</span>
+<span class="normal">2360</span>
+<span class="normal">2361</span>
+<span class="normal">2362</span>
+<span class="normal">2363</span>
+<span class="normal">2364</span>
+<span class="normal">2365</span>
+<span class="normal">2366</span>
+<span class="normal">2367</span>
+<span class="normal">2368</span>
+<span class="normal">2369</span>
+<span class="normal">2370</span>
+<span class="normal">2371</span>
+<span class="normal">2372</span>
+<span class="normal">2373</span>
+<span class="normal">2374</span>
+<span class="normal">2375</span>
+<span class="normal">2376</span>
+<span class="normal">2377</span>
+<span class="normal">2378</span>
+<span class="normal">2379</span>
+<span class="normal">2380</span>
+<span class="normal">2381</span>
+<span class="normal">2382</span>
+<span class="normal">2383</span>
+<span class="normal">2384</span>
+<span class="normal">2385</span>
+<span class="normal">2386</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TiledRasterPredictor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Out-of-core row-strip streaming tiled inference engine for GeoTIFFs.</span>
 
 <span class="sd">    Maintains a bounded rolling ring buffer of height ``tile_size`` rather than</span>
@@ -7454,7 +7472,11 @@ Defaults to True.</p>
 
                 <span class="n">restored</span> <span class="o">=</span> <span class="n">_tta_inverse_views</span><span class="p">(</span><span class="n">raw_outputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tta_views</span><span class="p">)</span>
                 <span class="n">stacked</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">restored</span><span class="p">,</span> <span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># (K, B, C, H, W)</span>
-                <span class="n">mean_pred</span> <span class="o">=</span> <span class="n">stacked</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="c1"># Avoid float32 intermediate-sum overflow on large finite predictions</span>
+                <span class="k">if</span> <span class="n">stacked</span><span class="o">.</span><span class="n">device</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"mps"</span><span class="p">:</span>
+                    <span class="n">mean_pred</span> <span class="o">=</span> <span class="p">(</span><span class="n">stacked</span> <span class="o">/</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tta_views</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">mean_pred</span> <span class="o">=</span> <span class="n">stacked</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
                 <span class="n">var_np</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="k">if</span> <span class="n">need_tta_variance</span><span class="p">:</span>
                     <span class="n">var_tensor</span> <span class="o">=</span> <span class="n">stacked</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">unbiased</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># (B, C, H, W)</span>
@@ -7710,10 +7732,15 @@ Defaults to True.</p>
                 <span class="s2">"nodata"</span><span class="p">:</span> <span class="n">_norm_nodata_meta</span><span class="p">(</span><span class="n">src_nodata</span><span class="p">),</span>
                 <span class="s2">"has_preprocess_fn"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="s2">"has_postprocess_fn"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">postprocess_fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
-                <span class="s2">"model_fingerprint"</span><span class="p">:</span> <span class="n">_fingerprint_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">),</span>
-                <span class="s2">"preprocess_fingerprint"</span><span class="p">:</span> <span class="n">_fingerprint_callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span><span class="p">),</span>
-                <span class="s2">"postprocess_fingerprint"</span><span class="p">:</span> <span class="n">_fingerprint_callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">postprocess_fn</span><span class="p">),</span>
             <span class="p">}</span>
+            <span class="k">if</span> <span class="n">checkpoint_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">expected_job</span><span class="p">[</span><span class="s2">"model_fingerprint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_fingerprint_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+                <span class="n">expected_job</span><span class="p">[</span><span class="s2">"preprocess_fingerprint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_fingerprint_callable</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span>
+                <span class="p">)</span>
+                <span class="n">expected_job</span><span class="p">[</span><span class="s2">"postprocess_fingerprint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_fingerprint_callable</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">postprocess_fn</span>
+                <span class="p">)</span>
 
             <span class="k">def</span><span class="w"> </span><span class="nf">_checkpoint_matches</span><span class="p">(</span><span class="n">ckpt_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
                 <span class="n">ckpt_in</span> <span class="o">=</span> <span class="n">ckpt_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"input_raster"</span><span class="p">)</span>
@@ -8078,19 +8105,28 @@ Defaults to True.</p>
                             <span class="n">src_r_off</span> <span class="p">:</span> <span class="n">src_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span>
                         <span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
+                        <span class="n">w_3d</span> <span class="o">=</span> <span class="n">w_crop</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+                        <span class="n">weighted_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">pred_crop</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                        <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span>
+                            <span class="n">pred_crop</span><span class="p">,</span> <span class="n">w_3d</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">weighted_pred</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">w_3d</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+                        <span class="p">)</span>
                         <span class="n">output_sum</span><span class="p">[</span>
                             <span class="p">:,</span> <span class="n">dst_r_off</span> <span class="p">:</span> <span class="n">dst_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="n">col_start</span><span class="p">:</span><span class="n">col_end</span>
-                        <span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">pred_crop</span> <span class="o">*</span> <span class="n">w_crop</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span>
+                        <span class="p">]</span> <span class="o">+=</span> <span class="n">weighted_pred</span>
                         <span class="n">weight_sum</span><span class="p">[</span>
                             <span class="p">:,</span> <span class="n">dst_r_off</span> <span class="p">:</span> <span class="n">dst_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="n">col_start</span><span class="p">:</span><span class="n">col_end</span>
-                        <span class="p">]</span> <span class="o">+=</span> <span class="n">w_crop</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+                        <span class="p">]</span> <span class="o">+=</span> <span class="n">w_3d</span>
                         <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">var_np</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                             <span class="n">var_crop</span> <span class="o">=</span> <span class="n">var_np</span><span class="p">[</span>
                                 <span class="n">i</span><span class="p">,</span> <span class="n">src_r_off</span> <span class="p">:</span> <span class="n">src_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span>
                             <span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                            <span class="n">weighted_var</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">var_crop</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                            <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span>
+                                <span class="n">var_crop</span><span class="p">,</span> <span class="n">w_crop</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">weighted_var</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">w_crop</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+                            <span class="p">)</span>
                             <span class="n">unc_var_sum</span><span class="p">[</span>
                                 <span class="n">dst_r_off</span> <span class="p">:</span> <span class="n">dst_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="n">col_start</span><span class="p">:</span><span class="n">col_end</span>
-                            <span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">var_crop</span> <span class="o">*</span> <span class="n">w_crop</span><span class="p">)</span>
+                            <span class="p">]</span> <span class="o">+=</span> <span class="n">weighted_var</span>
 
             <span class="c1"># Restore carry-over ring buffer on resume</span>
             <span class="n">buf_row0</span> <span class="o">=</span> <span class="p">(</span>
@@ -8550,44 +8586,7 @@ masked as NoData in the output and uncertainty rasters.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1547</span>
-<span class="normal">1548</span>
-<span class="normal">1549</span>
-<span class="normal">1550</span>
-<span class="normal">1551</span>
-<span class="normal">1552</span>
-<span class="normal">1553</span>
-<span class="normal">1554</span>
-<span class="normal">1555</span>
-<span class="normal">1556</span>
-<span class="normal">1557</span>
-<span class="normal">1558</span>
-<span class="normal">1559</span>
-<span class="normal">1560</span>
-<span class="normal">1561</span>
-<span class="normal">1562</span>
-<span class="normal">1563</span>
-<span class="normal">1564</span>
-<span class="normal">1565</span>
-<span class="normal">1566</span>
-<span class="normal">1567</span>
-<span class="normal">1568</span>
-<span class="normal">1569</span>
-<span class="normal">1570</span>
-<span class="normal">1571</span>
-<span class="normal">1572</span>
-<span class="normal">1573</span>
-<span class="normal">1574</span>
-<span class="normal">1575</span>
-<span class="normal">1576</span>
-<span class="normal">1577</span>
-<span class="normal">1578</span>
-<span class="normal">1579</span>
-<span class="normal">1580</span>
-<span class="normal">1581</span>
-<span class="normal">1582</span>
-<span class="normal">1583</span>
-<span class="normal">1584</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1584</span>
 <span class="normal">1585</span>
 <span class="normal">1586</span>
 <span class="normal">1587</span>
@@ -9338,7 +9337,58 @@ masked as NoData in the output and uncertainty rasters.</p>
 <span class="normal">2332</span>
 <span class="normal">2333</span>
 <span class="normal">2334</span>
-<span class="normal">2335</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
+<span class="normal">2335</span>
+<span class="normal">2336</span>
+<span class="normal">2337</span>
+<span class="normal">2338</span>
+<span class="normal">2339</span>
+<span class="normal">2340</span>
+<span class="normal">2341</span>
+<span class="normal">2342</span>
+<span class="normal">2343</span>
+<span class="normal">2344</span>
+<span class="normal">2345</span>
+<span class="normal">2346</span>
+<span class="normal">2347</span>
+<span class="normal">2348</span>
+<span class="normal">2349</span>
+<span class="normal">2350</span>
+<span class="normal">2351</span>
+<span class="normal">2352</span>
+<span class="normal">2353</span>
+<span class="normal">2354</span>
+<span class="normal">2355</span>
+<span class="normal">2356</span>
+<span class="normal">2357</span>
+<span class="normal">2358</span>
+<span class="normal">2359</span>
+<span class="normal">2360</span>
+<span class="normal">2361</span>
+<span class="normal">2362</span>
+<span class="normal">2363</span>
+<span class="normal">2364</span>
+<span class="normal">2365</span>
+<span class="normal">2366</span>
+<span class="normal">2367</span>
+<span class="normal">2368</span>
+<span class="normal">2369</span>
+<span class="normal">2370</span>
+<span class="normal">2371</span>
+<span class="normal">2372</span>
+<span class="normal">2373</span>
+<span class="normal">2374</span>
+<span class="normal">2375</span>
+<span class="normal">2376</span>
+<span class="normal">2377</span>
+<span class="normal">2378</span>
+<span class="normal">2379</span>
+<span class="normal">2380</span>
+<span class="normal">2381</span>
+<span class="normal">2382</span>
+<span class="normal">2383</span>
+<span class="normal">2384</span>
+<span class="normal">2385</span>
+<span class="normal">2386</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -9530,10 +9580,15 @@ masked as NoData in the output and uncertainty rasters.</p>
             <span class="s2">"nodata"</span><span class="p">:</span> <span class="n">_norm_nodata_meta</span><span class="p">(</span><span class="n">src_nodata</span><span class="p">),</span>
             <span class="s2">"has_preprocess_fn"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
             <span class="s2">"has_postprocess_fn"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">postprocess_fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="s2">"model_fingerprint"</span><span class="p">:</span> <span class="n">_fingerprint_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">),</span>
-            <span class="s2">"preprocess_fingerprint"</span><span class="p">:</span> <span class="n">_fingerprint_callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span><span class="p">),</span>
-            <span class="s2">"postprocess_fingerprint"</span><span class="p">:</span> <span class="n">_fingerprint_callable</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">postprocess_fn</span><span class="p">),</span>
         <span class="p">}</span>
+        <span class="k">if</span> <span class="n">checkpoint_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">expected_job</span><span class="p">[</span><span class="s2">"model_fingerprint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_fingerprint_model</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="p">)</span>
+            <span class="n">expected_job</span><span class="p">[</span><span class="s2">"preprocess_fingerprint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_fingerprint_callable</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span>
+            <span class="p">)</span>
+            <span class="n">expected_job</span><span class="p">[</span><span class="s2">"postprocess_fingerprint"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_fingerprint_callable</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">postprocess_fn</span>
+            <span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">_checkpoint_matches</span><span class="p">(</span><span class="n">ckpt_data</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
             <span class="n">ckpt_in</span> <span class="o">=</span> <span class="n">ckpt_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"input_raster"</span><span class="p">)</span>
@@ -9898,19 +9953,28 @@ masked as NoData in the output and uncertainty rasters.</p>
                         <span class="n">src_r_off</span> <span class="p">:</span> <span class="n">src_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span>
                     <span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
+                    <span class="n">w_3d</span> <span class="o">=</span> <span class="n">w_crop</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+                    <span class="n">weighted_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">pred_crop</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                    <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span>
+                        <span class="n">pred_crop</span><span class="p">,</span> <span class="n">w_3d</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">weighted_pred</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">w_3d</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+                    <span class="p">)</span>
                     <span class="n">output_sum</span><span class="p">[</span>
                         <span class="p">:,</span> <span class="n">dst_r_off</span> <span class="p">:</span> <span class="n">dst_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="n">col_start</span><span class="p">:</span><span class="n">col_end</span>
-                    <span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">pred_crop</span> <span class="o">*</span> <span class="n">w_crop</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:])</span>
+                    <span class="p">]</span> <span class="o">+=</span> <span class="n">weighted_pred</span>
                     <span class="n">weight_sum</span><span class="p">[</span>
                         <span class="p">:,</span> <span class="n">dst_r_off</span> <span class="p">:</span> <span class="n">dst_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="n">col_start</span><span class="p">:</span><span class="n">col_end</span>
-                    <span class="p">]</span> <span class="o">+=</span> <span class="n">w_crop</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+                    <span class="p">]</span> <span class="o">+=</span> <span class="n">w_3d</span>
                     <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">var_np</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">var_crop</span> <span class="o">=</span> <span class="n">var_np</span><span class="p">[</span>
                             <span class="n">i</span><span class="p">,</span> <span class="n">src_r_off</span> <span class="p">:</span> <span class="n">src_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span>
                         <span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+                        <span class="n">weighted_var</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">var_crop</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+                        <span class="n">np</span><span class="o">.</span><span class="n">multiply</span><span class="p">(</span>
+                            <span class="n">var_crop</span><span class="p">,</span> <span class="n">w_crop</span><span class="p">,</span> <span class="n">out</span><span class="o">=</span><span class="n">weighted_var</span><span class="p">,</span> <span class="n">where</span><span class="o">=</span><span class="n">w_crop</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
+                        <span class="p">)</span>
                         <span class="n">unc_var_sum</span><span class="p">[</span>
                             <span class="n">dst_r_off</span> <span class="p">:</span> <span class="n">dst_r_off</span> <span class="o">+</span> <span class="n">h_write</span><span class="p">,</span> <span class="n">col_start</span><span class="p">:</span><span class="n">col_end</span>
-                        <span class="p">]</span> <span class="o">+=</span> <span class="p">(</span><span class="n">var_crop</span> <span class="o">*</span> <span class="n">w_crop</span><span class="p">)</span>
+                        <span class="p">]</span> <span class="o">+=</span> <span class="n">weighted_var</span>
 
         <span class="c1"># Restore carry-over ring buffer on resume</span>
         <span class="n">buf_row0</span> <span class="o">=</span> <span class="p">(</span>
@@ -13005,58 +13069,7 @@ of a list of dictionaries. Defaults to False.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2444</span>
-<span class="normal">2445</span>
-<span class="normal">2446</span>
-<span class="normal">2447</span>
-<span class="normal">2448</span>
-<span class="normal">2449</span>
-<span class="normal">2450</span>
-<span class="normal">2451</span>
-<span class="normal">2452</span>
-<span class="normal">2453</span>
-<span class="normal">2454</span>
-<span class="normal">2455</span>
-<span class="normal">2456</span>
-<span class="normal">2457</span>
-<span class="normal">2458</span>
-<span class="normal">2459</span>
-<span class="normal">2460</span>
-<span class="normal">2461</span>
-<span class="normal">2462</span>
-<span class="normal">2463</span>
-<span class="normal">2464</span>
-<span class="normal">2465</span>
-<span class="normal">2466</span>
-<span class="normal">2467</span>
-<span class="normal">2468</span>
-<span class="normal">2469</span>
-<span class="normal">2470</span>
-<span class="normal">2471</span>
-<span class="normal">2472</span>
-<span class="normal">2473</span>
-<span class="normal">2474</span>
-<span class="normal">2475</span>
-<span class="normal">2476</span>
-<span class="normal">2477</span>
-<span class="normal">2478</span>
-<span class="normal">2479</span>
-<span class="normal">2480</span>
-<span class="normal">2481</span>
-<span class="normal">2482</span>
-<span class="normal">2483</span>
-<span class="normal">2484</span>
-<span class="normal">2485</span>
-<span class="normal">2486</span>
-<span class="normal">2487</span>
-<span class="normal">2488</span>
-<span class="normal">2489</span>
-<span class="normal">2490</span>
-<span class="normal">2491</span>
-<span class="normal">2492</span>
-<span class="normal">2493</span>
-<span class="normal">2494</span>
-<span class="normal">2495</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2495</span>
 <span class="normal">2496</span>
 <span class="normal">2497</span>
 <span class="normal">2498</span>
@@ -13199,7 +13212,58 @@ of a list of dictionaries. Defaults to False.</p>
 <span class="normal">2635</span>
 <span class="normal">2636</span>
 <span class="normal">2637</span>
-<span class="normal">2638</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rank_uncertain_tiles</span><span class="p">(</span>
+<span class="normal">2638</span>
+<span class="normal">2639</span>
+<span class="normal">2640</span>
+<span class="normal">2641</span>
+<span class="normal">2642</span>
+<span class="normal">2643</span>
+<span class="normal">2644</span>
+<span class="normal">2645</span>
+<span class="normal">2646</span>
+<span class="normal">2647</span>
+<span class="normal">2648</span>
+<span class="normal">2649</span>
+<span class="normal">2650</span>
+<span class="normal">2651</span>
+<span class="normal">2652</span>
+<span class="normal">2653</span>
+<span class="normal">2654</span>
+<span class="normal">2655</span>
+<span class="normal">2656</span>
+<span class="normal">2657</span>
+<span class="normal">2658</span>
+<span class="normal">2659</span>
+<span class="normal">2660</span>
+<span class="normal">2661</span>
+<span class="normal">2662</span>
+<span class="normal">2663</span>
+<span class="normal">2664</span>
+<span class="normal">2665</span>
+<span class="normal">2666</span>
+<span class="normal">2667</span>
+<span class="normal">2668</span>
+<span class="normal">2669</span>
+<span class="normal">2670</span>
+<span class="normal">2671</span>
+<span class="normal">2672</span>
+<span class="normal">2673</span>
+<span class="normal">2674</span>
+<span class="normal">2675</span>
+<span class="normal">2676</span>
+<span class="normal">2677</span>
+<span class="normal">2678</span>
+<span class="normal">2679</span>
+<span class="normal">2680</span>
+<span class="normal">2681</span>
+<span class="normal">2682</span>
+<span class="normal">2683</span>
+<span class="normal">2684</span>
+<span class="normal">2685</span>
+<span class="normal">2686</span>
+<span class="normal">2687</span>
+<span class="normal">2688</span>
+<span class="normal">2689</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rank_uncertain_tiles</span><span class="p">(</span>
     <span class="n">uncertainty_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">tile_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
     <span class="n">stride</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -13908,58 +13972,7 @@ and entropy. Defaults to True.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2338</span>
-<span class="normal">2339</span>
-<span class="normal">2340</span>
-<span class="normal">2341</span>
-<span class="normal">2342</span>
-<span class="normal">2343</span>
-<span class="normal">2344</span>
-<span class="normal">2345</span>
-<span class="normal">2346</span>
-<span class="normal">2347</span>
-<span class="normal">2348</span>
-<span class="normal">2349</span>
-<span class="normal">2350</span>
-<span class="normal">2351</span>
-<span class="normal">2352</span>
-<span class="normal">2353</span>
-<span class="normal">2354</span>
-<span class="normal">2355</span>
-<span class="normal">2356</span>
-<span class="normal">2357</span>
-<span class="normal">2358</span>
-<span class="normal">2359</span>
-<span class="normal">2360</span>
-<span class="normal">2361</span>
-<span class="normal">2362</span>
-<span class="normal">2363</span>
-<span class="normal">2364</span>
-<span class="normal">2365</span>
-<span class="normal">2366</span>
-<span class="normal">2367</span>
-<span class="normal">2368</span>
-<span class="normal">2369</span>
-<span class="normal">2370</span>
-<span class="normal">2371</span>
-<span class="normal">2372</span>
-<span class="normal">2373</span>
-<span class="normal">2374</span>
-<span class="normal">2375</span>
-<span class="normal">2376</span>
-<span class="normal">2377</span>
-<span class="normal">2378</span>
-<span class="normal">2379</span>
-<span class="normal">2380</span>
-<span class="normal">2381</span>
-<span class="normal">2382</span>
-<span class="normal">2383</span>
-<span class="normal">2384</span>
-<span class="normal">2385</span>
-<span class="normal">2386</span>
-<span class="normal">2387</span>
-<span class="normal">2388</span>
-<span class="normal">2389</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2389</span>
 <span class="normal">2390</span>
 <span class="normal">2391</span>
 <span class="normal">2392</span>
@@ -14011,7 +14024,58 @@ and entropy. Defaults to True.</p>
 <span class="normal">2438</span>
 <span class="normal">2439</span>
 <span class="normal">2440</span>
-<span class="normal">2441</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">stream_predict_geotiff</span><span class="p">(</span>
+<span class="normal">2441</span>
+<span class="normal">2442</span>
+<span class="normal">2443</span>
+<span class="normal">2444</span>
+<span class="normal">2445</span>
+<span class="normal">2446</span>
+<span class="normal">2447</span>
+<span class="normal">2448</span>
+<span class="normal">2449</span>
+<span class="normal">2450</span>
+<span class="normal">2451</span>
+<span class="normal">2452</span>
+<span class="normal">2453</span>
+<span class="normal">2454</span>
+<span class="normal">2455</span>
+<span class="normal">2456</span>
+<span class="normal">2457</span>
+<span class="normal">2458</span>
+<span class="normal">2459</span>
+<span class="normal">2460</span>
+<span class="normal">2461</span>
+<span class="normal">2462</span>
+<span class="normal">2463</span>
+<span class="normal">2464</span>
+<span class="normal">2465</span>
+<span class="normal">2466</span>
+<span class="normal">2467</span>
+<span class="normal">2468</span>
+<span class="normal">2469</span>
+<span class="normal">2470</span>
+<span class="normal">2471</span>
+<span class="normal">2472</span>
+<span class="normal">2473</span>
+<span class="normal">2474</span>
+<span class="normal">2475</span>
+<span class="normal">2476</span>
+<span class="normal">2477</span>
+<span class="normal">2478</span>
+<span class="normal">2479</span>
+<span class="normal">2480</span>
+<span class="normal">2481</span>
+<span class="normal">2482</span>
+<span class="normal">2483</span>
+<span class="normal">2484</span>
+<span class="normal">2485</span>
+<span class="normal">2486</span>
+<span class="normal">2487</span>
+<span class="normal">2488</span>
+<span class="normal">2489</span>
+<span class="normal">2490</span>
+<span class="normal">2491</span>
+<span class="normal">2492</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">stream_predict_geotiff</span><span class="p">(</span>
     <span class="n">model</span><span class="p">:</span> <span class="s2">"torch.nn.Module"</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
