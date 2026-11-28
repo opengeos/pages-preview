@@ -5823,9 +5823,7 @@ print(f"Available years: {years}")</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/tessera.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">488</span>
-<span class="normal">489</span>
-<span class="normal">490</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">490</span>
 <span class="normal">491</span>
 <span class="normal">492</span>
 <span class="normal">493</span>
@@ -5845,7 +5843,9 @@ print(f"Available years: {years}")</p>
 <span class="normal">507</span>
 <span class="normal">508</span>
 <span class="normal">509</span>
-<span class="normal">510</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_available_years</span><span class="p">(</span>
+<span class="normal">510</span>
+<span class="normal">511</span>
+<span class="normal">512</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_available_years</span><span class="p">(</span>
     <span class="n">dataset_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"v1"</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]:</span>
@@ -6112,9 +6112,7 @@ to focus on a specific region.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/tessera.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">265</span>
-<span class="normal">266</span>
-<span class="normal">267</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">267</span>
 <span class="normal">268</span>
 <span class="normal">269</span>
 <span class="normal">270</span>
@@ -6178,7 +6176,9 @@ to focus on a specific region.</p>
 <span class="normal">328</span>
 <span class="normal">329</span>
 <span class="normal">330</span>
-<span class="normal">331</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_coverage</span><span class="p">(</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_coverage</span><span class="p">(</span>
     <span class="n">year</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"tessera_coverage.png"</span><span class="p">,</span>
     <span class="n">region_bbox</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -6705,7 +6705,9 @@ region. If provided, overrides bbox.</p>
 <span class="normal">194</span>
 <span class="normal">195</span>
 <span class="normal">196</span>
-<span class="normal">197</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_download</span><span class="p">(</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_download</span><span class="p">(</span>
     <span class="n">bbox</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">lon</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">lat</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -6785,6 +6787,8 @@ region. If provided, overrides bbox.</p>
         <span class="kn">import</span><span class="w"> </span><span class="nn">geopandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">gpd</span>
 
         <span class="n">gdf</span> <span class="o">=</span> <span class="n">gpd</span><span class="o">.</span><span class="n">read_file</span><span class="p">(</span><span class="n">region_file</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">gdf</span><span class="o">.</span><span class="n">crs</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">gdf</span><span class="o">.</span><span class="n">crs</span><span class="p">)</span> <span class="o">!=</span> <span class="s2">"EPSG:4326"</span><span class="p">:</span>
+            <span class="n">gdf</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">to_crs</span><span class="p">(</span><span class="s2">"EPSG:4326"</span><span class="p">)</span>
         <span class="n">bounds</span> <span class="o">=</span> <span class="n">gdf</span><span class="o">.</span><span class="n">total_bounds</span>  <span class="c1"># (minx, miny, maxx, maxy)</span>
         <span class="n">bbox</span> <span class="o">=</span> <span class="p">(</span><span class="n">bounds</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">bounds</span><span class="p">[</span><span class="mi">3</span><span class="p">])</span>
     <span class="k">elif</span> <span class="n">bbox</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -7024,9 +7028,7 @@ for tile in tiles:
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/tessera.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">200</span>
-<span class="normal">201</span>
-<span class="normal">202</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">202</span>
 <span class="normal">203</span>
 <span class="normal">204</span>
 <span class="normal">205</span>
@@ -7086,7 +7088,9 @@ for tile in tiles:
 <span class="normal">259</span>
 <span class="normal">260</span>
 <span class="normal">261</span>
-<span class="normal">262</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_fetch_embeddings</span><span class="p">(</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_fetch_embeddings</span><span class="p">(</span>
     <span class="n">bbox</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2024</span><span class="p">,</span>
     <span class="n">bands</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -7343,9 +7347,7 @@ print(result.columns.tolist())</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/tessera.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">513</span>
-<span class="normal">514</span>
-<span class="normal">515</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">515</span>
 <span class="normal">516</span>
 <span class="normal">517</span>
 <span class="normal">518</span>
@@ -7483,7 +7485,18 @@ print(result.columns.tolist())</p>
 <span class="normal">650</span>
 <span class="normal">651</span>
 <span class="normal">652</span>
-<span class="normal">653</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_sample_points</span><span class="p">(</span>
+<span class="normal">653</span>
+<span class="normal">654</span>
+<span class="normal">655</span>
+<span class="normal">656</span>
+<span class="normal">657</span>
+<span class="normal">658</span>
+<span class="normal">659</span>
+<span class="normal">660</span>
+<span class="normal">661</span>
+<span class="normal">662</span>
+<span class="normal">663</span>
+<span class="normal">664</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_sample_points</span><span class="p">(</span>
     <span class="n">points</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="s2">"gpd.GeoDataFrame"</span><span class="p">],</span>
     <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2024</span><span class="p">,</span>
     <span class="n">embeddings_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -7566,51 +7579,60 @@ print(result.columns.tolist())</p>
         <span class="p">}</span>
 
     <span class="c1"># Sample each point</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">rasterio.warp</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform</span> <span class="k">as</span> <span class="n">transform_coords</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_sample_from_tile</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"crs"</span><span class="p">]</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">tile</span><span class="p">[</span><span class="s2">"crs"</span><span class="p">])</span> <span class="o">!=</span> <span class="s2">"EPSG:4326"</span><span class="p">:</span>
+            <span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="n">transform_coords</span><span class="p">(</span>
+                <span class="s2">"EPSG:4326"</span><span class="p">,</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"crs"</span><span class="p">],</span> <span class="p">[</span><span class="n">point_lon</span><span class="p">],</span> <span class="p">[</span><span class="n">point_lat</span><span class="p">]</span>
+            <span class="p">)</span>
+            <span class="n">px_x</span><span class="p">,</span> <span class="n">px_y</span> <span class="o">=</span> <span class="o">~</span><span class="n">tile</span><span class="p">[</span><span class="s2">"transform"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ys</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">px_x</span><span class="p">,</span> <span class="n">px_y</span> <span class="o">=</span> <span class="o">~</span><span class="n">tile</span><span class="p">[</span><span class="s2">"transform"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
+
+        <span class="n">px_x</span><span class="p">,</span> <span class="n">px_y</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">px_x</span><span class="p">)),</span> <span class="nb">int</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">px_y</span><span class="p">))</span>
+        <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"embedding"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">px_x</span> <span class="o">&lt;</span> <span class="n">w</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">px_y</span> <span class="o">&lt;</span> <span class="n">h</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"embedding"</span><span class="p">][</span><span class="n">px_y</span><span class="p">,</span> <span class="n">px_x</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
     <span class="n">embedding_values</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">gdf</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
         <span class="n">point_lon</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">x</span>
         <span class="n">point_lat</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">y</span>
 
-        <span class="c1"># Find the tile containing this point</span>
-        <span class="n">tile_lon</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">point_lon</span> <span class="o">/</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-        <span class="n">tile_lat</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">point_lat</span> <span class="o">/</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="c1"># Find the 0.1-degree tile containing this point using epsilon-guarded floor</span>
+        <span class="c1"># so exact decimal multiples like 0.3 / 0.1 (=2.9999999999999996) map cleanly.</span>
+        <span class="n">tile_lon</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">point_lon</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">tile_lat</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">point_lat</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 
-        <span class="n">tile</span> <span class="o">=</span> <span class="n">tile_data</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">tile_lon</span><span class="p">,</span> <span class="n">tile_lat</span><span class="p">))</span>
-        <span class="k">if</span> <span class="n">tile</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="c1"># Try nearby tiles</span>
-            <span class="n">found</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="c1"># Try the exact tile first to avoid scanning all tiles on every point</span>
+        <span class="n">sampled</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="n">exact_tile</span> <span class="o">=</span> <span class="n">tile_data</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">tile_lon</span><span class="p">,</span> <span class="n">tile_lat</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">exact_tile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">sampled</span> <span class="o">=</span> <span class="n">_sample_from_tile</span><span class="p">(</span><span class="n">exact_tile</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
+            <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"Error sampling point (</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">sampled</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="p">(</span><span class="n">tlon</span><span class="p">,</span> <span class="n">tlat</span><span class="p">),</span> <span class="n">tdata</span> <span class="ow">in</span> <span class="n">tile_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlon</span> <span class="o">-</span> <span class="n">point_lon</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.1</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlat</span> <span class="o">-</span> <span class="n">point_lat</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.1</span><span class="p">:</span>
-                    <span class="n">tile</span> <span class="o">=</span> <span class="n">tdata</span>
-                    <span class="n">found</span> <span class="o">=</span> <span class="kc">True</span>
-                    <span class="k">break</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="p">:</span>
-                <span class="n">embedding_values</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">]</span> <span class="o">*</span> <span class="mi">128</span><span class="p">)</span>
-                <span class="k">continue</span>
+                <span class="k">if</span> <span class="n">tdata</span> <span class="ow">is</span> <span class="n">exact_tile</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlon</span> <span class="o">-</span> <span class="n">point_lon</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.06</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlat</span> <span class="o">-</span> <span class="n">point_lat</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.06</span><span class="p">:</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">sampled</span> <span class="o">=</span> <span class="n">_sample_from_tile</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">sampled</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="k">break</span>
+                    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span>
+                            <span class="s2">"Error sampling point (</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span>
+                        <span class="p">)</span>
 
-        <span class="c1"># Convert point to pixel coordinates using the transform</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="kn">import</span><span class="w"> </span><span class="nn">rasterio</span>
-            <span class="kn">from</span><span class="w"> </span><span class="nn">rasterio.warp</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform</span> <span class="k">as</span> <span class="n">transform_coords</span>
-
-            <span class="k">if</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"crs"</span><span class="p">]</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">tile</span><span class="p">[</span><span class="s2">"crs"</span><span class="p">])</span> <span class="o">!=</span> <span class="s2">"EPSG:4326"</span><span class="p">:</span>
-                <span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="n">transform_coords</span><span class="p">(</span>
-                    <span class="s2">"EPSG:4326"</span><span class="p">,</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"crs"</span><span class="p">],</span> <span class="p">[</span><span class="n">point_lon</span><span class="p">],</span> <span class="p">[</span><span class="n">point_lat</span><span class="p">]</span>
-                <span class="p">)</span>
-                <span class="n">px_x</span><span class="p">,</span> <span class="n">px_y</span> <span class="o">=</span> <span class="o">~</span><span class="n">tile</span><span class="p">[</span><span class="s2">"transform"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">ys</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">px_x</span><span class="p">,</span> <span class="n">px_y</span> <span class="o">=</span> <span class="o">~</span><span class="n">tile</span><span class="p">[</span><span class="s2">"transform"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
-
-            <span class="n">px_x</span><span class="p">,</span> <span class="n">px_y</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">px_x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">px_y</span><span class="p">)</span>
-            <span class="n">h</span><span class="p">,</span> <span class="n">w</span> <span class="o">=</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"embedding"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
-
-            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">px_x</span> <span class="o">&lt;</span> <span class="n">w</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">px_y</span> <span class="o">&lt;</span> <span class="n">h</span><span class="p">:</span>
-                <span class="n">values</span> <span class="o">=</span> <span class="n">tile</span><span class="p">[</span><span class="s2">"embedding"</span><span class="p">][</span><span class="n">px_y</span><span class="p">,</span> <span class="n">px_x</span><span class="p">,</span> <span class="p">:]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-                <span class="n">embedding_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">embedding_values</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">]</span> <span class="o">*</span> <span class="n">TESSERA_EMBEDDING_DIM</span><span class="p">)</span>
-        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
-            <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"Error sampling point (</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sampled</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">embedding_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampled</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
             <span class="n">embedding_values</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">]</span> <span class="o">*</span> <span class="n">TESSERA_EMBEDDING_DIM</span><span class="p">)</span>
 
     <span class="c1"># Add embedding columns to the GeoDataFrame</span>
@@ -7764,9 +7786,7 @@ print(f"{count} tiles available")</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/tessera.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">454</span>
-<span class="normal">455</span>
-<span class="normal">456</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">456</span>
 <span class="normal">457</span>
 <span class="normal">458</span>
 <span class="normal">459</span>
@@ -7795,7 +7815,9 @@ print(f"{count} tiles available")</p>
 <span class="normal">482</span>
 <span class="normal">483</span>
 <span class="normal">484</span>
-<span class="normal">485</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_tile_count</span><span class="p">(</span>
+<span class="normal">485</span>
+<span class="normal">486</span>
+<span class="normal">487</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_tile_count</span><span class="p">(</span>
     <span class="n">bbox</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span>
     <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2024</span><span class="p">,</span>
     <span class="n">dataset_version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"v1"</span><span class="p">,</span>
@@ -8026,9 +8048,7 @@ percentile stretching. Defaults to True.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/tessera.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">334</span>
-<span class="normal">335</span>
-<span class="normal">336</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">336</span>
 <span class="normal">337</span>
 <span class="normal">338</span>
 <span class="normal">339</span>
@@ -8143,7 +8163,9 @@ percentile stretching. Defaults to True.</p>
 <span class="normal">448</span>
 <span class="normal">449</span>
 <span class="normal">450</span>
-<span class="normal">451</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_visualize_rgb</span><span class="p">(</span>
+<span class="normal">451</span>
+<span class="normal">452</span>
+<span class="normal">453</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_visualize_rgb</span><span class="p">(</span>
     <span class="n">geotiff_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">bands</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
