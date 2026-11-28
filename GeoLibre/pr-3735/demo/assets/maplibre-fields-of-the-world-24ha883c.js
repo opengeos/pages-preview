@@ -1,1 +1,0 @@
-import{T as r}from"./builtin-plugin-metadata-CFc7GcxA.js";import{n as l,t as e}from"./maplibre-fields-of-the-world-I4MPUNLN.js";export{r as FIELDS_OF_THE_WORLD_PLUGIN_ID,e as default,e as maplibreFieldsOfTheWorldPlugin,l as setFieldsOfTheWorldFileSaver};
