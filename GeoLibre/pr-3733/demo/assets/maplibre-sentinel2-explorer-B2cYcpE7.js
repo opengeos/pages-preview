@@ -1,0 +1,1 @@
+import{nt as t}from"./builtin-plugin-metadata-KXikcseS.js";import{t as r}from"./maplibre-sentinel2-explorer-BxrtU-3u.js";export{t as SENTINEL2_EXPLORER_PLUGIN_ID,r as default,r as maplibreSentinel2ExplorerPlugin};
