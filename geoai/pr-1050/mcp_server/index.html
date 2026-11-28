@@ -5914,7 +5914,7 @@ cp<span class="w"> </span>.env.example<span class="w"> </span>.env
 <li><strong>STDIO-Safe Worker Routing</strong>: Blocking GeoAI calls execute on worker threads whose stdout writes are routed to <code>stderr</code>, protecting MCP JSON-RPC framing on <code>stdout</code>.</li>
 </ul>
 <h3 id="configuration-and-security">Configuration and Security<a class="headerlink" href="#configuration-and-security" title="Permanent link">&para;</a></h3>
-<p>All file operations are sandboxed to <code>GEOAI_INPUT_DIR</code> and <code>GEOAI_OUTPUT_DIR</code> with path-traversal protection, symlink containment checks, atomic output publication, and glob validation. Supported environment variables:</p>
+<p>All file operations are sandboxed to <code>GEOAI_INPUT_DIR</code> and <code>GEOAI_OUTPUT_DIR</code> with path-traversal protection, symlink containment checks, atomic output publication, and glob validation. In <code>run_pipeline_config</code>, relative step path parameters are canonically resolved against <code>GEOAI_INPUT_DIR</code> (for read/model paths) or <code>GEOAI_OUTPUT_DIR</code> (for output and checkpoint paths), and any absolute or symlink-resolved path escaping the allowed workspace directories is rejected. Supported environment variables:</p>
 <table>
 <thead>
 <tr>

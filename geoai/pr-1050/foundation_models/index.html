@@ -6268,7 +6268,7 @@
 <li><strong>Model catalog discovery</strong>: Browse registered foundation models with <code>list_foundation_models()</code> (filtering by <code>category</code>, <code>modality</code>, <code>task</code>, <code>terratorch_only</code>, or <code>huggingface_only</code>) and inspect metadata via <code>get_foundation_model_info()</code>.</li>
 <li><strong>Unified <code>GeoFoundationBackbone</code> adapters</strong>: Wrap heterogeneous vision backbones behind a consistent <code>extract_features()</code> contract using <code>DINOv3BackboneAdapter</code>, <code>PrithviBackboneAdapter</code>, <code>UniverSatBackboneAdapter</code>, <code>TerraTorchBackboneAdapter</code>, and <code>TimmBackboneAdapter</code>.</li>
 <li><strong>Single-entry loading (<code>load_foundation_model</code>)</strong>: Load a backbone by registry name or backend (<code>backend="terratorch"</code>, <code>"timm"</code>, <code>"dinov3"</code>, <code>"prithvi"</code>, <code>"universat"</code>) and set <code>wrap=True</code> to receive a <code>GeoFoundationBackbone</code> adapter ready for downstream feature extraction or segmentation.</li>
-<li><strong>Parameter-efficient segmentation (<code>FoundationSegmenter</code> and <code>inject_lora</code>)</strong>: Attach a lightweight segmentation decoder on top of any <code>GeoFoundationBackbone</code>, freeze the pretrained backbone, and inject low-rank adaptation layers (<code>LoRALinear</code>) with <code>use_lora=True</code>. Export or reload compact adapter checkpoints with <code>save_lora_weights()</code> and <code>load_lora_weights()</code>.</li>
+<li><strong>Parameter-efficient segmentation (<code>FoundationSegmenter</code> and <code>inject_lora</code>)</strong>: Attach a lightweight segmentation decoder on top of any <code>GeoFoundationBackbone</code>, freeze the pretrained backbone, and inject low-rank adaptation layers (<code>LoRALinear</code>) with <code>use_lora=True</code>. Note that <code>inject_lora</code> adapts <code>nn.Linear</code> layers (such as transformer attention and MLP projections); purely convolutional backbones without <code>nn.Linear</code> feature layers (such as <code>resnet34</code> with <code>num_classes=0</code>) receive no LoRA adapters and only train the decoder head. Export or reload compact adapter checkpoints with <code>save_lora_weights()</code> and <code>load_lora_weights()</code>.</li>
 </ul>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -6289,10 +6289,12 @@
 <span class="normal">17</span>
 <span class="normal">18</span>
 <span class="normal">19</span>
-<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">geoai.foundation_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">FoundationSegmenter</span><span class="p">,</span> <span class="n">load_foundation_model</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">geoai.foundation_models</span><span class="w"> </span><span class="kn">import</span> <span class="n">FoundationSegmenter</span><span class="p">,</span> <span class="n">load_foundation_model</span>
 
+<span class="c1"># Use a transformer backbone with nn.Linear projections so LoRA adapters are injected</span>
 <span class="n">backbone</span> <span class="o">=</span> <span class="n">load_foundation_model</span><span class="p">(</span>
-    <span class="s2">"resnet34"</span><span class="p">,</span>
+    <span class="s2">"vit_tiny_patch16_224"</span><span class="p">,</span>
     <span class="n">backend</span><span class="o">=</span><span class="s2">"timm"</span><span class="p">,</span>
     <span class="n">pretrained</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">wrap</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>

@@ -7086,7 +7086,7 @@
     <span class="n">resume_from</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># Set to checkpoint path to resume an interrupted run</span>
 <span class="p">)</span>
 </code></pre></div></td></tr></table></div>
-<p>Before training, use <code>geoai.utils.validate_training_dataset()</code> to audit chip alignment, NoData ratios, and class balance, and <code>geoai.utils.spatial_train_val_test_split()</code> to prevent spatial data leakage across splits.</p>
+<p>Before training, use <code>geoai.utils.validate_training_dataset()</code> to audit chip alignment, NoData ratios, and class balance, and <code>geoai.utils.spatial_train_val_test_split(..., buffer_distance=...)</code> (with <code>buffer_distance &gt; 0</code> when tiles overlap split boundaries) to prevent spatial data leakage across splits.</p>
 <h2 id="k-fold-cross-validation">K-Fold Cross-Validation<a class="headerlink" href="#k-fold-cross-validation" title="Permanent link">&para;</a></h2>
 <p>Pass <code>k_folds=5</code> to <code>train_segmentation_model</code> for built-in CV with fresh models,
 training on K-1 folds and validation on the remaining fold. That held-out fold

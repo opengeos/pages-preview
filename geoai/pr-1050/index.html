@@ -6004,7 +6004,7 @@
 <li>Streamlined access to satellite and aerial imagery from providers like Sentinel, Landsat, NAIP, and other open datasets</li>
 <li>Provider-agnostic STAC search and windowed AOI clipping (<code>stac_search</code>, <code>stac_download_aoi</code>) supporting Planetary Computer, Earth Search, NASA CMR, USGS Landsat, and custom STAC endpoints</li>
 <li>Tools for downloading, mosaicking, and preprocessing remote sensing data, plus cloud-native <code>write_cog()</code> and <code>write_vector()</code> writers</li>
-<li>Automated generation of training datasets with image chips and corresponding labels, leakage-free spatial splitting (<code>spatial_train_val_test_split</code>, <code>create_spatial_splits</code>), and pre-training dataset quality audits (<code>validate_training_dataset</code>)</li>
+<li>Automated generation of training datasets with image chips and corresponding labels, spatial splitting (<code>spatial_train_val_test_split</code> with <code>buffer_distance &gt; 0</code> for zero leakage across split boundaries, and <code>create_spatial_splits</code>), and pre-training dataset quality audits (<code>validate_training_dataset</code>)</li>
 <li>Unified multi-sensor normalization (<code>geoai.utils.normalization</code>) with sidecar statistics persistence</li>
 <li>Vector-to-raster and raster-to-vector conversion utilities optimized for AI workflows</li>
 <li>Data augmentation techniques specific to geospatial data</li>
