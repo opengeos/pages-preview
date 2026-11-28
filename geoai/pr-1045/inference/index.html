@@ -1440,6 +1440,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../examples/foundation_model_adapters/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  foundation_model_adapters
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../examples/foundation_models/" class="md-nav__link">
         
   
@@ -1448,6 +1475,33 @@
     
   
   foundation_models
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/geo_embedding_search_and_change/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  geo_embedding_search_and_change
 
     
   </span>
@@ -6998,7 +7052,97 @@ Defaults to True.</p>
 <span class="normal">2031</span>
 <span class="normal">2032</span>
 <span class="normal">2033</span>
-<span class="normal">2034</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TiledRasterPredictor</span><span class="p">:</span>
+<span class="normal">2034</span>
+<span class="normal">2035</span>
+<span class="normal">2036</span>
+<span class="normal">2037</span>
+<span class="normal">2038</span>
+<span class="normal">2039</span>
+<span class="normal">2040</span>
+<span class="normal">2041</span>
+<span class="normal">2042</span>
+<span class="normal">2043</span>
+<span class="normal">2044</span>
+<span class="normal">2045</span>
+<span class="normal">2046</span>
+<span class="normal">2047</span>
+<span class="normal">2048</span>
+<span class="normal">2049</span>
+<span class="normal">2050</span>
+<span class="normal">2051</span>
+<span class="normal">2052</span>
+<span class="normal">2053</span>
+<span class="normal">2054</span>
+<span class="normal">2055</span>
+<span class="normal">2056</span>
+<span class="normal">2057</span>
+<span class="normal">2058</span>
+<span class="normal">2059</span>
+<span class="normal">2060</span>
+<span class="normal">2061</span>
+<span class="normal">2062</span>
+<span class="normal">2063</span>
+<span class="normal">2064</span>
+<span class="normal">2065</span>
+<span class="normal">2066</span>
+<span class="normal">2067</span>
+<span class="normal">2068</span>
+<span class="normal">2069</span>
+<span class="normal">2070</span>
+<span class="normal">2071</span>
+<span class="normal">2072</span>
+<span class="normal">2073</span>
+<span class="normal">2074</span>
+<span class="normal">2075</span>
+<span class="normal">2076</span>
+<span class="normal">2077</span>
+<span class="normal">2078</span>
+<span class="normal">2079</span>
+<span class="normal">2080</span>
+<span class="normal">2081</span>
+<span class="normal">2082</span>
+<span class="normal">2083</span>
+<span class="normal">2084</span>
+<span class="normal">2085</span>
+<span class="normal">2086</span>
+<span class="normal">2087</span>
+<span class="normal">2088</span>
+<span class="normal">2089</span>
+<span class="normal">2090</span>
+<span class="normal">2091</span>
+<span class="normal">2092</span>
+<span class="normal">2093</span>
+<span class="normal">2094</span>
+<span class="normal">2095</span>
+<span class="normal">2096</span>
+<span class="normal">2097</span>
+<span class="normal">2098</span>
+<span class="normal">2099</span>
+<span class="normal">2100</span>
+<span class="normal">2101</span>
+<span class="normal">2102</span>
+<span class="normal">2103</span>
+<span class="normal">2104</span>
+<span class="normal">2105</span>
+<span class="normal">2106</span>
+<span class="normal">2107</span>
+<span class="normal">2108</span>
+<span class="normal">2109</span>
+<span class="normal">2110</span>
+<span class="normal">2111</span>
+<span class="normal">2112</span>
+<span class="normal">2113</span>
+<span class="normal">2114</span>
+<span class="normal">2115</span>
+<span class="normal">2116</span>
+<span class="normal">2117</span>
+<span class="normal">2118</span>
+<span class="normal">2119</span>
+<span class="normal">2120</span>
+<span class="normal">2121</span>
+<span class="normal">2122</span>
+<span class="normal">2123</span>
+<span class="normal">2124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TiledRasterPredictor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Out-of-core row-strip streaming tiled inference engine for GeoTIFFs.</span>
 
 <span class="sd">    Maintains a bounded rolling ring buffer of height ``tile_size`` rather than</span>
@@ -7197,6 +7341,7 @@ Defaults to True.</p>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Compute per-pixel uncertainty map for one finalized row strip."""</span>
         <span class="k">if</span> <span class="n">resolved_task</span> <span class="o">==</span> <span class="s2">"multiclass"</span><span class="p">:</span>
+            <span class="n">finite_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">strip_pred</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">tta_prob_applied</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_logits</span><span class="p">:</span>
                 <span class="n">probs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">strip_pred</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
                 <span class="n">prob_sum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">keepdims</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -7207,10 +7352,13 @@ Defaults to True.</p>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">probs</span> <span class="o">=</span> <span class="n">_numpy_softmax</span><span class="p">(</span><span class="n">strip_pred</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">finite_probs</span> <span class="o">=</span> <span class="n">finite_pred</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">probs</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
             <span class="n">safe_p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">probs</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">probs</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
             <span class="n">unc</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">probs</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">probs</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">safe_p</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
             <span class="n">unc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">unc</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">effective_valid</span> <span class="o">=</span> <span class="n">valid_mask_2d</span> <span class="o">&amp;</span> <span class="n">finite_probs</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">unc</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">resolved_task</span> <span class="o">==</span> <span class="s2">"binary"</span><span class="p">:</span>
+            <span class="n">finite_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">strip_pred</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
             <span class="k">if</span> <span class="n">tta_prob_applied</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_logits</span><span class="p">:</span>
                 <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">strip_pred</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
@@ -7220,6 +7368,9 @@ Defaults to True.</p>
             <span class="n">term_q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">q</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">q</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">q</span> <span class="o">&gt;</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)),</span> <span class="mf">0.0</span><span class="p">)</span>
             <span class="n">unc</span> <span class="o">=</span> <span class="o">-</span><span class="p">(</span><span class="n">term_p</span> <span class="o">+</span> <span class="n">term_q</span><span class="p">)</span>
             <span class="n">unc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">unc</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">effective_valid</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">valid_mask_2d</span> <span class="o">&amp;</span> <span class="n">finite_pred</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">unc</span><span class="p">)</span>
+            <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">unc_var_slice</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">unc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span>
@@ -7229,8 +7380,9 @@ Defaults to True.</p>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">unc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">valid_mask_2d</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+            <span class="n">effective_valid</span> <span class="o">=</span> <span class="n">valid_mask_2d</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">unc</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">valid_mask_2d</span><span class="p">,</span> <span class="n">unc</span><span class="p">,</span> <span class="n">uncertainty_nodata</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">effective_valid</span><span class="p">,</span> <span class="n">unc</span><span class="p">,</span> <span class="n">uncertainty_nodata</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -7286,13 +7438,28 @@ Defaults to True.</p>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">input_raster</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Input raster not found: </span><span class="si">{</span><span class="n">input_raster</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="n">uncertainty_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span>
-            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">output_raster</span><span class="p">)</span>
-        <span class="p">)</span> <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">uncertainty_path</span><span class="p">)):</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">"output_raster and uncertainty_path must resolve to distinct "</span>
-                <span class="sa">f</span><span class="s2">"file paths, got </span><span class="si">{</span><span class="n">output_raster</span><span class="si">!r}</span><span class="s2"> and </span><span class="si">{</span><span class="n">uncertainty_path</span><span class="si">!r}</span><span class="s2">."</span>
-            <span class="p">)</span>
+        <span class="n">carry_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">checkpoint_path</span><span class="si">}</span><span class="s2">.carry.npz"</span> <span class="k">if</span> <span class="n">checkpoint_path</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">path_roles</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="s2">"input_raster"</span><span class="p">,</span> <span class="n">input_raster</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"output_raster"</span><span class="p">,</span> <span class="n">output_raster</span><span class="p">),</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="n">uncertainty_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">path_roles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"uncertainty_path"</span><span class="p">,</span> <span class="n">uncertainty_path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">checkpoint_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">path_roles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"checkpoint_path"</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">carry_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">path_roles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"carry_path"</span><span class="p">,</span> <span class="n">carry_path</span><span class="p">))</span>
+
+        <span class="n">seen_realpaths</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">role_name</span><span class="p">,</span> <span class="n">raw_path</span> <span class="ow">in</span> <span class="n">path_roles</span><span class="p">:</span>
+            <span class="n">real_p</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">raw_path</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">real_p</span> <span class="ow">in</span> <span class="n">seen_realpaths</span><span class="p">:</span>
+                <span class="n">prev_role</span><span class="p">,</span> <span class="n">prev_path</span> <span class="o">=</span> <span class="n">seen_realpaths</span><span class="p">[</span><span class="n">real_p</span><span class="p">]</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prev_role</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">role_name</span><span class="si">}</span><span class="s2"> must resolve to distinct "</span>
+                    <span class="sa">f</span><span class="s2">"file paths, got </span><span class="si">{</span><span class="n">prev_path</span><span class="si">!r}</span><span class="s2"> and </span><span class="si">{</span><span class="n">raw_path</span><span class="si">!r}</span><span class="s2">."</span>
+                <span class="p">)</span>
+            <span class="n">seen_realpaths</span><span class="p">[</span><span class="n">real_p</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">role_name</span><span class="p">,</span> <span class="n">raw_path</span><span class="p">)</span>
 
         <span class="n">out_dt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">output_dtype</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">out_dt</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
@@ -7645,22 +7812,47 @@ Defaults to True.</p>
                         <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">tile_nd</span><span class="p">)):</span>
                             <span class="k">continue</span>
 
-                        <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">raw_tile</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                        <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">tile_nd</span><span class="p">)):</span>
-                            <span class="n">tile_f32</span><span class="p">[:,</span> <span class="n">tile_nd</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-                        <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
-                            <span class="n">tile_f32</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span>
-                        <span class="p">)</span>
-
-                        <span class="k">if</span> <span class="n">actual_h</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span> <span class="ow">or</span> <span class="n">actual_w</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">:</span>
-                            <span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
-                                <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">input_bands</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span>
-                                <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span>
+                        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="c1"># Preserve native input precision (e.g. uint32) and NoData</span>
+                            <span class="c1"># values through custom preprocessing, then apply the</span>
+                            <span class="c1"># zero fill in model-input space after preprocessing.</span>
+                            <span class="n">tile_in</span> <span class="o">=</span> <span class="n">raw_tile</span>
+                            <span class="k">if</span> <span class="n">actual_h</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span> <span class="ow">or</span> <span class="n">actual_w</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">:</span>
+                                <span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                                    <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">input_bands</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span>
+                                    <span class="n">dtype</span><span class="o">=</span><span class="n">raw_tile</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span>
+                                <span class="p">)</span>
+                                <span class="n">padded</span><span class="p">[:,</span> <span class="p">:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw_tile</span>
+                                <span class="n">tile_in</span> <span class="o">=</span> <span class="n">padded</span>
+                            <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+                                <span class="n">preprocess</span><span class="p">(</span><span class="n">tile_in</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span>
+                            <span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+                            <span class="n">pad_nd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span>
+                                <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span>
                             <span class="p">)</span>
-                            <span class="n">padded</span><span class="p">[:,</span> <span class="p">:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">tile_f32</span>
-                            <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">padded</span>
+                            <span class="n">pad_nd</span><span class="p">[:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">tile_nd</span>
+                            <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">pad_nd</span><span class="p">)):</span>
+                                <span class="n">tile_proc</span><span class="p">[:,</span> <span class="n">pad_nd</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                            <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
+                                <span class="n">tile_proc</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span>
+                            <span class="p">)</span>
+                        <span class="k">else</span><span class="p">:</span>
+                            <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">raw_tile</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">tile_nd</span><span class="p">)):</span>
+                                <span class="n">tile_f32</span><span class="p">[:,</span> <span class="n">tile_nd</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                            <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
+                                <span class="n">tile_f32</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span>
+                            <span class="p">)</span>
 
-                        <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span><span class="n">tile_f32</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="n">actual_h</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span> <span class="ow">or</span> <span class="n">actual_w</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">:</span>
+                                <span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                                    <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">input_bands</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span>
+                                    <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span>
+                                <span class="p">)</span>
+                                <span class="n">padded</span><span class="p">[:,</span> <span class="p">:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">tile_f32</span>
+                                <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">padded</span>
+
+                            <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span><span class="n">tile_f32</span><span class="p">)</span>
                         <span class="n">batch_images</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tile_proc</span><span class="p">)</span>
                         <span class="n">batch_meta</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                             <span class="p">(</span>
@@ -7750,19 +7942,61 @@ Defaults to True.</p>
             <span class="k">if</span> <span class="n">resuming_files</span> <span class="ow">and</span> <span class="n">start_strip</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                 <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="k">if</span> <span class="n">carry_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">carry_path</span><span class="p">):</span>
-                    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">carry_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">carry</span><span class="p">:</span>
-                        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"buf_row0"</span><span class="p">])</span> <span class="o">==</span> <span class="n">buf_row0</span><span class="p">:</span>
-                            <span class="n">kh</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"keep_h"</span><span class="p">])</span>
-                            <span class="k">if</span> <span class="n">kh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                                <span class="n">output_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"output_sum"</span><span class="p">]</span>
-                                <span class="n">weight_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"weight_sum"</span><span class="p">]</span>
-                                <span class="n">nodata_buf</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"nodata_buf"</span><span class="p">]</span>
-                                <span class="k">if</span> <span class="p">(</span>
-                                    <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-                                    <span class="ow">and</span> <span class="s2">"unc_var_sum"</span> <span class="ow">in</span> <span class="n">carry</span><span class="o">.</span><span class="n">files</span>
-                                <span class="p">):</span>
-                                    <span class="n">unc_var_sum</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"unc_var_sum"</span><span class="p">]</span>
-                            <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">carry_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">carry</span><span class="p">:</span>
+                            <span class="n">required_keys</span> <span class="o">=</span> <span class="p">{</span>
+                                <span class="s2">"buf_row0"</span><span class="p">,</span>
+                                <span class="s2">"keep_h"</span><span class="p">,</span>
+                                <span class="s2">"output_sum"</span><span class="p">,</span>
+                                <span class="s2">"weight_sum"</span><span class="p">,</span>
+                                <span class="s2">"nodata_buf"</span><span class="p">,</span>
+                            <span class="p">}</span>
+                            <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                <span class="n">required_keys</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"unc_var_sum"</span><span class="p">)</span>
+                            <span class="k">if</span> <span class="ow">not</span> <span class="n">required_keys</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">carry</span><span class="o">.</span><span class="n">files</span><span class="p">)):</span>
+                                <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s2">"Missing carry keys: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">required_keys</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">carry</span><span class="o">.</span><span class="n">files</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+                                <span class="p">)</span>
+                            <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"buf_row0"</span><span class="p">])</span> <span class="o">==</span> <span class="n">buf_row0</span><span class="p">:</span>
+                                <span class="n">kh</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"keep_h"</span><span class="p">])</span>
+                                <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">kh</span> <span class="o">&lt;=</span> <span class="n">buf_h</span><span class="p">):</span>
+                                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                        <span class="sa">f</span><span class="s2">"Invalid carry keep_h=</span><span class="si">{</span><span class="n">kh</span><span class="si">}</span><span class="s2"> for buf_h=</span><span class="si">{</span><span class="n">buf_h</span><span class="si">}</span><span class="s2">"</span>
+                                    <span class="p">)</span>
+                                <span class="k">if</span> <span class="n">kh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                                    <span class="n">c_out</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"output_sum"</span><span class="p">]</span>
+                                    <span class="n">c_w</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"weight_sum"</span><span class="p">]</span>
+                                    <span class="n">c_nd</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"nodata_buf"</span><span class="p">]</span>
+                                    <span class="k">if</span> <span class="p">(</span>
+                                        <span class="n">c_out</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_classes</span><span class="p">,</span> <span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+                                        <span class="ow">or</span> <span class="n">c_w</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+                                        <span class="ow">or</span> <span class="n">c_nd</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+                                    <span class="p">):</span>
+                                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Carry array shape mismatch"</span><span class="p">)</span>
+                                    <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">carry</span><span class="p">[</span>
+                                        <span class="s2">"unc_var_sum"</span>
+                                    <span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">):</span>
+                                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                            <span class="s2">"Carry unc_var_sum shape mismatch"</span>
+                                        <span class="p">)</span>
+                                    <span class="n">output_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">c_out</span>
+                                    <span class="n">weight_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">c_w</span>
+                                    <span class="n">nodata_buf</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">c_nd</span>
+                                    <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                        <span class="n">unc_var_sum</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"unc_var_sum"</span><span class="p">]</span>
+                                <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">True</span>
+                    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                            <span class="s2">"Could not restore carry archive </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">); replaying overlapping strips."</span><span class="p">,</span>
+                            <span class="n">carry_path</span><span class="p">,</span>
+                            <span class="n">exc</span><span class="p">,</span>
+                        <span class="p">)</span>
+                        <span class="n">output_sum</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                        <span class="n">weight_sum</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                        <span class="n">nodata_buf</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">unc_var_sum</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                        <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">restored_carry</span><span class="p">:</span>
                     <span class="k">for</span> <span class="n">prev_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start_strip</span><span class="p">):</span>
                         <span class="k">if</span> <span class="n">row_ranges</span><span class="p">[</span><span class="n">prev_idx</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">buf_row0</span><span class="p">:</span>
@@ -8155,15 +8389,7 @@ masked as NoData in the output and uncertainty rasters.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1355</span>
-<span class="normal">1356</span>
-<span class="normal">1357</span>
-<span class="normal">1358</span>
-<span class="normal">1359</span>
-<span class="normal">1360</span>
-<span class="normal">1361</span>
-<span class="normal">1362</span>
-<span class="normal">1363</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1363</span>
 <span class="normal">1364</span>
 <span class="normal">1365</span>
 <span class="normal">1366</span>
@@ -8834,7 +9060,97 @@ masked as NoData in the output and uncertainty rasters.</p>
 <span class="normal">2031</span>
 <span class="normal">2032</span>
 <span class="normal">2033</span>
-<span class="normal">2034</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
+<span class="normal">2034</span>
+<span class="normal">2035</span>
+<span class="normal">2036</span>
+<span class="normal">2037</span>
+<span class="normal">2038</span>
+<span class="normal">2039</span>
+<span class="normal">2040</span>
+<span class="normal">2041</span>
+<span class="normal">2042</span>
+<span class="normal">2043</span>
+<span class="normal">2044</span>
+<span class="normal">2045</span>
+<span class="normal">2046</span>
+<span class="normal">2047</span>
+<span class="normal">2048</span>
+<span class="normal">2049</span>
+<span class="normal">2050</span>
+<span class="normal">2051</span>
+<span class="normal">2052</span>
+<span class="normal">2053</span>
+<span class="normal">2054</span>
+<span class="normal">2055</span>
+<span class="normal">2056</span>
+<span class="normal">2057</span>
+<span class="normal">2058</span>
+<span class="normal">2059</span>
+<span class="normal">2060</span>
+<span class="normal">2061</span>
+<span class="normal">2062</span>
+<span class="normal">2063</span>
+<span class="normal">2064</span>
+<span class="normal">2065</span>
+<span class="normal">2066</span>
+<span class="normal">2067</span>
+<span class="normal">2068</span>
+<span class="normal">2069</span>
+<span class="normal">2070</span>
+<span class="normal">2071</span>
+<span class="normal">2072</span>
+<span class="normal">2073</span>
+<span class="normal">2074</span>
+<span class="normal">2075</span>
+<span class="normal">2076</span>
+<span class="normal">2077</span>
+<span class="normal">2078</span>
+<span class="normal">2079</span>
+<span class="normal">2080</span>
+<span class="normal">2081</span>
+<span class="normal">2082</span>
+<span class="normal">2083</span>
+<span class="normal">2084</span>
+<span class="normal">2085</span>
+<span class="normal">2086</span>
+<span class="normal">2087</span>
+<span class="normal">2088</span>
+<span class="normal">2089</span>
+<span class="normal">2090</span>
+<span class="normal">2091</span>
+<span class="normal">2092</span>
+<span class="normal">2093</span>
+<span class="normal">2094</span>
+<span class="normal">2095</span>
+<span class="normal">2096</span>
+<span class="normal">2097</span>
+<span class="normal">2098</span>
+<span class="normal">2099</span>
+<span class="normal">2100</span>
+<span class="normal">2101</span>
+<span class="normal">2102</span>
+<span class="normal">2103</span>
+<span class="normal">2104</span>
+<span class="normal">2105</span>
+<span class="normal">2106</span>
+<span class="normal">2107</span>
+<span class="normal">2108</span>
+<span class="normal">2109</span>
+<span class="normal">2110</span>
+<span class="normal">2111</span>
+<span class="normal">2112</span>
+<span class="normal">2113</span>
+<span class="normal">2114</span>
+<span class="normal">2115</span>
+<span class="normal">2116</span>
+<span class="normal">2117</span>
+<span class="normal">2118</span>
+<span class="normal">2119</span>
+<span class="normal">2120</span>
+<span class="normal">2121</span>
+<span class="normal">2122</span>
+<span class="normal">2123</span>
+<span class="normal">2124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -8888,13 +9204,28 @@ masked as NoData in the output and uncertainty rasters.</p>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">input_raster</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Input raster not found: </span><span class="si">{</span><span class="n">input_raster</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">uncertainty_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span>
-        <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">output_raster</span><span class="p">)</span>
-    <span class="p">)</span> <span class="o">==</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">uncertainty_path</span><span class="p">)):</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-            <span class="s2">"output_raster and uncertainty_path must resolve to distinct "</span>
-            <span class="sa">f</span><span class="s2">"file paths, got </span><span class="si">{</span><span class="n">output_raster</span><span class="si">!r}</span><span class="s2"> and </span><span class="si">{</span><span class="n">uncertainty_path</span><span class="si">!r}</span><span class="s2">."</span>
-        <span class="p">)</span>
+    <span class="n">carry_path</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">checkpoint_path</span><span class="si">}</span><span class="s2">.carry.npz"</span> <span class="k">if</span> <span class="n">checkpoint_path</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">path_roles</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="s2">"input_raster"</span><span class="p">,</span> <span class="n">input_raster</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"output_raster"</span><span class="p">,</span> <span class="n">output_raster</span><span class="p">),</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="n">uncertainty_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">path_roles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"uncertainty_path"</span><span class="p">,</span> <span class="n">uncertainty_path</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">checkpoint_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">path_roles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"checkpoint_path"</span><span class="p">,</span> <span class="n">checkpoint_path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">carry_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">path_roles</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="s2">"carry_path"</span><span class="p">,</span> <span class="n">carry_path</span><span class="p">))</span>
+
+    <span class="n">seen_realpaths</span><span class="p">:</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">role_name</span><span class="p">,</span> <span class="n">raw_path</span> <span class="ow">in</span> <span class="n">path_roles</span><span class="p">:</span>
+        <span class="n">real_p</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">realpath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">raw_path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">real_p</span> <span class="ow">in</span> <span class="n">seen_realpaths</span><span class="p">:</span>
+            <span class="n">prev_role</span><span class="p">,</span> <span class="n">prev_path</span> <span class="o">=</span> <span class="n">seen_realpaths</span><span class="p">[</span><span class="n">real_p</span><span class="p">]</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">prev_role</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">role_name</span><span class="si">}</span><span class="s2"> must resolve to distinct "</span>
+                <span class="sa">f</span><span class="s2">"file paths, got </span><span class="si">{</span><span class="n">prev_path</span><span class="si">!r}</span><span class="s2"> and </span><span class="si">{</span><span class="n">raw_path</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span>
+        <span class="n">seen_realpaths</span><span class="p">[</span><span class="n">real_p</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">role_name</span><span class="p">,</span> <span class="n">raw_path</span><span class="p">)</span>
 
     <span class="n">out_dt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">output_dtype</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">issubdtype</span><span class="p">(</span><span class="n">out_dt</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">):</span>
@@ -9247,22 +9578,47 @@ masked as NoData in the output and uncertainty rasters.</p>
                     <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">tile_nd</span><span class="p">)):</span>
                         <span class="k">continue</span>
 
-                    <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">raw_tile</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                    <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">tile_nd</span><span class="p">)):</span>
-                        <span class="n">tile_f32</span><span class="p">[:,</span> <span class="n">tile_nd</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-                    <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
-                        <span class="n">tile_f32</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span>
-                    <span class="p">)</span>
-
-                    <span class="k">if</span> <span class="n">actual_h</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span> <span class="ow">or</span> <span class="n">actual_w</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">:</span>
-                        <span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
-                            <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">input_bands</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span>
-                            <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span>
+                    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">preprocess_fn</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="c1"># Preserve native input precision (e.g. uint32) and NoData</span>
+                        <span class="c1"># values through custom preprocessing, then apply the</span>
+                        <span class="c1"># zero fill in model-input space after preprocessing.</span>
+                        <span class="n">tile_in</span> <span class="o">=</span> <span class="n">raw_tile</span>
+                        <span class="k">if</span> <span class="n">actual_h</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span> <span class="ow">or</span> <span class="n">actual_w</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">:</span>
+                            <span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                                <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">input_bands</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span>
+                                <span class="n">dtype</span><span class="o">=</span><span class="n">raw_tile</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span>
+                            <span class="p">)</span>
+                            <span class="n">padded</span><span class="p">[:,</span> <span class="p">:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">raw_tile</span>
+                            <span class="n">tile_in</span> <span class="o">=</span> <span class="n">padded</span>
+                        <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span>
+                            <span class="n">preprocess</span><span class="p">(</span><span class="n">tile_in</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span>
+                        <span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+                        <span class="n">pad_nd</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span>
+                            <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span>
                         <span class="p">)</span>
-                        <span class="n">padded</span><span class="p">[:,</span> <span class="p">:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">tile_f32</span>
-                        <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">padded</span>
+                        <span class="n">pad_nd</span><span class="p">[:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">tile_nd</span>
+                        <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">pad_nd</span><span class="p">)):</span>
+                            <span class="n">tile_proc</span><span class="p">[:,</span> <span class="n">pad_nd</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                        <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
+                            <span class="n">tile_proc</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span>
+                        <span class="p">)</span>
+                    <span class="k">else</span><span class="p">:</span>
+                        <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">raw_tile</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="nb">bool</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">tile_nd</span><span class="p">)):</span>
+                            <span class="n">tile_f32</span><span class="p">[:,</span> <span class="n">tile_nd</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
+                        <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span>
+                            <span class="n">tile_f32</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span>
+                        <span class="p">)</span>
 
-                    <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span><span class="n">tile_f32</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">actual_h</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span> <span class="ow">or</span> <span class="n">actual_w</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">:</span>
+                            <span class="n">padded</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span>
+                                <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">input_bands</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tile_size</span><span class="p">),</span>
+                                <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span>
+                            <span class="p">)</span>
+                            <span class="n">padded</span><span class="p">[:,</span> <span class="p">:</span><span class="n">actual_h</span><span class="p">,</span> <span class="p">:</span><span class="n">actual_w</span><span class="p">]</span> <span class="o">=</span> <span class="n">tile_f32</span>
+                            <span class="n">tile_f32</span> <span class="o">=</span> <span class="n">padded</span>
+
+                        <span class="n">tile_proc</span> <span class="o">=</span> <span class="n">preprocess</span><span class="p">(</span><span class="n">tile_f32</span><span class="p">)</span>
                     <span class="n">batch_images</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tile_proc</span><span class="p">)</span>
                     <span class="n">batch_meta</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
                         <span class="p">(</span>
@@ -9352,19 +9708,61 @@ masked as NoData in the output and uncertainty rasters.</p>
         <span class="k">if</span> <span class="n">resuming_files</span> <span class="ow">and</span> <span class="n">start_strip</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">False</span>
             <span class="k">if</span> <span class="n">carry_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">carry_path</span><span class="p">):</span>
-                <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">carry_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">carry</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"buf_row0"</span><span class="p">])</span> <span class="o">==</span> <span class="n">buf_row0</span><span class="p">:</span>
-                        <span class="n">kh</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"keep_h"</span><span class="p">])</span>
-                        <span class="k">if</span> <span class="n">kh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                            <span class="n">output_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"output_sum"</span><span class="p">]</span>
-                            <span class="n">weight_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"weight_sum"</span><span class="p">]</span>
-                            <span class="n">nodata_buf</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"nodata_buf"</span><span class="p">]</span>
-                            <span class="k">if</span> <span class="p">(</span>
-                                <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-                                <span class="ow">and</span> <span class="s2">"unc_var_sum"</span> <span class="ow">in</span> <span class="n">carry</span><span class="o">.</span><span class="n">files</span>
-                            <span class="p">):</span>
-                                <span class="n">unc_var_sum</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"unc_var_sum"</span><span class="p">]</span>
-                        <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="k">with</span> <span class="n">np</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">carry_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">carry</span><span class="p">:</span>
+                        <span class="n">required_keys</span> <span class="o">=</span> <span class="p">{</span>
+                            <span class="s2">"buf_row0"</span><span class="p">,</span>
+                            <span class="s2">"keep_h"</span><span class="p">,</span>
+                            <span class="s2">"output_sum"</span><span class="p">,</span>
+                            <span class="s2">"weight_sum"</span><span class="p">,</span>
+                            <span class="s2">"nodata_buf"</span><span class="p">,</span>
+                        <span class="p">}</span>
+                        <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="n">required_keys</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="s2">"unc_var_sum"</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="ow">not</span> <span class="n">required_keys</span><span class="o">.</span><span class="n">issubset</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">carry</span><span class="o">.</span><span class="n">files</span><span class="p">)):</span>
+                            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span>
+                                <span class="sa">f</span><span class="s2">"Missing carry keys: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">required_keys</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">carry</span><span class="o">.</span><span class="n">files</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
+                            <span class="p">)</span>
+                        <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"buf_row0"</span><span class="p">])</span> <span class="o">==</span> <span class="n">buf_row0</span><span class="p">:</span>
+                            <span class="n">kh</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"keep_h"</span><span class="p">])</span>
+                            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">kh</span> <span class="o">&lt;=</span> <span class="n">buf_h</span><span class="p">):</span>
+                                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                    <span class="sa">f</span><span class="s2">"Invalid carry keep_h=</span><span class="si">{</span><span class="n">kh</span><span class="si">}</span><span class="s2"> for buf_h=</span><span class="si">{</span><span class="n">buf_h</span><span class="si">}</span><span class="s2">"</span>
+                                <span class="p">)</span>
+                            <span class="k">if</span> <span class="n">kh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                                <span class="n">c_out</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"output_sum"</span><span class="p">]</span>
+                                <span class="n">c_w</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"weight_sum"</span><span class="p">]</span>
+                                <span class="n">c_nd</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"nodata_buf"</span><span class="p">]</span>
+                                <span class="k">if</span> <span class="p">(</span>
+                                    <span class="n">c_out</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_classes</span><span class="p">,</span> <span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+                                    <span class="ow">or</span> <span class="n">c_w</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+                                    <span class="ow">or</span> <span class="n">c_nd</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">)</span>
+                                <span class="p">):</span>
+                                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Carry array shape mismatch"</span><span class="p">)</span>
+                                <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">carry</span><span class="p">[</span>
+                                    <span class="s2">"unc_var_sum"</span>
+                                <span class="p">]</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">kh</span><span class="p">,</span> <span class="n">width</span><span class="p">):</span>
+                                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                                        <span class="s2">"Carry unc_var_sum shape mismatch"</span>
+                                    <span class="p">)</span>
+                                <span class="n">output_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">c_out</span>
+                                <span class="n">weight_sum</span><span class="p">[:,</span> <span class="p">:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">c_w</span>
+                                <span class="n">nodata_buf</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">c_nd</span>
+                                <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                                    <span class="n">unc_var_sum</span><span class="p">[:</span><span class="n">kh</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"unc_var_sum"</span><span class="p">]</span>
+                            <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                        <span class="s2">"Could not restore carry archive </span><span class="si">%s</span><span class="s2"> (</span><span class="si">%s</span><span class="s2">); replaying overlapping strips."</span><span class="p">,</span>
+                        <span class="n">carry_path</span><span class="p">,</span>
+                        <span class="n">exc</span><span class="p">,</span>
+                    <span class="p">)</span>
+                    <span class="n">output_sum</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                    <span class="n">weight_sum</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                    <span class="n">nodata_buf</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">unc_var_sum</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">unc_var_sum</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+                    <span class="n">restored_carry</span> <span class="o">=</span> <span class="kc">False</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">restored_carry</span><span class="p">:</span>
                 <span class="k">for</span> <span class="n">prev_idx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">start_strip</span><span class="p">):</span>
                     <span class="k">if</span> <span class="n">row_ranges</span><span class="p">[</span><span class="n">prev_idx</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">buf_row0</span><span class="p">:</span>
@@ -12392,97 +12790,7 @@ of a list of dictionaries. Defaults to False.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2143</span>
-<span class="normal">2144</span>
-<span class="normal">2145</span>
-<span class="normal">2146</span>
-<span class="normal">2147</span>
-<span class="normal">2148</span>
-<span class="normal">2149</span>
-<span class="normal">2150</span>
-<span class="normal">2151</span>
-<span class="normal">2152</span>
-<span class="normal">2153</span>
-<span class="normal">2154</span>
-<span class="normal">2155</span>
-<span class="normal">2156</span>
-<span class="normal">2157</span>
-<span class="normal">2158</span>
-<span class="normal">2159</span>
-<span class="normal">2160</span>
-<span class="normal">2161</span>
-<span class="normal">2162</span>
-<span class="normal">2163</span>
-<span class="normal">2164</span>
-<span class="normal">2165</span>
-<span class="normal">2166</span>
-<span class="normal">2167</span>
-<span class="normal">2168</span>
-<span class="normal">2169</span>
-<span class="normal">2170</span>
-<span class="normal">2171</span>
-<span class="normal">2172</span>
-<span class="normal">2173</span>
-<span class="normal">2174</span>
-<span class="normal">2175</span>
-<span class="normal">2176</span>
-<span class="normal">2177</span>
-<span class="normal">2178</span>
-<span class="normal">2179</span>
-<span class="normal">2180</span>
-<span class="normal">2181</span>
-<span class="normal">2182</span>
-<span class="normal">2183</span>
-<span class="normal">2184</span>
-<span class="normal">2185</span>
-<span class="normal">2186</span>
-<span class="normal">2187</span>
-<span class="normal">2188</span>
-<span class="normal">2189</span>
-<span class="normal">2190</span>
-<span class="normal">2191</span>
-<span class="normal">2192</span>
-<span class="normal">2193</span>
-<span class="normal">2194</span>
-<span class="normal">2195</span>
-<span class="normal">2196</span>
-<span class="normal">2197</span>
-<span class="normal">2198</span>
-<span class="normal">2199</span>
-<span class="normal">2200</span>
-<span class="normal">2201</span>
-<span class="normal">2202</span>
-<span class="normal">2203</span>
-<span class="normal">2204</span>
-<span class="normal">2205</span>
-<span class="normal">2206</span>
-<span class="normal">2207</span>
-<span class="normal">2208</span>
-<span class="normal">2209</span>
-<span class="normal">2210</span>
-<span class="normal">2211</span>
-<span class="normal">2212</span>
-<span class="normal">2213</span>
-<span class="normal">2214</span>
-<span class="normal">2215</span>
-<span class="normal">2216</span>
-<span class="normal">2217</span>
-<span class="normal">2218</span>
-<span class="normal">2219</span>
-<span class="normal">2220</span>
-<span class="normal">2221</span>
-<span class="normal">2222</span>
-<span class="normal">2223</span>
-<span class="normal">2224</span>
-<span class="normal">2225</span>
-<span class="normal">2226</span>
-<span class="normal">2227</span>
-<span class="normal">2228</span>
-<span class="normal">2229</span>
-<span class="normal">2230</span>
-<span class="normal">2231</span>
-<span class="normal">2232</span>
-<span class="normal">2233</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2233</span>
 <span class="normal">2234</span>
 <span class="normal">2235</span>
 <span class="normal">2236</span>
@@ -12580,7 +12888,97 @@ of a list of dictionaries. Defaults to False.</p>
 <span class="normal">2328</span>
 <span class="normal">2329</span>
 <span class="normal">2330</span>
-<span class="normal">2331</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rank_uncertain_tiles</span><span class="p">(</span>
+<span class="normal">2331</span>
+<span class="normal">2332</span>
+<span class="normal">2333</span>
+<span class="normal">2334</span>
+<span class="normal">2335</span>
+<span class="normal">2336</span>
+<span class="normal">2337</span>
+<span class="normal">2338</span>
+<span class="normal">2339</span>
+<span class="normal">2340</span>
+<span class="normal">2341</span>
+<span class="normal">2342</span>
+<span class="normal">2343</span>
+<span class="normal">2344</span>
+<span class="normal">2345</span>
+<span class="normal">2346</span>
+<span class="normal">2347</span>
+<span class="normal">2348</span>
+<span class="normal">2349</span>
+<span class="normal">2350</span>
+<span class="normal">2351</span>
+<span class="normal">2352</span>
+<span class="normal">2353</span>
+<span class="normal">2354</span>
+<span class="normal">2355</span>
+<span class="normal">2356</span>
+<span class="normal">2357</span>
+<span class="normal">2358</span>
+<span class="normal">2359</span>
+<span class="normal">2360</span>
+<span class="normal">2361</span>
+<span class="normal">2362</span>
+<span class="normal">2363</span>
+<span class="normal">2364</span>
+<span class="normal">2365</span>
+<span class="normal">2366</span>
+<span class="normal">2367</span>
+<span class="normal">2368</span>
+<span class="normal">2369</span>
+<span class="normal">2370</span>
+<span class="normal">2371</span>
+<span class="normal">2372</span>
+<span class="normal">2373</span>
+<span class="normal">2374</span>
+<span class="normal">2375</span>
+<span class="normal">2376</span>
+<span class="normal">2377</span>
+<span class="normal">2378</span>
+<span class="normal">2379</span>
+<span class="normal">2380</span>
+<span class="normal">2381</span>
+<span class="normal">2382</span>
+<span class="normal">2383</span>
+<span class="normal">2384</span>
+<span class="normal">2385</span>
+<span class="normal">2386</span>
+<span class="normal">2387</span>
+<span class="normal">2388</span>
+<span class="normal">2389</span>
+<span class="normal">2390</span>
+<span class="normal">2391</span>
+<span class="normal">2392</span>
+<span class="normal">2393</span>
+<span class="normal">2394</span>
+<span class="normal">2395</span>
+<span class="normal">2396</span>
+<span class="normal">2397</span>
+<span class="normal">2398</span>
+<span class="normal">2399</span>
+<span class="normal">2400</span>
+<span class="normal">2401</span>
+<span class="normal">2402</span>
+<span class="normal">2403</span>
+<span class="normal">2404</span>
+<span class="normal">2405</span>
+<span class="normal">2406</span>
+<span class="normal">2407</span>
+<span class="normal">2408</span>
+<span class="normal">2409</span>
+<span class="normal">2410</span>
+<span class="normal">2411</span>
+<span class="normal">2412</span>
+<span class="normal">2413</span>
+<span class="normal">2414</span>
+<span class="normal">2415</span>
+<span class="normal">2416</span>
+<span class="normal">2417</span>
+<span class="normal">2418</span>
+<span class="normal">2419</span>
+<span class="normal">2420</span>
+<span class="normal">2421</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rank_uncertain_tiles</span><span class="p">(</span>
     <span class="n">uncertainty_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">tile_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
     <span class="n">stride</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -13283,97 +13681,7 @@ and entropy. Defaults to True.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2037</span>
-<span class="normal">2038</span>
-<span class="normal">2039</span>
-<span class="normal">2040</span>
-<span class="normal">2041</span>
-<span class="normal">2042</span>
-<span class="normal">2043</span>
-<span class="normal">2044</span>
-<span class="normal">2045</span>
-<span class="normal">2046</span>
-<span class="normal">2047</span>
-<span class="normal">2048</span>
-<span class="normal">2049</span>
-<span class="normal">2050</span>
-<span class="normal">2051</span>
-<span class="normal">2052</span>
-<span class="normal">2053</span>
-<span class="normal">2054</span>
-<span class="normal">2055</span>
-<span class="normal">2056</span>
-<span class="normal">2057</span>
-<span class="normal">2058</span>
-<span class="normal">2059</span>
-<span class="normal">2060</span>
-<span class="normal">2061</span>
-<span class="normal">2062</span>
-<span class="normal">2063</span>
-<span class="normal">2064</span>
-<span class="normal">2065</span>
-<span class="normal">2066</span>
-<span class="normal">2067</span>
-<span class="normal">2068</span>
-<span class="normal">2069</span>
-<span class="normal">2070</span>
-<span class="normal">2071</span>
-<span class="normal">2072</span>
-<span class="normal">2073</span>
-<span class="normal">2074</span>
-<span class="normal">2075</span>
-<span class="normal">2076</span>
-<span class="normal">2077</span>
-<span class="normal">2078</span>
-<span class="normal">2079</span>
-<span class="normal">2080</span>
-<span class="normal">2081</span>
-<span class="normal">2082</span>
-<span class="normal">2083</span>
-<span class="normal">2084</span>
-<span class="normal">2085</span>
-<span class="normal">2086</span>
-<span class="normal">2087</span>
-<span class="normal">2088</span>
-<span class="normal">2089</span>
-<span class="normal">2090</span>
-<span class="normal">2091</span>
-<span class="normal">2092</span>
-<span class="normal">2093</span>
-<span class="normal">2094</span>
-<span class="normal">2095</span>
-<span class="normal">2096</span>
-<span class="normal">2097</span>
-<span class="normal">2098</span>
-<span class="normal">2099</span>
-<span class="normal">2100</span>
-<span class="normal">2101</span>
-<span class="normal">2102</span>
-<span class="normal">2103</span>
-<span class="normal">2104</span>
-<span class="normal">2105</span>
-<span class="normal">2106</span>
-<span class="normal">2107</span>
-<span class="normal">2108</span>
-<span class="normal">2109</span>
-<span class="normal">2110</span>
-<span class="normal">2111</span>
-<span class="normal">2112</span>
-<span class="normal">2113</span>
-<span class="normal">2114</span>
-<span class="normal">2115</span>
-<span class="normal">2116</span>
-<span class="normal">2117</span>
-<span class="normal">2118</span>
-<span class="normal">2119</span>
-<span class="normal">2120</span>
-<span class="normal">2121</span>
-<span class="normal">2122</span>
-<span class="normal">2123</span>
-<span class="normal">2124</span>
-<span class="normal">2125</span>
-<span class="normal">2126</span>
-<span class="normal">2127</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2127</span>
 <span class="normal">2128</span>
 <span class="normal">2129</span>
 <span class="normal">2130</span>
@@ -13386,7 +13694,97 @@ and entropy. Defaults to True.</p>
 <span class="normal">2137</span>
 <span class="normal">2138</span>
 <span class="normal">2139</span>
-<span class="normal">2140</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">stream_predict_geotiff</span><span class="p">(</span>
+<span class="normal">2140</span>
+<span class="normal">2141</span>
+<span class="normal">2142</span>
+<span class="normal">2143</span>
+<span class="normal">2144</span>
+<span class="normal">2145</span>
+<span class="normal">2146</span>
+<span class="normal">2147</span>
+<span class="normal">2148</span>
+<span class="normal">2149</span>
+<span class="normal">2150</span>
+<span class="normal">2151</span>
+<span class="normal">2152</span>
+<span class="normal">2153</span>
+<span class="normal">2154</span>
+<span class="normal">2155</span>
+<span class="normal">2156</span>
+<span class="normal">2157</span>
+<span class="normal">2158</span>
+<span class="normal">2159</span>
+<span class="normal">2160</span>
+<span class="normal">2161</span>
+<span class="normal">2162</span>
+<span class="normal">2163</span>
+<span class="normal">2164</span>
+<span class="normal">2165</span>
+<span class="normal">2166</span>
+<span class="normal">2167</span>
+<span class="normal">2168</span>
+<span class="normal">2169</span>
+<span class="normal">2170</span>
+<span class="normal">2171</span>
+<span class="normal">2172</span>
+<span class="normal">2173</span>
+<span class="normal">2174</span>
+<span class="normal">2175</span>
+<span class="normal">2176</span>
+<span class="normal">2177</span>
+<span class="normal">2178</span>
+<span class="normal">2179</span>
+<span class="normal">2180</span>
+<span class="normal">2181</span>
+<span class="normal">2182</span>
+<span class="normal">2183</span>
+<span class="normal">2184</span>
+<span class="normal">2185</span>
+<span class="normal">2186</span>
+<span class="normal">2187</span>
+<span class="normal">2188</span>
+<span class="normal">2189</span>
+<span class="normal">2190</span>
+<span class="normal">2191</span>
+<span class="normal">2192</span>
+<span class="normal">2193</span>
+<span class="normal">2194</span>
+<span class="normal">2195</span>
+<span class="normal">2196</span>
+<span class="normal">2197</span>
+<span class="normal">2198</span>
+<span class="normal">2199</span>
+<span class="normal">2200</span>
+<span class="normal">2201</span>
+<span class="normal">2202</span>
+<span class="normal">2203</span>
+<span class="normal">2204</span>
+<span class="normal">2205</span>
+<span class="normal">2206</span>
+<span class="normal">2207</span>
+<span class="normal">2208</span>
+<span class="normal">2209</span>
+<span class="normal">2210</span>
+<span class="normal">2211</span>
+<span class="normal">2212</span>
+<span class="normal">2213</span>
+<span class="normal">2214</span>
+<span class="normal">2215</span>
+<span class="normal">2216</span>
+<span class="normal">2217</span>
+<span class="normal">2218</span>
+<span class="normal">2219</span>
+<span class="normal">2220</span>
+<span class="normal">2221</span>
+<span class="normal">2222</span>
+<span class="normal">2223</span>
+<span class="normal">2224</span>
+<span class="normal">2225</span>
+<span class="normal">2226</span>
+<span class="normal">2227</span>
+<span class="normal">2228</span>
+<span class="normal">2229</span>
+<span class="normal">2230</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">stream_predict_geotiff</span><span class="p">(</span>
     <span class="n">model</span><span class="p">:</span> <span class="s2">"torch.nn.Module"</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
