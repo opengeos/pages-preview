@@ -2493,6 +2493,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../examples/spatial_split_and_dataset_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  spatial_split_and_dataset_audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../examples/STAC_agents/" class="md-nav__link">
         
   
@@ -2501,6 +2528,33 @@
     
   
   STAC_agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/stac_aoi_and_pipeline_workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  stac_aoi_and_pipeline_workflows
 
     
   </span>
@@ -3365,6 +3419,33 @@
     
   
   wetland_sam3
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/workflow_agent_and_cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  workflow_agent_and_cli
 
     
   </span>
@@ -7142,7 +7223,30 @@ Defaults to True.</p>
 <span class="normal">2121</span>
 <span class="normal">2122</span>
 <span class="normal">2123</span>
-<span class="normal">2124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TiledRasterPredictor</span><span class="p">:</span>
+<span class="normal">2124</span>
+<span class="normal">2125</span>
+<span class="normal">2126</span>
+<span class="normal">2127</span>
+<span class="normal">2128</span>
+<span class="normal">2129</span>
+<span class="normal">2130</span>
+<span class="normal">2131</span>
+<span class="normal">2132</span>
+<span class="normal">2133</span>
+<span class="normal">2134</span>
+<span class="normal">2135</span>
+<span class="normal">2136</span>
+<span class="normal">2137</span>
+<span class="normal">2138</span>
+<span class="normal">2139</span>
+<span class="normal">2140</span>
+<span class="normal">2141</span>
+<span class="normal">2142</span>
+<span class="normal">2143</span>
+<span class="normal">2144</span>
+<span class="normal">2145</span>
+<span class="normal">2146</span>
+<span class="normal">2147</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TiledRasterPredictor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Out-of-core row-strip streaming tiled inference engine for GeoTIFFs.</span>
 
 <span class="sd">    Maintains a bounded rolling ring buffer of height ``tile_size`` rather than</span>
@@ -7380,7 +7484,8 @@ Defaults to True.</p>
                 <span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">unc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">valid_mask_2d</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
-            <span class="n">effective_valid</span> <span class="o">=</span> <span class="n">valid_mask_2d</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">unc</span><span class="p">)</span>
+            <span class="n">finite_pred</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">strip_pred</span><span class="p">),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+            <span class="n">effective_valid</span> <span class="o">=</span> <span class="n">valid_mask_2d</span> <span class="o">&amp;</span> <span class="n">finite_pred</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">unc</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">effective_valid</span><span class="p">,</span> <span class="n">unc</span><span class="p">,</span> <span class="n">uncertainty_nodata</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
 
@@ -7641,18 +7746,36 @@ Defaults to True.</p>
                     <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">output_raster</span><span class="p">)</span>
                     <span class="ow">and</span> <span class="p">(</span><span class="n">uncertainty_path</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">uncertainty_path</span><span class="p">))</span>
                 <span class="p">):</span>
+                    <span class="n">next_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
                     <span class="k">if</span> <span class="s2">"next_strip"</span> <span class="ow">in</span> <span class="n">ckpt</span><span class="p">:</span>
-                        <span class="n">next_idx</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">ckpt</span><span class="p">[</span><span class="s2">"next_strip"</span><span class="p">]))</span>
-                    <span class="k">else</span><span class="p">:</span>
-                        <span class="c1"># Legacy list-format checkpoint: find contiguous prefix in one O(N) pass</span>
-                        <span class="n">completed_set</span> <span class="o">=</span> <span class="p">{</span>
-                            <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ckpt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"completed_strips"</span><span class="p">,</span> <span class="p">[])</span>
-                        <span class="p">}</span>
-                        <span class="n">next_idx</span> <span class="o">=</span> <span class="mi">0</span>
-                        <span class="k">while</span> <span class="n">next_idx</span> <span class="ow">in</span> <span class="n">completed_set</span><span class="p">:</span>
-                            <span class="n">next_idx</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="n">raw_next</span> <span class="o">=</span> <span class="n">ckpt</span><span class="p">[</span><span class="s2">"next_strip"</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="p">(</span>
+                            <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_next</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+                            <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_next</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+                            <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">raw_next</span> <span class="o">&lt;=</span> <span class="n">num_strips</span>
+                        <span class="p">):</span>
+                            <span class="n">next_idx</span> <span class="o">=</span> <span class="n">raw_next</span>
+                    <span class="k">elif</span> <span class="s2">"completed_strips"</span> <span class="ow">in</span> <span class="n">ckpt</span><span class="p">:</span>
+                        <span class="n">raw_completed</span> <span class="o">=</span> <span class="n">ckpt</span><span class="p">[</span><span class="s2">"completed_strips"</span><span class="p">]</span>
+                        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_completed</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+                            <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+                            <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">raw_completed</span>
+                        <span class="p">):</span>
+                            <span class="c1"># Legacy list-format checkpoint: find contiguous prefix in one O(N) pass</span>
+                            <span class="n">completed_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">raw_completed</span><span class="p">)</span>
+                            <span class="n">cand_idx</span> <span class="o">=</span> <span class="mi">0</span>
+                            <span class="k">while</span> <span class="n">cand_idx</span> <span class="ow">in</span> <span class="n">completed_set</span><span class="p">:</span>
+                                <span class="n">cand_idx</span> <span class="o">+=</span> <span class="mi">1</span>
+                            <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">cand_idx</span> <span class="o">&lt;=</span> <span class="n">num_strips</span><span class="p">:</span>
+                                <span class="n">next_idx</span> <span class="o">=</span> <span class="n">cand_idx</span>
 
-                    <span class="k">if</span> <span class="n">next_idx</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">next_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                            <span class="s2">"Checkpoint </span><span class="si">%s</span><span class="s2"> has invalid progress metadata; "</span>
+                            <span class="s2">"starting a fresh run."</span><span class="p">,</span>
+                            <span class="n">checkpoint_path</span><span class="p">,</span>
+                        <span class="p">)</span>
+                    <span class="k">elif</span> <span class="n">next_idx</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                         <span class="n">start_strip</span> <span class="o">=</span> <span class="n">next_idx</span>
                         <span class="k">if</span> <span class="n">start_strip</span> <span class="o">&gt;=</span> <span class="n">num_strips</span><span class="p">:</span>
                             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
@@ -7958,10 +8081,14 @@ Defaults to True.</p>
                                     <span class="sa">f</span><span class="s2">"Missing carry keys: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">required_keys</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">carry</span><span class="o">.</span><span class="n">files</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
                                 <span class="p">)</span>
                             <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"buf_row0"</span><span class="p">])</span> <span class="o">==</span> <span class="n">buf_row0</span><span class="p">:</span>
+                                <span class="n">expected_keep_h</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+                                    <span class="mi">0</span><span class="p">,</span> <span class="n">row_ranges</span><span class="p">[</span><span class="n">start_strip</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">buf_row0</span>
+                                <span class="p">)</span>
                                 <span class="n">kh</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"keep_h"</span><span class="p">])</span>
-                                <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">kh</span> <span class="o">&lt;=</span> <span class="n">buf_h</span><span class="p">):</span>
+                                <span class="k">if</span> <span class="n">kh</span> <span class="o">!=</span> <span class="n">expected_keep_h</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">kh</span> <span class="o">&lt;=</span> <span class="n">buf_h</span><span class="p">):</span>
                                     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                        <span class="sa">f</span><span class="s2">"Invalid carry keep_h=</span><span class="si">{</span><span class="n">kh</span><span class="si">}</span><span class="s2"> for buf_h=</span><span class="si">{</span><span class="n">buf_h</span><span class="si">}</span><span class="s2">"</span>
+                                        <span class="sa">f</span><span class="s2">"Carry keep_h=</span><span class="si">{</span><span class="n">kh</span><span class="si">}</span><span class="s2"> does not match expected "</span>
+                                        <span class="sa">f</span><span class="s2">"pending overlap </span><span class="si">{</span><span class="n">expected_keep_h</span><span class="si">}</span><span class="s2"> (buf_h=</span><span class="si">{</span><span class="n">buf_h</span><span class="si">}</span><span class="s2">)"</span>
                                     <span class="p">)</span>
                                 <span class="k">if</span> <span class="n">kh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                                     <span class="n">c_out</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"output_sum"</span><span class="p">]</span>
@@ -8389,8 +8516,7 @@ masked as NoData in the output and uncertainty rasters.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1363</span>
-<span class="normal">1364</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1364</span>
 <span class="normal">1365</span>
 <span class="normal">1366</span>
 <span class="normal">1367</span>
@@ -9150,7 +9276,30 @@ masked as NoData in the output and uncertainty rasters.</p>
 <span class="normal">2121</span>
 <span class="normal">2122</span>
 <span class="normal">2123</span>
-<span class="normal">2124</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
+<span class="normal">2124</span>
+<span class="normal">2125</span>
+<span class="normal">2126</span>
+<span class="normal">2127</span>
+<span class="normal">2128</span>
+<span class="normal">2129</span>
+<span class="normal">2130</span>
+<span class="normal">2131</span>
+<span class="normal">2132</span>
+<span class="normal">2133</span>
+<span class="normal">2134</span>
+<span class="normal">2135</span>
+<span class="normal">2136</span>
+<span class="normal">2137</span>
+<span class="normal">2138</span>
+<span class="normal">2139</span>
+<span class="normal">2140</span>
+<span class="normal">2141</span>
+<span class="normal">2142</span>
+<span class="normal">2143</span>
+<span class="normal">2144</span>
+<span class="normal">2145</span>
+<span class="normal">2146</span>
+<span class="normal">2147</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -9407,18 +9556,36 @@ masked as NoData in the output and uncertainty rasters.</p>
                 <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">output_raster</span><span class="p">)</span>
                 <span class="ow">and</span> <span class="p">(</span><span class="n">uncertainty_path</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">uncertainty_path</span><span class="p">))</span>
             <span class="p">):</span>
+                <span class="n">next_idx</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="k">if</span> <span class="s2">"next_strip"</span> <span class="ow">in</span> <span class="n">ckpt</span><span class="p">:</span>
-                    <span class="n">next_idx</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">ckpt</span><span class="p">[</span><span class="s2">"next_strip"</span><span class="p">]))</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="c1"># Legacy list-format checkpoint: find contiguous prefix in one O(N) pass</span>
-                    <span class="n">completed_set</span> <span class="o">=</span> <span class="p">{</span>
-                        <span class="nb">int</span><span class="p">(</span><span class="n">s</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">ckpt</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"completed_strips"</span><span class="p">,</span> <span class="p">[])</span>
-                    <span class="p">}</span>
-                    <span class="n">next_idx</span> <span class="o">=</span> <span class="mi">0</span>
-                    <span class="k">while</span> <span class="n">next_idx</span> <span class="ow">in</span> <span class="n">completed_set</span><span class="p">:</span>
-                        <span class="n">next_idx</span> <span class="o">+=</span> <span class="mi">1</span>
+                    <span class="n">raw_next</span> <span class="o">=</span> <span class="n">ckpt</span><span class="p">[</span><span class="s2">"next_strip"</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="p">(</span>
+                        <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_next</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span>
+                        <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_next</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+                        <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">raw_next</span> <span class="o">&lt;=</span> <span class="n">num_strips</span>
+                    <span class="p">):</span>
+                        <span class="n">next_idx</span> <span class="o">=</span> <span class="n">raw_next</span>
+                <span class="k">elif</span> <span class="s2">"completed_strips"</span> <span class="ow">in</span> <span class="n">ckpt</span><span class="p">:</span>
+                    <span class="n">raw_completed</span> <span class="o">=</span> <span class="n">ckpt</span><span class="p">[</span><span class="s2">"completed_strips"</span><span class="p">]</span>
+                    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">raw_completed</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span>
+                        <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span>
+                        <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">raw_completed</span>
+                    <span class="p">):</span>
+                        <span class="c1"># Legacy list-format checkpoint: find contiguous prefix in one O(N) pass</span>
+                        <span class="n">completed_set</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">raw_completed</span><span class="p">)</span>
+                        <span class="n">cand_idx</span> <span class="o">=</span> <span class="mi">0</span>
+                        <span class="k">while</span> <span class="n">cand_idx</span> <span class="ow">in</span> <span class="n">completed_set</span><span class="p">:</span>
+                            <span class="n">cand_idx</span> <span class="o">+=</span> <span class="mi">1</span>
+                        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">cand_idx</span> <span class="o">&lt;=</span> <span class="n">num_strips</span><span class="p">:</span>
+                            <span class="n">next_idx</span> <span class="o">=</span> <span class="n">cand_idx</span>
 
-                <span class="k">if</span> <span class="n">next_idx</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">next_idx</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
+                        <span class="s2">"Checkpoint </span><span class="si">%s</span><span class="s2"> has invalid progress metadata; "</span>
+                        <span class="s2">"starting a fresh run."</span><span class="p">,</span>
+                        <span class="n">checkpoint_path</span><span class="p">,</span>
+                    <span class="p">)</span>
+                <span class="k">elif</span> <span class="n">next_idx</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="n">start_strip</span> <span class="o">=</span> <span class="n">next_idx</span>
                     <span class="k">if</span> <span class="n">start_strip</span> <span class="o">&gt;=</span> <span class="n">num_strips</span><span class="p">:</span>
                         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
@@ -9724,10 +9891,14 @@ masked as NoData in the output and uncertainty rasters.</p>
                                 <span class="sa">f</span><span class="s2">"Missing carry keys: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">required_keys</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">set</span><span class="p">(</span><span class="n">carry</span><span class="o">.</span><span class="n">files</span><span class="p">))</span><span class="si">}</span><span class="s2">"</span>
                             <span class="p">)</span>
                         <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"buf_row0"</span><span class="p">])</span> <span class="o">==</span> <span class="n">buf_row0</span><span class="p">:</span>
+                            <span class="n">expected_keep_h</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
+                                <span class="mi">0</span><span class="p">,</span> <span class="n">row_ranges</span><span class="p">[</span><span class="n">start_strip</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">buf_row0</span>
+                            <span class="p">)</span>
                             <span class="n">kh</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">carry</span><span class="p">[</span><span class="s2">"keep_h"</span><span class="p">])</span>
-                            <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">kh</span> <span class="o">&lt;=</span> <span class="n">buf_h</span><span class="p">):</span>
+                            <span class="k">if</span> <span class="n">kh</span> <span class="o">!=</span> <span class="n">expected_keep_h</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">kh</span> <span class="o">&lt;=</span> <span class="n">buf_h</span><span class="p">):</span>
                                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                                    <span class="sa">f</span><span class="s2">"Invalid carry keep_h=</span><span class="si">{</span><span class="n">kh</span><span class="si">}</span><span class="s2"> for buf_h=</span><span class="si">{</span><span class="n">buf_h</span><span class="si">}</span><span class="s2">"</span>
+                                    <span class="sa">f</span><span class="s2">"Carry keep_h=</span><span class="si">{</span><span class="n">kh</span><span class="si">}</span><span class="s2"> does not match expected "</span>
+                                    <span class="sa">f</span><span class="s2">"pending overlap </span><span class="si">{</span><span class="n">expected_keep_h</span><span class="si">}</span><span class="s2"> (buf_h=</span><span class="si">{</span><span class="n">buf_h</span><span class="si">}</span><span class="s2">)"</span>
                                 <span class="p">)</span>
                             <span class="k">if</span> <span class="n">kh</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                                 <span class="n">c_out</span> <span class="o">=</span> <span class="n">carry</span><span class="p">[</span><span class="s2">"output_sum"</span><span class="p">]</span>
@@ -12790,30 +12961,7 @@ of a list of dictionaries. Defaults to False.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2233</span>
-<span class="normal">2234</span>
-<span class="normal">2235</span>
-<span class="normal">2236</span>
-<span class="normal">2237</span>
-<span class="normal">2238</span>
-<span class="normal">2239</span>
-<span class="normal">2240</span>
-<span class="normal">2241</span>
-<span class="normal">2242</span>
-<span class="normal">2243</span>
-<span class="normal">2244</span>
-<span class="normal">2245</span>
-<span class="normal">2246</span>
-<span class="normal">2247</span>
-<span class="normal">2248</span>
-<span class="normal">2249</span>
-<span class="normal">2250</span>
-<span class="normal">2251</span>
-<span class="normal">2252</span>
-<span class="normal">2253</span>
-<span class="normal">2254</span>
-<span class="normal">2255</span>
-<span class="normal">2256</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2256</span>
 <span class="normal">2257</span>
 <span class="normal">2258</span>
 <span class="normal">2259</span>
@@ -12978,7 +13126,30 @@ of a list of dictionaries. Defaults to False.</p>
 <span class="normal">2418</span>
 <span class="normal">2419</span>
 <span class="normal">2420</span>
-<span class="normal">2421</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rank_uncertain_tiles</span><span class="p">(</span>
+<span class="normal">2421</span>
+<span class="normal">2422</span>
+<span class="normal">2423</span>
+<span class="normal">2424</span>
+<span class="normal">2425</span>
+<span class="normal">2426</span>
+<span class="normal">2427</span>
+<span class="normal">2428</span>
+<span class="normal">2429</span>
+<span class="normal">2430</span>
+<span class="normal">2431</span>
+<span class="normal">2432</span>
+<span class="normal">2433</span>
+<span class="normal">2434</span>
+<span class="normal">2435</span>
+<span class="normal">2436</span>
+<span class="normal">2437</span>
+<span class="normal">2438</span>
+<span class="normal">2439</span>
+<span class="normal">2440</span>
+<span class="normal">2441</span>
+<span class="normal">2442</span>
+<span class="normal">2443</span>
+<span class="normal">2444</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">rank_uncertain_tiles</span><span class="p">(</span>
     <span class="n">uncertainty_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">tile_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
     <span class="n">stride</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -13681,30 +13852,7 @@ and entropy. Defaults to True.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/inference.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2127</span>
-<span class="normal">2128</span>
-<span class="normal">2129</span>
-<span class="normal">2130</span>
-<span class="normal">2131</span>
-<span class="normal">2132</span>
-<span class="normal">2133</span>
-<span class="normal">2134</span>
-<span class="normal">2135</span>
-<span class="normal">2136</span>
-<span class="normal">2137</span>
-<span class="normal">2138</span>
-<span class="normal">2139</span>
-<span class="normal">2140</span>
-<span class="normal">2141</span>
-<span class="normal">2142</span>
-<span class="normal">2143</span>
-<span class="normal">2144</span>
-<span class="normal">2145</span>
-<span class="normal">2146</span>
-<span class="normal">2147</span>
-<span class="normal">2148</span>
-<span class="normal">2149</span>
-<span class="normal">2150</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2150</span>
 <span class="normal">2151</span>
 <span class="normal">2152</span>
 <span class="normal">2153</span>
@@ -13784,7 +13932,30 @@ and entropy. Defaults to True.</p>
 <span class="normal">2227</span>
 <span class="normal">2228</span>
 <span class="normal">2229</span>
-<span class="normal">2230</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">stream_predict_geotiff</span><span class="p">(</span>
+<span class="normal">2230</span>
+<span class="normal">2231</span>
+<span class="normal">2232</span>
+<span class="normal">2233</span>
+<span class="normal">2234</span>
+<span class="normal">2235</span>
+<span class="normal">2236</span>
+<span class="normal">2237</span>
+<span class="normal">2238</span>
+<span class="normal">2239</span>
+<span class="normal">2240</span>
+<span class="normal">2241</span>
+<span class="normal">2242</span>
+<span class="normal">2243</span>
+<span class="normal">2244</span>
+<span class="normal">2245</span>
+<span class="normal">2246</span>
+<span class="normal">2247</span>
+<span class="normal">2248</span>
+<span class="normal">2249</span>
+<span class="normal">2250</span>
+<span class="normal">2251</span>
+<span class="normal">2252</span>
+<span class="normal">2253</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">stream_predict_geotiff</span><span class="p">(</span>
     <span class="n">model</span><span class="p">:</span> <span class="s2">"torch.nn.Module"</span><span class="p">,</span>
     <span class="n">input_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_raster</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>

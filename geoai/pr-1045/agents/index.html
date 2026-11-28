@@ -2493,6 +2493,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../examples/spatial_split_and_dataset_audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  spatial_split_and_dataset_audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../examples/STAC_agents/" class="md-nav__link">
         
   
@@ -2501,6 +2528,33 @@
     
   
   STAC_agents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/stac_aoi_and_pipeline_workflows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  stac_aoi_and_pipeline_workflows
 
     
   </span>
@@ -3377,6 +3431,33 @@
 
                 
               
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/workflow_agent_and_cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  workflow_agent_and_cli
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
             </ul>
           </nav>
         
@@ -3784,7 +3865,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="agents">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geoai.agents.__getattr__" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        __getattr__
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="__getattr__">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5848,7 +5940,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="agents">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#geoai.agents.__getattr__" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        __getattr__
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="__getattr__">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -6471,6 +6574,8 @@
 <a id="geoai.agents"></a>
     <div class="doc doc-contents first">
 
+        <p>GeoAI AI agents and geospatial tool collections.</p>
+
 
 
 
@@ -6490,6 +6595,45 @@
 
 
 
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="geoai.agents.__getattr__" class="doc doc-heading">
+            <code class="highlight language-python"><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></code>
+
+<a href="#geoai.agents.__getattr__" class="headerlink" title="Permanent link">&para;</a></h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Lazily resolve agent classes and tool collections on attribute access.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>geoai/agents/__init__.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Lazily resolve agent classes and tool collections on attribute access."""</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_LAZY_EXPORTS</span><span class="p">:</span>
+        <span class="n">module_rel</span><span class="p">,</span> <span class="n">attr_name</span> <span class="o">=</span> <span class="n">_LAZY_EXPORTS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="n">mod</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">module_rel</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">mod</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">)</span>
+        <span class="nb">globals</span><span class="p">()[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">val</span>
+        <span class="k">return</span> <span class="n">val</span>
+    <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"module </span><span class="si">{</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
 
 
 
