@@ -5494,7 +5494,7 @@
 
 
 <h2 id="geoai.classify.classify_image" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">classify_image</span><span class="p">(</span><span class="n">image_path</span><span class="p">,</span> <span class="n">model_path</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">chip_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">overlap</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">classify_image</span><span class="p">(</span><span class="n">image_path</span><span class="p">,</span> <span class="n">model_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">chip_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">overlap</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
 
 <a href="#geoai.classify.classify_image" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -5546,11 +5546,12 @@ attention to edge handling:
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Path to the trained model checkpoint.</p>
+                <p>Path to the trained model checkpoint. Required
+when <code>task</code> is None; ignored when a pre-loaded <code>task</code> is supplied.</p>
               </div>
             </td>
             <td>
-                <em>required</em>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -5645,7 +5646,8 @@ attention to edge handling:
             <td>
               <div class="doc-md-description">
                 <p>Pre-loaded SemanticSegmentationTask instance to reuse
-across multiple images without reloading weights from disk.</p>
+across multiple images without reloading weights from disk. When
+provided, <code>model_path</code> is not read.</p>
               </div>
             </td>
             <td>
@@ -5953,9 +5955,13 @@ if None.</p>
 <span class="normal">905</span>
 <span class="normal">906</span>
 <span class="normal">907</span>
-<span class="normal">908</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_image</span><span class="p">(</span>
+<span class="normal">908</span>
+<span class="normal">909</span>
+<span class="normal">910</span>
+<span class="normal">911</span>
+<span class="normal">912</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_image</span><span class="p">(</span>
     <span class="n">image_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-    <span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">model_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">chip_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">,</span>
     <span class="n">overlap</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">256</span><span class="p">,</span>
@@ -5977,7 +5983,8 @@ if None.</p>
 
 <span class="sd">    Parameters:</span>
 <span class="sd">        image_path (str): Path to the input GeoTIFF image.</span>
-<span class="sd">        model_path (str): Path to the trained model checkpoint.</span>
+<span class="sd">        model_path (str, optional): Path to the trained model checkpoint. Required</span>
+<span class="sd">            when ``task`` is None; ignored when a pre-loaded ``task`` is supplied.</span>
 <span class="sd">        output_path (str, optional): Path to save the output classified image.</span>
 <span class="sd">                                    Defaults to "[input_name]_classified.tif".</span>
 <span class="sd">        chip_size (int, optional): Size of chips for processing. Defaults to 1024.</span>
@@ -5986,7 +5993,8 @@ if None.</p>
 <span class="sd">        colormap (dict, optional): Colormap to apply to the output image.</span>
 <span class="sd">                                   Defaults to None.</span>
 <span class="sd">        task (Any, optional): Pre-loaded SemanticSegmentationTask instance to reuse</span>
-<span class="sd">            across multiple images without reloading weights from disk.</span>
+<span class="sd">            across multiple images without reloading weights from disk. When</span>
+<span class="sd">            provided, ``model_path`` is not read.</span>
 <span class="sd">        device (Any, optional): Compute device to run inference on. Auto-detected</span>
 <span class="sd">            if None.</span>
 <span class="sd">        **kwargs: Additional keyword arguments for DataLoader.</span>
@@ -6023,6 +6031,8 @@ if None.</p>
 
     <span class="c1"># Load the model if not provided by caller; always place reused tasks on device</span>
     <span class="k">if</span> <span class="n">task</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">model_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Either model_path or task must be provided."</span><span class="p">)</span>
         <span class="n">task</span><span class="p">,</span> <span class="n">device</span> <span class="o">=</span> <span class="n">_load_classification_task</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">device</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -6203,7 +6213,7 @@ if None.</p>
 
 
 <h2 id="geoai.classify.classify_images" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">classify_images</span><span class="p">(</span><span class="n">image_paths</span><span class="p">,</span> <span class="n">model_path</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">chip_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">file_extension</span><span class="o">=</span><span class="s1">'.tif'</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">classify_images</span><span class="p">(</span><span class="n">image_paths</span><span class="p">,</span> <span class="n">model_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">output_dir</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">chip_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">colormap</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">file_extension</span><span class="o">=</span><span class="s1">'.tif'</span><span class="p">,</span> <span class="n">task</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></code>
 
 <a href="#geoai.classify.classify_images" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -6260,7 +6270,7 @@ of paths to input GeoTIFF images.</p>
               </div>
             </td>
             <td>
-                <em>required</em>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -6425,11 +6435,7 @@ across all images without reloading weights from disk.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/classify.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 911</span>
-<span class="normal"> 912</span>
-<span class="normal"> 913</span>
-<span class="normal"> 914</span>
-<span class="normal"> 915</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 915</span>
 <span class="normal"> 916</span>
 <span class="normal"> 917</span>
 <span class="normal"> 918</span>
@@ -6553,9 +6559,15 @@ across all images without reloading weights from disk.</p>
 <span class="normal">1036</span>
 <span class="normal">1037</span>
 <span class="normal">1038</span>
-<span class="normal">1039</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_images</span><span class="p">(</span>
+<span class="normal">1039</span>
+<span class="normal">1040</span>
+<span class="normal">1041</span>
+<span class="normal">1042</span>
+<span class="normal">1043</span>
+<span class="normal">1044</span>
+<span class="normal">1045</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">classify_images</span><span class="p">(</span>
     <span class="n">image_paths</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span>
-    <span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">model_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">output_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">chip_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1024</span><span class="p">,</span>
     <span class="n">batch_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">4</span><span class="p">,</span>
@@ -6646,6 +6658,8 @@ across all images without reloading weights from disk.</p>
 
     <span class="c1"># Load model once outside the per-image loop and reuse across all images</span>
     <span class="k">if</span> <span class="n">task</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">model_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Either model_path or task must be provided."</span><span class="p">)</span>
         <span class="n">task</span><span class="p">,</span> <span class="n">device</span> <span class="o">=</span> <span class="n">_load_classification_task</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
 
     <span class="n">classified_image_paths</span> <span class="o">=</span> <span class="p">[]</span>
@@ -6664,7 +6678,7 @@ across all images without reloading weights from disk.</p>
             <span class="c1"># Perform classification reusing the pre-loaded model</span>
             <span class="n">classified_image_path</span> <span class="o">=</span> <span class="n">classify_image</span><span class="p">(</span>
                 <span class="n">image_path</span><span class="p">,</span>
-                <span class="n">model_path</span><span class="p">,</span>
+                <span class="n">model_path</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                 <span class="n">output_path</span><span class="o">=</span><span class="n">output_path</span><span class="p">,</span>
                 <span class="n">chip_size</span><span class="o">=</span><span class="n">chip_size</span><span class="p">,</span>
                 <span class="n">batch_size</span><span class="o">=</span><span class="n">batch_size</span><span class="p">,</span>
