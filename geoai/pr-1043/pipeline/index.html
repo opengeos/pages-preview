@@ -11952,7 +11952,7 @@ print(result.summary)</p>
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If neither *items* nor *input_dir* is provided.</span>
 <span class="sd">        """</span>
-        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+        <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">PipelineResult</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">items</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">input_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -11972,7 +11972,7 @@ print(result.summary)</p>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span>
             <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No items to process"</span><span class="p">)</span>
-            <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+            <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
             <span class="k">return</span> <span class="n">result</span>
 
         <span class="k">if</span> <span class="n">output_dir</span><span class="p">:</span>
@@ -12020,7 +12020,7 @@ print(result.summary)</p>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
-        <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="p">:</span>
             <span class="n">result</span><span class="o">.</span><span class="n">checkpoint_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="o">.</span><span class="n">checkpoint_path</span>
 
@@ -12085,7 +12085,6 @@ print(result.summary)</p>
 <span class="sd">            result: PipelineResult to populate.</span>
 <span class="sd">        """</span>
         <span class="n">executor</span> <span class="o">=</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">max_workers</span><span class="p">)</span>
-        <span class="n">failed_fast</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">future_to_item</span> <span class="o">=</span> <span class="p">{</span>
                 <span class="n">executor</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_process_single_item</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span> <span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span>
@@ -12111,8 +12110,8 @@ print(result.summary)</p>
                         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_error</span> <span class="o">==</span> <span class="n">ErrorPolicy</span><span class="o">.</span><span class="n">FAIL</span><span class="p">:</span>
                             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="p">:</span>
                                 <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-                            <span class="n">failed_fast</span> <span class="o">=</span> <span class="kc">True</span>
-                            <span class="n">executor</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">wait</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">cancel_futures</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                            <span class="k">for</span> <span class="n">pending</span> <span class="ow">in</span> <span class="n">future_to_item</span><span class="p">:</span>
+                                <span class="n">pending</span><span class="o">.</span><span class="n">cancel</span><span class="p">()</span>
                             <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
                                 <span class="sa">f</span><span class="s2">"Pipeline failed on '</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">step_result</span><span class="o">.</span><span class="n">error</span><span class="si">}</span><span class="s2">"</span>
                             <span class="p">)</span>
@@ -12125,8 +12124,9 @@ print(result.summary)</p>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span> <span class="ow">and</span> <span class="n">processed</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
         <span class="k">finally</span><span class="p">:</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">failed_fast</span><span class="p">:</span>
-                <span class="n">executor</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="c1"># Cancel any queued items and wait for in-flight workers so</span>
+            <span class="c1"># Pipeline.run's teardown never races with an active worker thread.</span>
+            <span class="n">executor</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">wait</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">cancel_futures</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
@@ -12718,7 +12718,7 @@ common raster files (<code>.tif</code>, <code>.tiff</code>, <code>.jp2</code>, <
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If neither *items* nor *input_dir* is provided.</span>
 <span class="sd">    """</span>
-    <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">PipelineResult</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="n">items</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">input_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -12738,7 +12738,7 @@ common raster files (<code>.tif</code>, <code>.tiff</code>, <code>.jp2</code>, <
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">items</span><span class="p">:</span>
         <span class="n">logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"No items to process"</span><span class="p">)</span>
-        <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+        <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
         <span class="k">return</span> <span class="n">result</span>
 
     <span class="k">if</span> <span class="n">output_dir</span><span class="p">:</span>
@@ -12786,7 +12786,7 @@ common raster files (<code>.tif</code>, <code>.tiff</code>, <code>.jp2</code>, <
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
-    <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
+    <span class="n">result</span><span class="o">.</span><span class="n">total_duration</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span>
     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="p">:</span>
         <span class="n">result</span><span class="o">.</span><span class="n">checkpoint_path</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_checkpoint</span><span class="o">.</span><span class="n">checkpoint_path</span>
 

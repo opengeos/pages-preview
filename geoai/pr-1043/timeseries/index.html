@@ -6417,10 +6417,7 @@ calculate_temporal_statistics(
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/tools/timeseries.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1159</span>
-<span class="normal">1160</span>
-<span class="normal">1161</span>
-<span class="normal">1162</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1162</span>
 <span class="normal">1163</span>
 <span class="normal">1164</span>
 <span class="normal">1165</span>
@@ -6559,7 +6556,10 @@ calculate_temporal_statistics(
 <span class="normal">1298</span>
 <span class="normal">1299</span>
 <span class="normal">1300</span>
-<span class="normal">1301</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_temporal_statistics</span><span class="p">(</span>
+<span class="normal">1301</span>
+<span class="normal">1302</span>
+<span class="normal">1303</span>
+<span class="normal">1304</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">calculate_temporal_statistics</span><span class="p">(</span>
     <span class="n">input_paths</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">statistics</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -8662,7 +8662,10 @@ detect_change(
 <span class="normal">1153</span>
 <span class="normal">1154</span>
 <span class="normal">1155</span>
-<span class="normal">1156</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">detect_change</span><span class="p">(</span>
+<span class="normal">1156</span>
+<span class="normal">1157</span>
+<span class="normal">1158</span>
+<span class="normal">1159</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">detect_change</span><span class="p">(</span>
     <span class="n">image1_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">image2_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -8780,6 +8783,9 @@ detect_change(
                     <span class="n">change</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">change</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"ratio"</span><span class="p">:</span>
                 <span class="n">change</span> <span class="o">=</span> <span class="n">data2</span> <span class="o">/</span> <span class="p">(</span><span class="n">data1</span> <span class="o">+</span> <span class="n">eps</span><span class="p">)</span>
+                <span class="n">both_zero</span> <span class="o">=</span> <span class="p">(</span><span class="n">data1</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">data2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">both_zero</span><span class="p">):</span>
+                    <span class="n">change</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">both_zero</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="n">change</span><span class="p">)</span>
             <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s2">"normalized_difference"</span><span class="p">:</span>
                 <span class="n">change</span> <span class="o">=</span> <span class="p">(</span><span class="n">data2</span> <span class="o">-</span> <span class="n">data1</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">data2</span> <span class="o">+</span> <span class="n">data1</span> <span class="o">+</span> <span class="n">eps</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">absolute</span><span class="p">:</span>
