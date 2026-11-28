@@ -7492,7 +7492,11 @@ print(result.columns.tolist())</p>
 <span class="normal">657</span>
 <span class="normal">658</span>
 <span class="normal">659</span>
-<span class="normal">660</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_sample_points</span><span class="p">(</span>
+<span class="normal">660</span>
+<span class="normal">661</span>
+<span class="normal">662</span>
+<span class="normal">663</span>
+<span class="normal">664</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">tessera_sample_points</span><span class="p">(</span>
     <span class="n">points</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="s2">"gpd.GeoDataFrame"</span><span class="p">],</span>
     <span class="n">year</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2024</span><span class="p">,</span>
     <span class="n">embeddings_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -7603,24 +7607,28 @@ print(result.columns.tolist())</p>
         <span class="n">tile_lon</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">point_lon</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
         <span class="n">tile_lat</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">((</span><span class="n">point_lat</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.1</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 
-        <span class="n">candidate_tiles</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="c1"># Try the exact tile first to avoid scanning all tiles on every point</span>
+        <span class="n">sampled</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="n">exact_tile</span> <span class="o">=</span> <span class="n">tile_data</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">tile_lon</span><span class="p">,</span> <span class="n">tile_lat</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">exact_tile</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">candidate_tiles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">exact_tile</span><span class="p">)</span>
-        <span class="k">for</span> <span class="p">(</span><span class="n">tlon</span><span class="p">,</span> <span class="n">tlat</span><span class="p">),</span> <span class="n">tdata</span> <span class="ow">in</span> <span class="n">tile_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">tdata</span> <span class="ow">is</span> <span class="n">exact_tile</span><span class="p">:</span>
-                <span class="k">continue</span>
-            <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlon</span> <span class="o">-</span> <span class="n">point_lon</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.06</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlat</span> <span class="o">-</span> <span class="n">point_lat</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.06</span><span class="p">:</span>
-                <span class="n">candidate_tiles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
-
-        <span class="n">sampled</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">for</span> <span class="n">tile</span> <span class="ow">in</span> <span class="n">candidate_tiles</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">sampled</span> <span class="o">=</span> <span class="n">_sample_from_tile</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">sampled</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="k">break</span>
+                <span class="n">sampled</span> <span class="o">=</span> <span class="n">_sample_from_tile</span><span class="p">(</span><span class="n">exact_tile</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
             <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
                 <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">"Error sampling point (</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">sampled</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">for</span> <span class="p">(</span><span class="n">tlon</span><span class="p">,</span> <span class="n">tlat</span><span class="p">),</span> <span class="n">tdata</span> <span class="ow">in</span> <span class="n">tile_data</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="k">if</span> <span class="n">tdata</span> <span class="ow">is</span> <span class="n">exact_tile</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlon</span> <span class="o">-</span> <span class="n">point_lon</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.06</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">tlat</span> <span class="o">-</span> <span class="n">point_lat</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">0.06</span><span class="p">:</span>
+                    <span class="k">try</span><span class="p">:</span>
+                        <span class="n">sampled</span> <span class="o">=</span> <span class="n">_sample_from_tile</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">sampled</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                            <span class="k">break</span>
+                    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                        <span class="n">logger</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span>
+                            <span class="s2">"Error sampling point (</span><span class="si">%s</span><span class="s2">, </span><span class="si">%s</span><span class="s2">)"</span><span class="p">,</span> <span class="n">point_lon</span><span class="p">,</span> <span class="n">point_lat</span>
+                        <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">sampled</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">embedding_values</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sampled</span><span class="p">)</span>
