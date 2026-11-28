@@ -5776,7 +5776,10 @@ PIL for standard images (JPEG, PNG, BMP) and rasterio for GeoTIFFs
 <span class="normal">243</span>
 <span class="normal">244</span>
 <span class="normal">245</span>
-<span class="normal">246</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ImageDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ImageDataset</span><span class="p">(</span><span class="n">Dataset</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Dataset for image classification supporting both standard images and GeoTIFFs.</span>
 
 <span class="sd">    Automatically detects the file format and uses the appropriate loader:</span>
@@ -5845,7 +5848,10 @@ PIL for standard images (JPEG, PNG, BMP) and rasterio for GeoTIFFs
             <span class="p">)</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"RGB"</span><span class="p">)</span>
         <span class="n">img</span> <span class="o">=</span> <span class="n">img</span><span class="o">.</span><span class="n">resize</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">image_size</span><span class="p">),</span> <span class="n">Image</span><span class="o">.</span><span class="n">BILINEAR</span><span class="p">)</span>
-        <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span> <span class="o">/</span> <span class="mf">255.0</span>  <span class="c1"># (H, W, 3)</span>
+        <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>  <span class="c1"># (H, W, 3)</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalization_stats</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="c1"># Preserve legacy [0, 1] scaling when explicit stats are omitted.</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">arr</span> <span class="o">/</span> <span class="mf">255.0</span>
         <span class="n">arr</span> <span class="o">=</span> <span class="n">arr</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># (3, H, W)</span>
         <span class="k">return</span> <span class="n">arr</span>
 
@@ -5901,8 +5907,8 @@ PIL for standard images (JPEG, PNG, BMP) and rasterio for GeoTIFFs
                     <span class="n">channels</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">band_resized</span> <span class="o">*</span> <span class="p">(</span><span class="n">bmax</span> <span class="o">-</span> <span class="n">bmin</span><span class="p">)</span> <span class="o">+</span> <span class="n">bmin</span><span class="p">)</span>
                 <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">channels</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-        <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">normalization_stats</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan_to_num</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">nan</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">posinf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">neginf</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
             <span class="c1"># Legacy [0, 1] scaling when explicit normalization stats are not provided.</span>
             <span class="n">arr_max</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">arr</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="k">if</span> <span class="n">arr</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">0.0</span>
             <span class="k">if</span> <span class="n">arr_max</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
@@ -6348,19 +6354,7 @@ or path to <code>normalization.json</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">667</span>
-<span class="normal">668</span>
-<span class="normal">669</span>
-<span class="normal">670</span>
-<span class="normal">671</span>
-<span class="normal">672</span>
-<span class="normal">673</span>
-<span class="normal">674</span>
-<span class="normal">675</span>
-<span class="normal">676</span>
-<span class="normal">677</span>
-<span class="normal">678</span>
-<span class="normal">679</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">679</span>
 <span class="normal">680</span>
 <span class="normal">681</span>
 <span class="normal">682</span>
@@ -6427,7 +6421,19 @@ or path to <code>normalization.json</code>.</p>
 <span class="normal">743</span>
 <span class="normal">744</span>
 <span class="normal">745</span>
-<span class="normal">746</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">evaluate_classifier</span><span class="p">(</span>
+<span class="normal">746</span>
+<span class="normal">747</span>
+<span class="normal">748</span>
+<span class="normal">749</span>
+<span class="normal">750</span>
+<span class="normal">751</span>
+<span class="normal">752</span>
+<span class="normal">753</span>
+<span class="normal">754</span>
+<span class="normal">755</span>
+<span class="normal">756</span>
+<span class="normal">757</span>
+<span class="normal">758</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">evaluate_classifier</span><span class="p">(</span>
     <span class="n">model</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">TimmClassifier</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">],</span>
     <span class="n">dataset</span><span class="p">:</span> <span class="n">Dataset</span><span class="p">,</span>
     <span class="n">class_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
@@ -6651,10 +6657,7 @@ Defaults to <code>["jpg", "jpeg", "png", "bmp", "tif", "tiff"]</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">249</span>
-<span class="normal">250</span>
-<span class="normal">251</span>
-<span class="normal">252</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">252</span>
 <span class="normal">253</span>
 <span class="normal">254</span>
 <span class="normal">255</span>
@@ -6751,7 +6754,10 @@ Defaults to <code>["jpg", "jpeg", "png", "bmp", "tif", "tiff"]</code>.</p>
 <span class="normal">346</span>
 <span class="normal">347</span>
 <span class="normal">348</span>
-<span class="normal">349</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_image_dataset</span><span class="p">(</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_image_dataset</span><span class="p">(</span>
     <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">extensions</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
@@ -6992,19 +6998,7 @@ Defaults to <code>["jpg", "jpeg", "png", "bmp", "tif", "tiff"]</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">816</span>
-<span class="normal">817</span>
-<span class="normal">818</span>
-<span class="normal">819</span>
-<span class="normal">820</span>
-<span class="normal">821</span>
-<span class="normal">822</span>
-<span class="normal">823</span>
-<span class="normal">824</span>
-<span class="normal">825</span>
-<span class="normal">826</span>
-<span class="normal">827</span>
-<span class="normal">828</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">828</span>
 <span class="normal">829</span>
 <span class="normal">830</span>
 <span class="normal">831</span>
@@ -7057,7 +7051,19 @@ Defaults to <code>["jpg", "jpeg", "png", "bmp", "tif", "tiff"]</code>.</p>
 <span class="normal">878</span>
 <span class="normal">879</span>
 <span class="normal">880</span>
-<span class="normal">881</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_confusion_matrix</span><span class="p">(</span>
+<span class="normal">881</span>
+<span class="normal">882</span>
+<span class="normal">883</span>
+<span class="normal">884</span>
+<span class="normal">885</span>
+<span class="normal">886</span>
+<span class="normal">887</span>
+<span class="normal">888</span>
+<span class="normal">889</span>
+<span class="normal">890</span>
+<span class="normal">891</span>
+<span class="normal">892</span>
+<span class="normal">893</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_confusion_matrix</span><span class="p">(</span>
     <span class="n">cm</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">class_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">figsize</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -7335,19 +7341,7 @@ confidence values.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">884</span>
-<span class="normal">885</span>
-<span class="normal">886</span>
-<span class="normal">887</span>
-<span class="normal">888</span>
-<span class="normal">889</span>
-<span class="normal">890</span>
-<span class="normal">891</span>
-<span class="normal">892</span>
-<span class="normal">893</span>
-<span class="normal">894</span>
-<span class="normal">895</span>
-<span class="normal">896</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">896</span>
 <span class="normal">897</span>
 <span class="normal">898</span>
 <span class="normal">899</span>
@@ -7403,7 +7397,19 @@ confidence values.</p>
 <span class="normal">949</span>
 <span class="normal">950</span>
 <span class="normal">951</span>
-<span class="normal">952</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_predictions</span><span class="p">(</span>
+<span class="normal">952</span>
+<span class="normal">953</span>
+<span class="normal">954</span>
+<span class="normal">955</span>
+<span class="normal">956</span>
+<span class="normal">957</span>
+<span class="normal">958</span>
+<span class="normal">959</span>
+<span class="normal">960</span>
+<span class="normal">961</span>
+<span class="normal">962</span>
+<span class="normal">963</span>
+<span class="normal">964</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_predictions</span><span class="p">(</span>
     <span class="n">image_paths</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">predictions</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
     <span class="n">true_labels</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
@@ -7588,19 +7594,7 @@ function searches for <code>metrics.csv</code> inside this directory tree.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">749</span>
-<span class="normal">750</span>
-<span class="normal">751</span>
-<span class="normal">752</span>
-<span class="normal">753</span>
-<span class="normal">754</span>
-<span class="normal">755</span>
-<span class="normal">756</span>
-<span class="normal">757</span>
-<span class="normal">758</span>
-<span class="normal">759</span>
-<span class="normal">760</span>
-<span class="normal">761</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">761</span>
 <span class="normal">762</span>
 <span class="normal">763</span>
 <span class="normal">764</span>
@@ -7652,7 +7646,19 @@ function searches for <code>metrics.csv</code> inside this directory tree.</p>
 <span class="normal">810</span>
 <span class="normal">811</span>
 <span class="normal">812</span>
-<span class="normal">813</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_training_history</span><span class="p">(</span>
+<span class="normal">813</span>
+<span class="normal">814</span>
+<span class="normal">815</span>
+<span class="normal">816</span>
+<span class="normal">817</span>
+<span class="normal">818</span>
+<span class="normal">819</span>
+<span class="normal">820</span>
+<span class="normal">821</span>
+<span class="normal">822</span>
+<span class="normal">823</span>
+<span class="normal">824</span>
+<span class="normal">825</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">plot_training_history</span><span class="p">(</span>
     <span class="n">log_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">figsize</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
@@ -7909,19 +7915,7 @@ function searches for <code>metrics.csv</code> inside this directory tree.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">589</span>
-<span class="normal">590</span>
-<span class="normal">591</span>
-<span class="normal">592</span>
-<span class="normal">593</span>
-<span class="normal">594</span>
-<span class="normal">595</span>
-<span class="normal">596</span>
-<span class="normal">597</span>
-<span class="normal">598</span>
-<span class="normal">599</span>
-<span class="normal">600</span>
-<span class="normal">601</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">601</span>
 <span class="normal">602</span>
 <span class="normal">603</span>
 <span class="normal">604</span>
@@ -7984,7 +7978,19 @@ function searches for <code>metrics.csv</code> inside this directory tree.</p>
 <span class="normal">661</span>
 <span class="normal">662</span>
 <span class="normal">663</span>
-<span class="normal">664</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_images</span><span class="p">(</span>
+<span class="normal">664</span>
+<span class="normal">665</span>
+<span class="normal">666</span>
+<span class="normal">667</span>
+<span class="normal">668</span>
+<span class="normal">669</span>
+<span class="normal">670</span>
+<span class="normal">671</span>
+<span class="normal">672</span>
+<span class="normal">673</span>
+<span class="normal">674</span>
+<span class="normal">675</span>
+<span class="normal">676</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_images</span><span class="p">(</span>
     <span class="n">model</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">TimmClassifier</span><span class="p">,</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">],</span>
     <span class="n">image_paths</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">class_names</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -8070,7 +8076,7 @@ function searches for <code>metrics.csv</code> inside this directory tree.</p>
 
 
 <h2 id="geoai.recognize.predict_images_from_hub" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">predict_images_from_hub</span><span class="p">(</span><span class="n">image_paths</span><span class="p">,</span> <span class="n">repo_id</span><span class="p">,</span> <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">predict_images_from_hub</span><span class="p">(</span><span class="n">image_paths</span><span class="p">,</span> <span class="n">repo_id</span><span class="p">,</span> <span class="n">image_size</span><span class="o">=</span><span class="mi">224</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalization_stats</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#geoai.recognize.predict_images_from_hub" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -8078,8 +8084,9 @@ function searches for <code>metrics.csv</code> inside this directory tree.</p>
     <div class="doc doc-contents ">
 
         <p>Run inference using a classifier downloaded from Hugging Face Hub.</p>
-<p>Downloads <code>model.pth</code> and <code>config.json</code> from the specified Hub
-repository, reconstructs the timm model, and calls
+<p>Downloads <code>model.pth</code>, <code>config.json</code>, and (when published)
+<code>normalization.json</code> from the specified Hub repository, reconstructs the
+timm model, restores the training normalization stats, and calls
 :func:<code>predict_images</code> internally.</p>
 
 
@@ -8176,6 +8183,25 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
                   <code>None</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>normalization_stats</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span> or <span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Optional override for
+normalization statistics. When <code>None</code>, restores stats from the
+Hub repository's <code>config.json</code> or <code>normalization.json</code> if
+published.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -8225,52 +8251,7 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1056</span>
-<span class="normal">1057</span>
-<span class="normal">1058</span>
-<span class="normal">1059</span>
-<span class="normal">1060</span>
-<span class="normal">1061</span>
-<span class="normal">1062</span>
-<span class="normal">1063</span>
-<span class="normal">1064</span>
-<span class="normal">1065</span>
-<span class="normal">1066</span>
-<span class="normal">1067</span>
-<span class="normal">1068</span>
-<span class="normal">1069</span>
-<span class="normal">1070</span>
-<span class="normal">1071</span>
-<span class="normal">1072</span>
-<span class="normal">1073</span>
-<span class="normal">1074</span>
-<span class="normal">1075</span>
-<span class="normal">1076</span>
-<span class="normal">1077</span>
-<span class="normal">1078</span>
-<span class="normal">1079</span>
-<span class="normal">1080</span>
-<span class="normal">1081</span>
-<span class="normal">1082</span>
-<span class="normal">1083</span>
-<span class="normal">1084</span>
-<span class="normal">1085</span>
-<span class="normal">1086</span>
-<span class="normal">1087</span>
-<span class="normal">1088</span>
-<span class="normal">1089</span>
-<span class="normal">1090</span>
-<span class="normal">1091</span>
-<span class="normal">1092</span>
-<span class="normal">1093</span>
-<span class="normal">1094</span>
-<span class="normal">1095</span>
-<span class="normal">1096</span>
-<span class="normal">1097</span>
-<span class="normal">1098</span>
-<span class="normal">1099</span>
-<span class="normal">1100</span>
-<span class="normal">1101</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1101</span>
 <span class="normal">1102</span>
 <span class="normal">1103</span>
 <span class="normal">1104</span>
@@ -8318,17 +8299,91 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
 <span class="normal">1146</span>
 <span class="normal">1147</span>
 <span class="normal">1148</span>
-<span class="normal">1149</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_images_from_hub</span><span class="p">(</span>
+<span class="normal">1149</span>
+<span class="normal">1150</span>
+<span class="normal">1151</span>
+<span class="normal">1152</span>
+<span class="normal">1153</span>
+<span class="normal">1154</span>
+<span class="normal">1155</span>
+<span class="normal">1156</span>
+<span class="normal">1157</span>
+<span class="normal">1158</span>
+<span class="normal">1159</span>
+<span class="normal">1160</span>
+<span class="normal">1161</span>
+<span class="normal">1162</span>
+<span class="normal">1163</span>
+<span class="normal">1164</span>
+<span class="normal">1165</span>
+<span class="normal">1166</span>
+<span class="normal">1167</span>
+<span class="normal">1168</span>
+<span class="normal">1169</span>
+<span class="normal">1170</span>
+<span class="normal">1171</span>
+<span class="normal">1172</span>
+<span class="normal">1173</span>
+<span class="normal">1174</span>
+<span class="normal">1175</span>
+<span class="normal">1176</span>
+<span class="normal">1177</span>
+<span class="normal">1178</span>
+<span class="normal">1179</span>
+<span class="normal">1180</span>
+<span class="normal">1181</span>
+<span class="normal">1182</span>
+<span class="normal">1183</span>
+<span class="normal">1184</span>
+<span class="normal">1185</span>
+<span class="normal">1186</span>
+<span class="normal">1187</span>
+<span class="normal">1188</span>
+<span class="normal">1189</span>
+<span class="normal">1190</span>
+<span class="normal">1191</span>
+<span class="normal">1192</span>
+<span class="normal">1193</span>
+<span class="normal">1194</span>
+<span class="normal">1195</span>
+<span class="normal">1196</span>
+<span class="normal">1197</span>
+<span class="normal">1198</span>
+<span class="normal">1199</span>
+<span class="normal">1200</span>
+<span class="normal">1201</span>
+<span class="normal">1202</span>
+<span class="normal">1203</span>
+<span class="normal">1204</span>
+<span class="normal">1205</span>
+<span class="normal">1206</span>
+<span class="normal">1207</span>
+<span class="normal">1208</span>
+<span class="normal">1209</span>
+<span class="normal">1210</span>
+<span class="normal">1211</span>
+<span class="normal">1212</span>
+<span class="normal">1213</span>
+<span class="normal">1214</span>
+<span class="normal">1215</span>
+<span class="normal">1216</span>
+<span class="normal">1217</span>
+<span class="normal">1218</span>
+<span class="normal">1219</span>
+<span class="normal">1220</span>
+<span class="normal">1221</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">predict_images_from_hub</span><span class="p">(</span>
     <span class="n">image_paths</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">repo_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">image_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">224</span><span class="p">,</span>
     <span class="n">device</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">token</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">normalization_stats</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""Run inference using a classifier downloaded from Hugging Face Hub.</span>
 
-<span class="sd">    Downloads ``model.pth`` and ``config.json`` from the specified Hub</span>
-<span class="sd">    repository, reconstructs the timm model, and calls</span>
+<span class="sd">    Downloads ``model.pth``, ``config.json``, and (when published)</span>
+<span class="sd">    ``normalization.json`` from the specified Hub repository, reconstructs the</span>
+<span class="sd">    timm model, restores the training normalization stats, and calls</span>
 <span class="sd">    :func:`predict_images` internally.</span>
 
 <span class="sd">    Args:</span>
@@ -8339,6 +8394,10 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
 <span class="sd">            ``None``.</span>
 <span class="sd">        token (str, optional): Hugging Face API token for private repositories.</span>
 <span class="sd">            If ``None``, the token stored by ``huggingface-cli login`` is used.</span>
+<span class="sd">        normalization_stats (dict or str, optional): Optional override for</span>
+<span class="sd">            normalization statistics. When ``None``, restores stats from the</span>
+<span class="sd">            Hub repository's ``config.json`` or ``normalization.json`` if</span>
+<span class="sd">            published.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        dict: Result dictionary from :func:`predict_images`, augmented with a</span>
@@ -8362,6 +8421,12 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
         <span class="n">logger</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"timm is required. Install it with: pip install timm"</span><span class="p">)</span>
         <span class="k">return</span> <span class="kc">None</span>
 
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.utils.normalization</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">,</span>
+        <span class="n">load_normalization_stats</span><span class="p">,</span>
+        <span class="n">resolve_normalization_stats</span><span class="p">,</span>
+    <span class="p">)</span>
+
     <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Downloading model from </span><span class="si">%s</span><span class="s2">..."</span><span class="p">,</span> <span class="n">repo_id</span><span class="p">)</span>
     <span class="n">model_path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span><span class="n">repo_id</span><span class="o">=</span><span class="n">repo_id</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">"model.pth"</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="n">token</span><span class="p">)</span>
     <span class="n">config_path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span><span class="n">repo_id</span><span class="o">=</span><span class="n">repo_id</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">"config.json"</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="n">token</span><span class="p">)</span>
@@ -8373,6 +8438,20 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
     <span class="n">num_classes</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"num_classes"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
     <span class="n">in_channels</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"in_channels"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
     <span class="n">class_names</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"class_names"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="n">resolved_norm</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">normalization_stats</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resolved_norm</span> <span class="o">=</span> <span class="n">resolve_normalization_stats</span><span class="p">(</span><span class="n">normalization_stats</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"normalization_stats"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resolved_norm</span> <span class="o">=</span> <span class="n">resolve_normalization_stats</span><span class="p">(</span><span class="n">config</span><span class="p">[</span><span class="s2">"normalization_stats"</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">norm_path</span> <span class="o">=</span> <span class="n">hf_hub_download</span><span class="p">(</span>
+                <span class="n">repo_id</span><span class="o">=</span><span class="n">repo_id</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="n">token</span>
+            <span class="p">)</span>
+            <span class="n">resolved_norm</span> <span class="o">=</span> <span class="n">load_normalization_stats</span><span class="p">(</span><span class="n">norm_path</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">resolved_norm</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="c1"># Reconstruct model and load weights</span>
     <span class="n">model</span> <span class="o">=</span> <span class="n">timm</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span>
@@ -8409,6 +8488,7 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
         <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">,</span>
         <span class="n">in_channels</span><span class="o">=</span><span class="n">in_channels</span><span class="p">,</span>
         <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span>
+        <span class="n">normalization_stats</span><span class="o">=</span><span class="n">resolved_norm</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">result</span><span class="p">[</span><span class="s2">"class_names"</span><span class="p">]</span> <span class="o">=</span> <span class="n">class_names</span>
     <span class="k">return</span> <span class="n">result</span>
@@ -8422,7 +8502,7 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
 
 
 <h2 id="geoai.recognize.push_classifier_to_hub" class="doc doc-heading">
-            <code class="highlight language-python"><span class="n">push_classifier_to_hub</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">repo_id</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'resnet50'</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">class_names</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">commit_message</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">private</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+            <code class="highlight language-python"><span class="n">push_classifier_to_hub</span><span class="p">(</span><span class="n">model_path</span><span class="p">,</span> <span class="n">repo_id</span><span class="p">,</span> <span class="n">model_name</span><span class="o">=</span><span class="s1">'resnet50'</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">in_channels</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">class_names</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">commit_message</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">private</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">token</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">normalization_stats</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
 
 <a href="#geoai.recognize.push_classifier_to_hub" class="headerlink" title="Permanent link">&para;</a></h2>
 
@@ -8430,10 +8510,14 @@ If <code>None</code>, the token stored by <code>huggingface-cli login</code> is 
     <div class="doc doc-contents ">
 
         <p>Push a trained image classifier to Hugging Face Hub.</p>
-<p>Uploads the model weights (<code>model.pth</code>) and a <code>config.json</code> file
+<p>Uploads the model weights (<code>model.pth</code>), a <code>config.json</code> file
 containing the architecture name, number of classes, input channels, and
-class name list to the specified Hub repository.  The repository is created
-automatically if it does not already exist.</p>
+class name list, and any associated normalization statistics
+(<code>normalization.json</code> and <code>config["normalization_stats"]</code>) to the
+specified Hub repository. When <code>normalization_stats</code> is omitted, a
+sibling <code>normalization.json</code> sidecar next to <code>model_path</code> is
+auto-discovered and uploaded so :func:<code>predict_images_from_hub</code> restores
+the exact training normalization contract.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -8597,6 +8681,25 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
                   <code>None</code>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>normalization_stats</code>
+            </td>
+            <td>
+                  <code><span title="dict">dict</span> or <span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Explicit normalization
+statistics dict or path to <code>normalization.json</code>. When <code>None</code>,
+automatically loads a sibling <code>normalization.json</code> next to
+<code>model_path</code> if present.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -8636,19 +8739,7 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 955</span>
-<span class="normal"> 956</span>
-<span class="normal"> 957</span>
-<span class="normal"> 958</span>
-<span class="normal"> 959</span>
-<span class="normal"> 960</span>
-<span class="normal"> 961</span>
-<span class="normal"> 962</span>
-<span class="normal"> 963</span>
-<span class="normal"> 964</span>
-<span class="normal"> 965</span>
-<span class="normal"> 966</span>
-<span class="normal"> 967</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 967</span>
 <span class="normal"> 968</span>
 <span class="normal"> 969</span>
 <span class="normal"> 970</span>
@@ -8734,7 +8825,52 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
 <span class="normal">1050</span>
 <span class="normal">1051</span>
 <span class="normal">1052</span>
-<span class="normal">1053</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">push_classifier_to_hub</span><span class="p">(</span>
+<span class="normal">1053</span>
+<span class="normal">1054</span>
+<span class="normal">1055</span>
+<span class="normal">1056</span>
+<span class="normal">1057</span>
+<span class="normal">1058</span>
+<span class="normal">1059</span>
+<span class="normal">1060</span>
+<span class="normal">1061</span>
+<span class="normal">1062</span>
+<span class="normal">1063</span>
+<span class="normal">1064</span>
+<span class="normal">1065</span>
+<span class="normal">1066</span>
+<span class="normal">1067</span>
+<span class="normal">1068</span>
+<span class="normal">1069</span>
+<span class="normal">1070</span>
+<span class="normal">1071</span>
+<span class="normal">1072</span>
+<span class="normal">1073</span>
+<span class="normal">1074</span>
+<span class="normal">1075</span>
+<span class="normal">1076</span>
+<span class="normal">1077</span>
+<span class="normal">1078</span>
+<span class="normal">1079</span>
+<span class="normal">1080</span>
+<span class="normal">1081</span>
+<span class="normal">1082</span>
+<span class="normal">1083</span>
+<span class="normal">1084</span>
+<span class="normal">1085</span>
+<span class="normal">1086</span>
+<span class="normal">1087</span>
+<span class="normal">1088</span>
+<span class="normal">1089</span>
+<span class="normal">1090</span>
+<span class="normal">1091</span>
+<span class="normal">1092</span>
+<span class="normal">1093</span>
+<span class="normal">1094</span>
+<span class="normal">1095</span>
+<span class="normal">1096</span>
+<span class="normal">1097</span>
+<span class="normal">1098</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">push_classifier_to_hub</span><span class="p">(</span>
     <span class="n">model_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">repo_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"resnet50"</span><span class="p">,</span>
@@ -8744,13 +8880,18 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
     <span class="n">commit_message</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">private</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">token</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">normalization_stats</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">],</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Push a trained image classifier to Hugging Face Hub.</span>
 
-<span class="sd">    Uploads the model weights (``model.pth``) and a ``config.json`` file</span>
+<span class="sd">    Uploads the model weights (``model.pth``), a ``config.json`` file</span>
 <span class="sd">    containing the architecture name, number of classes, input channels, and</span>
-<span class="sd">    class name list to the specified Hub repository.  The repository is created</span>
-<span class="sd">    automatically if it does not already exist.</span>
+<span class="sd">    class name list, and any associated normalization statistics</span>
+<span class="sd">    (``normalization.json`` and ``config["normalization_stats"]``) to the</span>
+<span class="sd">    specified Hub repository. When ``normalization_stats`` is omitted, a</span>
+<span class="sd">    sibling ``normalization.json`` sidecar next to ``model_path`` is</span>
+<span class="sd">    auto-discovered and uploaded so :func:`predict_images_from_hub` restores</span>
+<span class="sd">    the exact training normalization contract.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        model_path (str): Path to the trained Lightning checkpoint (``.ckpt``).</span>
@@ -8768,6 +8909,10 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
 <span class="sd">            ``False``.</span>
 <span class="sd">        token (str, optional): Hugging Face API token with write access.  If</span>
 <span class="sd">            ``None``, the token stored by ``huggingface-cli login`` is used.</span>
+<span class="sd">        normalization_stats (dict or str, optional): Explicit normalization</span>
+<span class="sd">            statistics dict or path to ``normalization.json``. When ``None``,</span>
+<span class="sd">            automatically loads a sibling ``normalization.json`` next to</span>
+<span class="sd">            ``model_path`` if present.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        str: URL of the uploaded repository on Hugging Face Hub, or None</span>
@@ -8786,6 +8931,22 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
     <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">.timm_train</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimmClassifier</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.utils.normalization</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">,</span>
+        <span class="n">load_normalization_stats</span><span class="p">,</span>
+        <span class="n">resolve_normalization_stats</span><span class="p">,</span>
+        <span class="n">save_normalization_stats</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="n">resolved_norm</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">normalization_stats</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">resolved_norm</span> <span class="o">=</span> <span class="n">resolve_normalization_stats</span><span class="p">(</span><span class="n">normalization_stats</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sibling_norm</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">model_path</span><span class="p">)),</span> <span class="n">NORMALIZATION_STATS_FILENAME</span>
+        <span class="p">)</span>
+        <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isfile</span><span class="p">(</span><span class="n">sibling_norm</span><span class="p">):</span>
+            <span class="n">resolved_norm</span> <span class="o">=</span> <span class="n">load_normalization_stats</span><span class="p">(</span><span class="n">sibling_norm</span><span class="p">)</span>
 
     <span class="c1"># Load Lightning checkpoint and extract the raw timm model</span>
     <span class="n">lightning_model</span> <span class="o">=</span> <span class="n">TimmClassifier</span><span class="o">.</span><span class="n">load_from_checkpoint</span><span class="p">(</span>
@@ -8805,6 +8966,8 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
         <span class="s2">"class_names"</span><span class="p">:</span> <span class="n">class_names</span><span class="p">,</span>
         <span class="s2">"model_type"</span><span class="p">:</span> <span class="s2">"timm_classifier"</span><span class="p">,</span>
     <span class="p">}</span>
+    <span class="k">if</span> <span class="n">resolved_norm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">config</span><span class="p">[</span><span class="s2">"normalization_stats"</span><span class="p">]</span> <span class="o">=</span> <span class="n">resolved_norm</span>
 
     <span class="c1"># Create Hub repository (no-op if it already exists)</span>
     <span class="n">api</span> <span class="o">=</span> <span class="n">HfApi</span><span class="p">(</span><span class="n">token</span><span class="o">=</span><span class="n">token</span><span class="p">)</span>
@@ -8822,6 +8985,12 @@ Defaults to a descriptive string derived from <code>model_name</code>.</p>
         <span class="n">config_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span> <span class="s2">"config.json"</span><span class="p">)</span>
         <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">config_path</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
             <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+        <span class="c1"># Save companion normalization.json when normalization stats are present</span>
+        <span class="k">if</span> <span class="n">resolved_norm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">save_normalization_stats</span><span class="p">(</span>
+                <span class="n">resolved_norm</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmpdir</span><span class="p">,</span> <span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">)</span>
+            <span class="p">)</span>
 
         <span class="n">api</span><span class="o">.</span><span class="n">upload_folder</span><span class="p">(</span>
             <span class="n">folder_path</span><span class="o">=</span><span class="n">tmpdir</span><span class="p">,</span>
@@ -9257,10 +9426,7 @@ by class and get back a trained model with evaluation results.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/recognize.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">352</span>
-<span class="normal">353</span>
-<span class="normal">354</span>
-<span class="normal">355</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">355</span>
 <span class="normal">356</span>
 <span class="normal">357</span>
 <span class="normal">358</span>
@@ -9491,7 +9657,19 @@ by class and get back a trained model with evaluation results.</p>
 <span class="normal">583</span>
 <span class="normal">584</span>
 <span class="normal">585</span>
-<span class="normal">586</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">train_image_classifier</span><span class="p">(</span>
+<span class="normal">586</span>
+<span class="normal">587</span>
+<span class="normal">588</span>
+<span class="normal">589</span>
+<span class="normal">590</span>
+<span class="normal">591</span>
+<span class="normal">592</span>
+<span class="normal">593</span>
+<span class="normal">594</span>
+<span class="normal">595</span>
+<span class="normal">596</span>
+<span class="normal">597</span>
+<span class="normal">598</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">train_image_classifier</span><span class="p">(</span>
     <span class="n">data_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">model_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"resnet50"</span><span class="p">,</span>
     <span class="n">num_epochs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span>
@@ -9596,27 +9774,34 @@ by class and get back a trained model with evaluation results.</p>
         <span class="sa">f</span><span class="s2">"Split: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">train_paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> train, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">val_paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> val, </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">test_paths</span><span class="p">)</span><span class="si">}</span><span class="s2"> test"</span>
     <span class="p">)</span>
 
+    <span class="c1"># Resolve normalization stats once so all splits and the sidecar share one snapshot.</span>
+    <span class="n">resolved_norm_stats</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">normalization_stats</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.utils.normalization</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_normalization_stats</span>
+
+        <span class="n">resolved_norm_stats</span> <span class="o">=</span> <span class="n">resolve_normalization_stats</span><span class="p">(</span><span class="n">normalization_stats</span><span class="p">)</span>
+
     <span class="c1"># Create datasets</span>
     <span class="n">train_dataset</span> <span class="o">=</span> <span class="n">ImageDataset</span><span class="p">(</span>
         <span class="n">train_paths</span><span class="p">,</span>
         <span class="n">train_labels</span><span class="p">,</span>
         <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">,</span>
         <span class="n">in_channels</span><span class="o">=</span><span class="n">in_channels</span><span class="p">,</span>
-        <span class="n">normalization_stats</span><span class="o">=</span><span class="n">normalization_stats</span><span class="p">,</span>
+        <span class="n">normalization_stats</span><span class="o">=</span><span class="n">resolved_norm_stats</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">val_dataset</span> <span class="o">=</span> <span class="n">ImageDataset</span><span class="p">(</span>
         <span class="n">val_paths</span><span class="p">,</span>
         <span class="n">val_labels</span><span class="p">,</span>
         <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">,</span>
         <span class="n">in_channels</span><span class="o">=</span><span class="n">in_channels</span><span class="p">,</span>
-        <span class="n">normalization_stats</span><span class="o">=</span><span class="n">normalization_stats</span><span class="p">,</span>
+        <span class="n">normalization_stats</span><span class="o">=</span><span class="n">resolved_norm_stats</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">test_dataset</span> <span class="o">=</span> <span class="n">ImageDataset</span><span class="p">(</span>
         <span class="n">test_paths</span><span class="p">,</span>
         <span class="n">test_labels</span><span class="p">,</span>
         <span class="n">image_size</span><span class="o">=</span><span class="n">image_size</span><span class="p">,</span>
         <span class="n">in_channels</span><span class="o">=</span><span class="n">in_channels</span><span class="p">,</span>
-        <span class="n">normalization_stats</span><span class="o">=</span><span class="n">normalization_stats</span><span class="p">,</span>
+        <span class="n">normalization_stats</span><span class="o">=</span><span class="n">resolved_norm_stats</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="c1"># Create data loaders</span>
@@ -9651,22 +9836,24 @@ by class and get back a trained model with evaluation results.</p>
     <span class="n">model_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"models"</span><span class="p">)</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">model_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">normalization_stats</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">save_normalization</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.utils.normalization</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-            <span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">,</span>
-            <span class="n">resolve_normalization_stats</span><span class="p">,</span>
-            <span class="n">save_normalization_stats</span><span class="p">,</span>
-        <span class="p">)</span>
+    <span class="c1"># Callbacks: publish normalization.json only when a checkpoint is actually written</span>
+    <span class="c1"># so a failed rerun never clobbers an existing checkpoint's sidecar.</span>
+    <span class="k">class</span><span class="w"> </span><span class="nc">_NormModelCheckpoint</span><span class="p">(</span><span class="n">ModelCheckpoint</span><span class="p">):</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">_save_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">trainer</span><span class="p">,</span> <span class="n">filepath</span><span class="p">):</span>
+            <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_save_checkpoint</span><span class="p">(</span><span class="n">trainer</span><span class="p">,</span> <span class="n">filepath</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">resolved_norm_stats</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">save_normalization</span><span class="p">:</span>
+                <span class="kn">from</span><span class="w"> </span><span class="nn">.utils.normalization</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+                    <span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">,</span>
+                    <span class="n">save_normalization_stats</span><span class="p">,</span>
+                <span class="p">)</span>
 
-        <span class="n">resolved_norm</span> <span class="o">=</span> <span class="n">resolve_normalization_stats</span><span class="p">(</span><span class="n">normalization_stats</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">resolved_norm</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">save_normalization_stats</span><span class="p">(</span>
-                <span class="n">resolved_norm</span><span class="p">,</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">model_dir</span><span class="p">,</span> <span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">),</span>
-            <span class="p">)</span>
+                <span class="n">ckpt_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">filepath</span><span class="p">))</span>
+                <span class="n">save_normalization_stats</span><span class="p">(</span>
+                    <span class="n">resolved_norm_stats</span><span class="p">,</span>
+                    <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">NORMALIZATION_STATS_FILENAME</span><span class="p">),</span>
+                <span class="p">)</span>
 
-    <span class="c1"># Callbacks</span>
-    <span class="n">checkpoint_callback</span> <span class="o">=</span> <span class="n">ModelCheckpoint</span><span class="p">(</span>
+    <span class="n">checkpoint_callback</span> <span class="o">=</span> <span class="n">_NormModelCheckpoint</span><span class="p">(</span>
         <span class="n">dirpath</span><span class="o">=</span><span class="n">model_dir</span><span class="p">,</span>
         <span class="n">filename</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">model_name</span><span class="si">}</span><span class="s2">_</span><span class="se">{{</span><span class="s2">epoch:02d</span><span class="se">}}</span><span class="s2">_</span><span class="se">{{</span><span class="s2">val_acc:.4f</span><span class="se">}}</span><span class="s2">"</span><span class="p">,</span>
         <span class="n">monitor</span><span class="o">=</span><span class="s2">"val_acc"</span><span class="p">,</span>
