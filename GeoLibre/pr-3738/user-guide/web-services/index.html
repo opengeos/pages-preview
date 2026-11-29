@@ -1725,6 +1725,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="GeoLens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#publish-a-map-to-geolens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Publish a map to GeoLens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4346,6 +4363,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="GeoLens">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#publish-a-map-to-geolens" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Publish a map to GeoLens
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -4953,6 +4987,50 @@ adds it to the map.</p>
 <li>A dataset loaded as GeoJSON can be edited and written back to GeoLens feature by feature, when the server allows it.</li>
 </ul>
 <p>The API key is kept in memory for the session only. A saved project records just the server URL and dataset id, so public datasets restore automatically while private ones stay blank until the recipient reconnects with their own key. See <a href="../../self-hosting/">Self-Hosting &amp; Private Data</a> for the deployment guide.</p>
+<h3 id="publish-a-map-to-geolens">Publish a map to GeoLens<a class="headerlink" href="#publish-a-map-to-geolens" title="Permanent link">&para;</a></h3>
+<p>The plugin also goes the other way: <strong>Publish…</strong> in the panel turns the open project into a GeoLens map, so you can share it through your organization's GeoLens instead of exporting each layer and rebuilding the map there. It needs a connection with an API key whose account can upload, and a GeoLens server that accepts published maps (publish contract 2).</p>
+<ul>
+<li>The section lists every layer and what will happen to it: <strong>publishes</strong>, <strong>with losses</strong> (each loss is named), <strong>not publishable</strong> or <strong>external</strong>. Pick the map name and its visibility, which defaults to private.</li>
+<li><strong>Dry run</strong> asks the server what publishing would do without uploading anything. <strong>Publish</strong> uploads each publishable layer as a GeoLens dataset, saves the map with the layer order, visibility, opacity, view and one level of folders, and links to the result.</li>
+<li>The project remembers the server, the map and which dataset each layer became (identifiers only, never the key). Save the project afterwards: publishing again then updates the same datasets and map instead of creating copies. GeoLens doesn't re-import an unchanged layer, and within one session GeoLibre doesn't upload it again either.</li>
+<li>A layer added from this server as GeoJSON is published as its GeoLens dataset, so the map shows the whole dataset as it is on the server; save edits to GeoLens first.</li>
+<li>Whatever doesn't carry over is listed in the panel and written at the top of the map's notes in GeoLens.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>GeoLibre layer</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vector layers with features in the project (GeoJSON files and URLs, FlatGeobuf, GeoParquet, FeatureServer, DuckDB results with geometry)</td>
+<td>Uploaded as a vector dataset. Fields marked <em>excluded</em> are left out.</td>
+</tr>
+<tr>
+<td>COG from an http(s) URL</td>
+<td>Imported by URL as a raster dataset, with its colormap</td>
+</tr>
+<tr>
+<td>COG from a local file</td>
+<td>Not publishable: the server can't fetch it</td>
+</tr>
+<tr>
+<td>A layer added from the same GeoLens server</td>
+<td>Placed on the map from its existing dataset, nothing is uploaded</td>
+</tr>
+<tr>
+<td>Vector tiles, PMTiles, MBTiles, XYZ, WMS, WMTS, ArcGIS services</td>
+<td>External: not published</td>
+</tr>
+<tr>
+<td>3D Tiles, point clouds, Zarr, splats, video, images, deck.gl layers</td>
+<td>Not publishable</td>
+</tr>
+</tbody>
+</table>
+<p>Single, categorized and graduated styles, proportional size, heatmaps, clusters, arrow line decorations, polygon outlines, field labels, popups, layer filters and zoom ranges convert directly. Rule-based styles become categories when every rule is a plain equality test on the same field, with no per-rule zoom range or symbol override; any other rules are published as a color expression. Fill patterns, custom markers, diagrams, geometry generators, extrusion and label options GeoLens lacks (rotation, letter case, number format, data-defined overrides) are reported. GeoLens offers its own short list of basemaps; an OpenFreeMap or OpenStreetMap basemap is matched to it, and any other basemap, or a hidden one, is reported and replaced by the server's default. Styling, filters and labels that read a field marked <em>excluded</em> are left out and reported, so neither the field nor its values leave the project.</p>
 <h2 id="related-pages">Related pages<a class="headerlink" href="#related-pages" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../plugins/">Plugins &amp; Marketplace</a> — the Plugins menu and installing external plugins</li>
