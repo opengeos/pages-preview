@@ -1,1 +1,0 @@
-import{W as A}from"./builtin-plugin-metadata-B1WCLF2b.js";import{n as a,r as e,t as r}from"./maplibre-openaerialmap-Bf-ikoRN.js";export{r as DEFAULT_OPENAERIALMAP_LABELS,A as OPENAERIALMAP_PLUGIN_ID,a as default,a as maplibreOpenAerialMapPlugin,e as setOpenAerialMapLabels};
