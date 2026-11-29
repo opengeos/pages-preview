@@ -3498,6 +3498,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#maplibre-gl-geo-editor-edit-mode-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>maplibre-gl-geo-editor</code> — edit mode names
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4329,6 +4340,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>maplibre-gl-splat</code> (<code>packages/plugins/package.json</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maplibre-gl-geo-editor-edit-mode-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>maplibre-gl-geo-editor</code> — edit mode names
       </span>
     </span>
   </a>
@@ -5372,6 +5394,15 @@ so a restore can put the asset back, and <code>hide</code>/<code>show</code> kee
 only for a restore out of sight. The compiler checks all of it;
 <code>tests/splatting-restore.test.ts</code> drives a fake with that API. After a bump,
 load a splat, save and reopen the project, and check it comes back in place.</p>
+<h3 id="maplibre-gl-geo-editor-edit-mode-names"><code>maplibre-gl-geo-editor</code> — edit mode names<a class="headerlink" href="#maplibre-gl-geo-editor-edit-mode-names" title="Permanent link">&para;</a></h3>
+<p><code>GEO_EDITOR_OPTIONS.editModes</code> in
+<code>packages/plugins/src/plugins/maplibre-geo-editor.ts</code> lists the toolbar's edit
+tools by the package's mode names, including <code>delete_ring</code> (Delete Ring, #3756,
+added in 0.12.0). The control skips a name it does not know, so a bump that
+renames or drops a mode just loses that button with no error.
+<code>tests/upstream-contracts.test.ts</code> checks the published bundle for
+<code>delete_ring</code>. If it fails, find the mode's new name in the package's
+<code>EditMode</code> type and update the list.</p>
 <h3 id="geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals"><code>@geoman-io/maplibre-geoman-free</code> (<code>packages/plugins/package.json</code>) — change-mode and shape-marker internals<a class="headerlink" href="#geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals" title="Permanent link">&para;</a></h3>
 <p>Geoman's change mode removes a vertex on right-click, but only for LineString,
 Polygon and MultiPolygon. <code>installGeomanActionPatches</code> in
