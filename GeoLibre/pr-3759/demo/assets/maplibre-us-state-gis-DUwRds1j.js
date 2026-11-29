@@ -1,1 +1,0 @@
-import{gt as t}from"./builtin-plugin-metadata-B1WCLF2b.js";import{n as s,r as a,t as S}from"./maplibre-us-state-gis-DqHUhkQa.js";export{S as DEFAULT_US_STATE_GIS_LABELS,t as US_STATE_GIS_PLUGIN_ID,s as default,s as maplibreUsStateGisPlugin,a as setUsStateGisLabels};
