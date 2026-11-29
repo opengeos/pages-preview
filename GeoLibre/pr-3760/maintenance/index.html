@@ -5402,7 +5402,14 @@ added in 0.12.0). The control skips a name it does not know, so a bump that
 renames or drops a mode just loses that button with no error.
 <code>tests/upstream-contracts.test.ts</code> checks the published bundle for
 <code>delete_ring</code>. If it fails, find the mode's new name in the package's
-<code>EditMode</code> type and update the list.</p>
+<code>EditMode</code> type and update both the list and that test's pattern, or drop
+both if upstream removed the mode.</p>
+<p>The package declares a Geoman peer range (<code>&gt;=0.9.1 &lt;0.10.0</code> through 0.12.0)
+that excludes the Geoman 0.10 this repo installs, so a fresh <code>npm install</code> of
+a new version stops on ERESOLVE. Until upstream widens the range, take the new
+entry's <code>version</code>, <code>resolved</code>, <code>integrity</code>, <code>dependencies</code> and
+<code>peerDependencies</code> from <code>npm view maplibre-gl-geo-editor@&lt;version&gt; --json</code>,
+edit them into <code>package-lock.json</code>, and check with <code>npm ci</code>.</p>
 <h3 id="geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals"><code>@geoman-io/maplibre-geoman-free</code> (<code>packages/plugins/package.json</code>) — change-mode and shape-marker internals<a class="headerlink" href="#geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals" title="Permanent link">&para;</a></h3>
 <p>Geoman's change mode removes a vertex on right-click, but only for LineString,
 Polygon and MultiPolygon. <code>installGeomanActionPatches</code> in
