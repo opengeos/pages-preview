@@ -6237,19 +6237,26 @@ exposing secrets to viewers.</p>
 behalf of viewers while enforcing:</p>
 <ul>
 <li>exact <code>Origin</code> (or <code>Referer</code> origin) allowlist match, plus matching <code>OPTIONS</code>
-  CORS preflight;</li>
+  CORS preflight. Because non-browser clients can forge <code>Origin</code> and <code>Referer</code>,
+  the allowlist is a browser-side control rather than authentication; the
+  monthly cap and rate limits are the spending guardrails;</li>
 <li>revocation and expiry checks (<code>403</code> with <code>X-GeoLibre-Broker-Status: revoked</code>
   or <code>expired</code>);</li>
 <li>method allowlist (<code>405</code> with <code>X-GeoLibre-Broker-Status: method-denied</code>);</li>
 <li>raw-path traversal blocking and upstream host + path-prefix containment;</li>
-<li>per-minute rate limit (<code>429</code> with <code>X-GeoLibre-Broker-Status: rate-limited</code>)
-  and atomic monthly cap (<code>429</code> with <code>X-GeoLibre-Broker-Status: cap-reached</code> and
-  <code>X-GeoLibre-Broker-Remaining: 0</code>);</li>
-<li>stripped client credentials (<code>Authorization</code>, <code>Cookie</code>, <code>Origin</code>, <code>Referer</code>)
-  and stripped upstream <code>Set-Cookie</code> / <code>WWW-Authenticate</code> headers;</li>
+<li>per-IP and per-credential sliding-window per-minute rate limits (<code>429</code> with
+  <code>X-GeoLibre-Broker-Status: rate-limited</code>, enforced per worker process) and an
+  atomic database-enforced monthly cap (<code>429</code> with
+  <code>X-GeoLibre-Broker-Status: cap-reached</code> and <code>X-GeoLibre-Broker-Remaining: 0</code>);</li>
+<li>stripped client credentials (<code>Authorization</code>, <code>Cookie</code>, <code>Origin</code>, <code>Referer</code>),
+  stripped <code>Connection</code>-nominated hop-by-hop headers, stripped upstream
+  <code>Set-Cookie</code> / <code>WWW-Authenticate</code> / <code>Cache-Control</code> / broker status headers,
+  and hardened <code>X-Content-Type-Options: nosniff</code> + <code>Content-Security-Policy: sandbox</code>
+  response headers;</li>
 <li>manual redirect following (max 5 hops) that rejects any redirect leaving the
   registered upstream host or path prefix (<code>502</code> with
-  <code>X-GeoLibre-Broker-Status: redirect-blocked</code>).</li>
+  <code>X-GeoLibre-Broker-Status: redirect-blocked</code>) and re-checks method allowlist
+  when <code>303</code> converts <code>POST</code> to <code>GET</code>.</li>
 </ul>
 <h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
 <p>The API is additive within version 1. Implementations must not repurpose fields

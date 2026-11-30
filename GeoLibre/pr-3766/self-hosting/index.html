@@ -4603,13 +4603,14 @@ against a private, authenticated, same-origin host:</p>
   upstream services without exposing API keys to browsers (and without depending
   on <code>share.geolibre.app</code>), set <code>GEOLIBRE_CREDENTIAL_BROKER</code> (a JSON array of
   route objects) or <code>GEOLIBRE_CREDENTIAL_BROKER_FILE</code> (path to a mounted JSON
-  file) on the web container. Each entry binds an <code>id</code> at <code>/broker/&lt;id&gt;/</code> to an
-  exact public HTTPS <code>upstreamBaseUrl</code>, injects a <code>header</code> or <code>query</code> credential
-  from <code>credentialEnv</code> (recommended) or inline <code>credential</code>, and enforces
-  <code>allowedOrigins</code>, <code>allowedMethods</code>, path-traversal checks, <code>proxy_redirect off</code>,
-  and <code>rateLimitPerMinute</code> directly in nginx. Secrets stay server-side; only the
-  non-secret <code>/broker/&lt;id&gt;</code> route list is exposed to the app in
-  <code>geolibre-runtime-config.js</code>.</li>
+  file) on the web container. Each entry binds an <code>id</code> at <code>/broker/&lt;id&gt;</code> and
+  <code>/broker/&lt;id&gt;/</code> to an exact public HTTPS <code>upstreamBaseUrl</code>, injects a <code>header</code>
+  or <code>query</code> credential from <code>credentialEnv</code> (recommended) or inline
+  <code>credential</code>, and enforces a required <code>allowedOrigins</code> allowlist,
+  <code>allowedMethods</code>, path-traversal checks, verified upstream TLS, blocked
+  upstream redirects, and <code>rateLimitPerMinute</code> directly in nginx. Secrets stay
+  server-side; only the non-secret <code>/broker/&lt;id&gt;</code> route list is exposed to the
+  app in <code>geolibre-runtime-config.js</code>.</li>
 </ul>
 <h2 id="reducing-outbound-requests">Reducing outbound requests<a class="headerlink" href="#reducing-outbound-requests" title="Permanent link">&para;</a></h2>
 <p>A private deployment usually also wants to minimize what the browser fetches from
