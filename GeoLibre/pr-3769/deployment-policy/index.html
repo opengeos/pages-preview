@@ -4523,7 +4523,11 @@ integer priority (see <a href="../server-api/#group-deployment-policies">Project
   it dynamically across capabilities, interface profile (hidden menus, items,
   and data-source types), external plugin allow/block/sideload controls and
   registry URL, curated service catalogs, regional basemaps, branding, and
-  endpoints. <code>plugins.fileAccess</code> is never honoured from remote group policies.</li>
+  endpoints. When a group policy omits <code>capabilities</code>, any startup
+  <code>deployment.json</code> capability restriction remains in force rather than being
+  lifted. <code>plugins.fileAccess</code> is never honoured from remote group policies,
+  and remote <code>sharing.shareUrl</code> overrides are ignored except for <code>"off"</code> so
+  group policies cannot redirect member credentials to another host.</li>
 <li><strong>Unmatched users or older servers:</strong> When no group assignment matches
   (<code>policy: null</code>) or the server does not implement the endpoint (<code>404</code>),
   GeoLibre keeps the normal startup policy unchanged.</li>
@@ -4539,7 +4543,9 @@ integer priority (see <a href="../server-api/#group-deployment-policies">Project
 <p>Group deployment policies are client-side experience controls. They do not
 authorize access to underlying data or services, do not replace project
 permissions, and do not change a container's startup-configured nginx route
-enforcement.</p>
+enforcement. Organization administrators who set <code>plugins.registryUrl</code> control
+which external plugin registry members can install from, which can introduce
+third-party plugin code into members' clients.</p>
 <h2 id="precedence-between-sources">Precedence between sources<a class="headerlink" href="#precedence-between-sources" title="Permanent link">&para;</a></h2>
 <p>The order, highest first, is:</p>
 <ol>

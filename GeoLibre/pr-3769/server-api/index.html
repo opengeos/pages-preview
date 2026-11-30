@@ -6369,9 +6369,28 @@ projects server.</p>
 organization's admin IP allowlist and re-authentication window), return
 <code>Cache-Control: private, no-store</code>, and record audit events on mutations.
 Policies are validated strictly against <code>schema/deployment.schema.json</code> (version
-1) before persistence and before serving; invalid policies are rejected with
-<code>422</code>. <code>plugins.fileAccess</code> is rejected because local filesystem allowlists are
-only honoured from machine-wide desktop <code>deployment.json</code> files.</p>
+1) plus additional group-policy security rules:</p>
+<ul>
+<li>Invalid policies submitted through <code>PUT</code> or <code>PATCH</code> are rejected with <code>422</code>.
+  If a stored database row fails validation on read (<code>GET</code> admin endpoints or
+  <code>GET /api/deployment-policy/effective</code>), the server fails closed with <code>500</code>
+  rather than serving invalid policy data or silently falling through to a
+  lower-priority group; administrators can replace or remove the row with <code>PUT</code>
+  or <code>DELETE</code>.</li>
+<li><code>plugins.fileAccess</code> is rejected (<code>422</code>) because local filesystem allowlists
+  are only honoured from machine-wide desktop <code>deployment.json</code> files.</li>
+<li><code>sharing.shareUrl</code> may only be <code>"off"</code> (<code>422</code> for any URL) so group policies
+  cannot redirect member credentials to another projects host.</li>
+<li>URL fields beyond the base v1 schema undergo stricter checks: <code>https://</code> (or
+  <code>wss://</code> for <code>sharing.collabUrl</code>) is required, plain <code>http://</code>/<code>ws://</code> is
+  limited to loopback hosts (<code>localhost</code>, <code>127.0.0.1</code>, <code>[::1]</code>), and embedded
+  credentials, invalid host authorities/ports, whitespace, and disallowed query
+  or fragment strings are rejected with <code>422</code> (for example,
+  <code>geolens.url: "http://geolens.internal"</code> and
+  <code>plugins.registryUrl: "http://plugins.internal/registry.json"</code> are rejected).</li>
+<li>Catalog numeric field values must be finite and, when integral, within the
+  JavaScript safe-integer range (<code>±(2^53 - 1)</code>).</li>
+</ul>
 <table>
 <thead>
 <tr>
@@ -6475,7 +6494,11 @@ sources and menus, external plugin controls, capabilities, and service
 catalogs). Hiding a data-source type or removing a catalog entry does not
 authorize access to underlying services or data. Client-side plugin or layout
 restrictions do not replace project permissions and do not alter a Docker
-container's startup-configured nginx route enforcement.</p>
+container's startup-configured nginx route enforcement. Organization
+administrators who configure <code>plugins.registryUrl</code>, <code>sharing.collabUrl</code>, or
+<code>sharing.embedOrigins</code> are trusted to supply safe endpoints for their group
+members; <code>plugins.registryUrl</code> can introduce external plugin code that runs in
+the client. <code>sharing.shareUrl</code> cannot be redirected to another host.</p>
 <h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
 <p>The API is additive within version 1. Implementations must not repurpose fields
 or narrow visibility rules. New optional fields and endpoints may be added.

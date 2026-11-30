@@ -1,0 +1,1 @@
+import{o as n}from"./rolldown-runtime-DpEnGzO4.js";import{t as i}from"./react-CuRERQWl.js";import{l as e,n as o,r as t}from"./deployment-env-vMqsJk-h.js";var r=n(i(),1);function s(){return(0,r.useSyncExternalStore)(e,o,o)}function l(){return(0,r.useSyncExternalStore)(e,t,t)}export{l as n,s as t};
