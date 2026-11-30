@@ -3745,13 +3745,12 @@ the globe (picking draped content is not implemented yet).</p>
 <p>Dynamical runs on the globe too: its weather layers go through
 <code>addZarrRasterLayer</code>, which on the globe adds a store <code>zarr</code> record with the
 Icechunk repository registered as the layer's store, so zarr-cesium draws it
-and the panel's sliders re-slice it through the record. zarr-cesium places
-EPSG:4326 and EPSG:3857 grids only, draws nothing for 0 to 360 degree
-longitudes, and has no minimum zoom, so on the globe the panel refuses to add
-a projected or rotated dataset (HRRR, RTMA, RRFS, HRDPS), a 0 to 360 one
-(WeatherNext), or a regional one (analyses and ensembles that draw a region at
-a time) and asks for a 2D map instead. A latitude/longitude grid is recognised
-by the CF units of its axes, not their names. Point time series read the
+and the panel's sliders re-slice it through the record. Store Zarr layers
+carried over from a 2D map forward their <code>proj4</code> definition (or resolve numeric
+EPSG codes offline through <code>resolveEpsgProjection</code>) to zarr-cesium so projected
+grids render on the globe, and regional layers with <code>source.minZoom</code> set
+<code>ImageryLayer.minimumTerrainLevel</code> (plus a tile-level request guard) so zoomed-out
+views do not read chunks across the whole globe. Point time series read the
 repository directly, so they work for every dataset; the picked point is a
 GeoJSON circle the globe draws as an entity. A renderer swap restarts the
 panel, so a picked point does not carry over.</p>
@@ -3770,6 +3769,61 @@ carries the active year's tile template instead, so a year step is a store
 update the layer sync redraws as a new imagery layer (ArcGIS draws it the same
 way). Playback, the provider picker and the year badge work; recording needs
 the 2D map canvas, so Record is disabled there.</p>
+<p>The remaining built-in plugins also run on the globe:</p>
+<ul>
+<li><strong>Layer Control</strong>: mounts <code>LayerControlHost</code> on the primary globe (driven by
+  the GeoLibre store and the globe's Background visibility/opacity, with the
+  MapLibre style-editor buttons hidden).</li>
+<li><strong>Basemaps</strong>: filters its catalog to raster basemaps and vector styles with a
+  Cesium imagery mapping (OpenFreeMap and Protomaps), resolves keyed tile URLs
+  from the control facade, and stacks raster basemap layers beneath user data
+  layers.</li>
+<li><strong>Components</strong>: mounts its Cesium-compatible control subset (<code>spinGlobe</code>,
+  <code>fullscreen</code>, <code>north</code>, <code>search</code>, <code>viewState</code>, <code>measure</code>, <code>bookmark</code>, <code>print</code>,
+  <code>colorbarGui</code>, <code>legendGui</code>, <code>htmlGui</code>) over the control facade.</li>
+<li><strong>Annotations</strong> and <strong>Dimensions</strong>: run through <code>getControlMap</code>, render
+  committed <code>text_marker</code> labels natively in <code>CesiumLayerSync</code>, and hide
+  projected markers, popups, and snap targets past the 3D horizon.</li>
+<li><strong>GeoEditor</strong>: adapts Geoman to the Cesium control facade (<code>geo-editor-cesium.ts</code>)
+  with interactive horizon-aware DOM handles, <code>createMapPopup</code>-backed popups,
+  screen-box feature queries, a circle fallback for marker points, and transient
+  suppression of the store Sketches layer during active editing.</li>
+<li><strong>Mapillary</strong>: drapes sequence lines and image/overview vector tiles through
+  <code>DRAPE_AS_VECTOR_TILES</code>, decodes MVT tiles directly for click/double-click
+  image selection, and renders the active image marker and sequence highlight
+  as control-overlay GeoJSON entities.</li>
+<li><strong>Directions</strong>: runs <code>@maplibre/maplibre-gl-directions</code> on the control facade
+  with top-to-bottom feature picking, per-graphic hit tolerances, preserved
+  mouse button state for dragging waypoints, and <code>"idle"</code> notifications after
+  overlay redraws.</li>
+<li><strong>Time Slider</strong>: drives bound vector layers, Zarr selector cubes, and KML
+  time overlays directly through the store, mirrors XYZ/WMS/TiTiler-COG and
+  GeoJSON dock sources into store layers (rewriting single-COG GPU/WASM sources
+  to TiTiler), and supports single-pixel Identify on the globe.</li>
+<li><strong>Layer Swipe</strong>: uses Cesium's native <code>ImageryLayer.splitDirection</code>,
+  <code>Cesium3DTileset.splitDirection</code>, and <code>scene.splitPosition</code> with an
+  interactive vertical divider bar and right-docked layer picker (vertical
+  left/right split for imagery and 3D Tiles; GeoJSON overlays remain full-globe).</li>
+<li><strong>Route Animation</strong>: renders animated 2D ground-clamped and 3D Z-elevated
+  trails and heading-rotated markers via a dedicated Cesium <code>CustomDataSource</code>
+  with <code>CallbackProperty</code> updates, 60 fps camera follow via <code>setCameraView</code>,
+  and canvas video recording.</li>
+<li><strong>Deck.gl Layer</strong>: <code>CesiumLayerSync</code> draws all 14 deck.gl layer kinds
+  natively on the globe (including Marching Squares <code>contour</code> isolines,
+  Gaussian KDE <code>heatmap</code> imagery overlays, and extent-scaled <code>screen-grid</code>
+  bins), while <code>overlay.ts</code> skips initializing a 2D deck.gl overlay on Cesium.</li>
+<li><strong>GeoAgent</strong>: supplies Cesium-aware <code>Marker</code> and <code>Popup</code> shims, populates
+  URL-fetched GeoJSON, image, clustered, draped vector-tile, and
+  control-overlay native layers in the store, and syncs agent visibility and
+  opacity commands back to store layers.</li>
+<li><strong>SamGeo</strong>: runs through <code>getControlMap</code> with prompt points and boxes drawn
+  through the control facade and mask results added as store GeoJSON layers.</li>
+<li><strong>Point Cloud Annotation</strong>: exposes decoded and streamed COPC, EPT, and
+  LAS/LAZ point clouds (with ASPRS classifications, node ranges, pause/resume,
+  and live recoloring) through <code>CesiumSceneHandle.pointClouds</code>, rendering
+  selection highlights, 3D cuboid wireframes, and 3D vector overlays as native
+  Cesium primitives.</li>
+</ul>
 <h2 id="scene-and-camera">Scene and camera<a class="headerlink" href="#scene-and-camera" title="Permanent link">&para;</a></h2>
 <p>The globe provides 3D, 2D, and Columbus scene modes, terrain, native globe
 lighting, and a camera translated to and from GeoLibre's shared longitude,
