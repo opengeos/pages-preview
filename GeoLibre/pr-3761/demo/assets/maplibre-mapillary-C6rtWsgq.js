@@ -1,1 +1,0 @@
-import{B as a}from"./builtin-plugin-metadata-DcqIjabc.js";import{i as l,n as i,r,t as p}from"./maplibre-mapillary-DoPijiC8.js";export{a as MAPILLARY_PLUGIN_ID,p as lngLatToSlippyTile,i as maplibreMapillaryPlugin,r as pickMapillaryTileFeature,l as setMapillaryLabels};
