@@ -6188,7 +6188,7 @@ exposing secrets to viewers.</p>
 <td><code>GET</code></td>
 <td><code>/api/broker/credentials</code></td>
 <td><code>read:projects</code></td>
-<td>List the caller's registrations with current-month usage and status</td>
+<td>List the caller's registrations with current-month usage and status (supports <code>limit</code> 1..200, default 100, and <code>offset</code>, active first then newest first; advance <code>offset</code> until a short or empty page to read all history)</td>
 </tr>
 <tr>
 <td><code>POST</code></td>
