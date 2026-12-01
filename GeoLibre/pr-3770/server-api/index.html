@@ -6433,8 +6433,9 @@ widen or bypass server enforcement.</p>
   table's primary key are reported as read-only (<code>create</code>/<code>update</code>/<code>delete</code> set
   to <code>false</code>) and rejected on <code>/postgis/write</code> with HTTP 403. Optimistic
   concurrency row tokens for field-restricted views use a server-keyed
-  HMAC-SHA256 (<code>GEOLIBRE_ROW_HASH_SECRET</code>, falling back to the sidecar token or
-  an ephemeral process key) so hidden low-entropy columns cannot be guessed
+  HMAC-SHA256 (<code>GEOLIBRE_ROW_HASH_SECRET</code>, falling back to a server-only
+  ephemeral process key; set <code>GEOLIBRE_ROW_HASH_SECRET</code> explicitly for
+  multi-worker deployments) so hidden low-entropy columns cannot be guessed
   offline from <code>row_hashes</code>.</li>
 <li><strong>Required-view enforcement (<code>require_view</code>, <code>require_view_for_tables</code>):</strong>
   By default (<code>require_view: false</code>), saved view enforcement is opt-in per
