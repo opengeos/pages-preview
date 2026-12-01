@@ -6391,6 +6391,19 @@ Policies are validated strictly against <code>schema/deployment.schema.json</cod
 <li>Catalog numeric field values must be finite and, when integral, within the
   JavaScript safe-integer range (<code>±(2^53 - 1)</code>).</li>
 </ul>
+<blockquote>
+<p><strong>Important (complete policy replacement and plugin trust boundary):</strong> A
+matched group policy replaces the client's startup <code>deployment.json</code> as a
+complete document rather than merging with it. Any startup IT restrictions
+(<code>plugins.blocked</code>, <code>plugins.allowed</code>, <code>plugins.sideload: false</code>,
+<code>services.builtins: false</code>, or explicit <code>capabilities</code>) must be repeated in
+every group policy where they should remain in effect (except
+<code>plugins.fileAccess</code>, which is always rejected; <code>sharing.shareUrl</code>, which
+only permits <code>"off"</code>; and omitted <code>capabilities</code>, which retains the startup
+list). Setting <code>plugins.registryUrl</code> or <code>plugins.sideload: true</code> allows
+third-party plugin code to be fetched and executed in members' clients, so
+treat group-policy administration as a trusted operator capability.</p>
+</blockquote>
 <table>
 <thead>
 <tr>
