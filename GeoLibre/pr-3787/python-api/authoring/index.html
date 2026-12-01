@@ -5193,7 +5193,9 @@ project object.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Atomically write serialized UTF-8 project bytes to disk.</p>
+        <p>Atomically write serialized UTF-8 LF-only project bytes to disk.</p>
+<p>Always writes LF line endings (binary mode) so project files produce
+identical SHA-256 <code>projectVersion</code> fingerprints across platforms.</p>
 
 
     </div>
@@ -5213,10 +5215,10 @@ project object.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Write a project dict to disk as formatted JSON.</p>
-<p>Parent directories are created. The file is written with a trailing newline
-and two-space indentation so it reads and diffs like the rest of the repo's
-JSON.</p>
+        <p>Write a project dict to disk as formatted UTF-8 JSON with LF line endings.</p>
+<p>Parent directories are created. The file is written with a trailing LF
+newline and two-space indentation so it reads, diffs, and hashes
+identically across platforms.</p>
 <p>The write goes to a temporary file alongside the destination and is then
 moved into place, so an interrupted write cannot leave a half-written
 project where a complete one used to be. A project inlines its GeoJSON and
