@@ -4197,7 +4197,7 @@ generated final policy; build-only grants do not configure its guards.</p>
 <tr>
 <td><code>GEOLIBRE_SAVED_VIEWS_FILE</code> / <code>GEOLIBRE_SAVED_VIEWS</code></td>
 <td>unset unless needed</td>
-<td>Path to a server-side JSON file (or inline JSON) defining named PostGIS saved views with parameterized attribute predicates, WGS84 spatial filters, field allowlists, capability limits, and own-features-only rules (set one, never both).</td>
+<td>Path to a server-side JSON file (or inline JSON) defining named PostGIS saved views with parameterized attribute predicates, WGS84 spatial filters, field allowlists, capability limits, caller authorization (<code>allowed_roles</code> / <code>allowed_users</code>), and own-features-only rules (set one, never both).</td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_POSTGIS_REQUIRE_VIEW</code></td>
@@ -4207,12 +4207,17 @@ generated final policy; build-only grants do not configure its guards.</p>
 <tr>
 <td><code>GEOLIBRE_IDENTITY_JWT_SECRET</code></td>
 <td>unset unless needed</td>
-<td>Enables HS256 JWT verification on <code>X-GeoLibre-Identity-Token</code> for caller identity and roles on own-features-only saved views (optional <code>GEOLIBRE_IDENTITY_JWT_ISSUER</code> and <code>GEOLIBRE_IDENTITY_JWT_AUDIENCE</code>). When set, unsigned <code>X-GeoLibre-User</code> / <code>X-GeoLibre-Roles</code> headers are ignored.</td>
+<td>Enables HS256 JWT verification on <code>X-GeoLibre-Identity-Token</code> for caller identity and roles on saved views (optional <code>GEOLIBRE_IDENTITY_JWT_ISSUER</code> and <code>GEOLIBRE_IDENTITY_JWT_AUDIENCE</code>). When set, unsigned <code>X-GeoLibre-User</code> / <code>X-GeoLibre-Roles</code> headers are ignored.</td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_TRUSTED_USER_HEADER</code> / <code>GEOLIBRE_TRUSTED_ROLES_HEADER</code></td>
 <td>unset (headers stripped)</td>
-<td>In Docker behind an authenticating reverse proxy (when JWT mode is not used), names the proxy headers to forward as <code>X-GeoLibre-User</code> and <code>X-GeoLibre-Roles</code>. Unset by default so nginx strips untrusted client-supplied values.</td>
+<td>In Docker behind an authenticating gateway (when JWT mode is not used), names hyphenated proxy headers (no underscores; nginx ignores underscored headers by default) to forward as <code>X-GeoLibre-User</code> and <code>X-GeoLibre-Roles</code>, and enables <code>GEOLIBRE_TRUST_IDENTITY_HEADERS=1</code> on the sidecar. Unset by default so nginx strips untrusted client-supplied values and the sidecar ignores unsigned identity headers (fail closed). <strong>Security requirements:</strong> clients must not be able to reach nginx directly without passing through the authenticating gateway, header mode is only safe when the sidecar is reachable solely through that stripping proxy, and when <code>GEOLIBRE_TRUSTED_ROLES_HEADER</code> is set the gateway must unconditionally overwrite that header on every request (sending an empty value when the user has no roles) so clients cannot smuggle roles.</td>
+</tr>
+<tr>
+<td><code>GEOLIBRE_ROW_HASH_SECRET</code></td>
+<td>unset (uses sidecar token or ephemeral process key)</td>
+<td>Optional HMAC key used to sign optimistic-concurrency row tokens on saved views that define a <code>fields</code> allowlist, preventing offline guessing of hidden low-entropy columns while keeping multi-worker tokens consistent.</td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_MSSQL_HOSTS</code></td>
@@ -4607,7 +4612,7 @@ against a private, authenticated, same-origin host:</p>
 <li><strong>OGC services.</strong> WMS, WMTS, and OGC API Features endpoints on your own server
   are added from the Add Data menu.</li>
 <li><strong>PostGIS and saved view definitions.</strong> On the desktop app, <strong>Add Data → PostgreSQL/PostGIS</strong> serves read-only vector tiles through a local <a href="https://martin.maplibre.org/">Martin</a> tile server and loads editable tables through the Python sidecar's <code>/postgis</code> endpoints. For sidecar-backed PostGIS tables, operators can configure server-enforced <strong>saved view definitions</strong> (<code>GEOLIBRE_SAVED_VIEWS_FILE</code> or <code>GEOLIBRE_SAVED_VIEWS</code>) that enforce structured parameterized attribute predicates, WGS84 bounding-box or GeoJSON clip-polygon spatial filters (<code>ST_Intersects</code>), column allowlists, server capability restrictions, and <strong>own-features-only</strong> row scoping keyed on an editor-tracking creator column (with configurable exempt roles such as <code>supervisor</code> or <code>admin</code>). Both reads (<code>/postgis/read</code>) and writes (<code>/postgis/write</code>) enforce the view predicate on the server, and writes that target rows outside the view or would move a row outside the view are rolled back with HTTP 403. See <a href="../server-api/#saved-view-definitions-sidecar-postgis">Server API: Saved view definitions</a> for the full schema and API.</li>
-<li><strong>Security boundary:</strong> Saved view definitions apply only to server-backed per-request layers (such as PostGIS tables served through the sidecar). Local files, embedded GeoJSON, DuckDB/SQL query layers, and files range-read directly by the browser (COG, PMTiles, MBTiles, Zarr) already live in or stream straight to the client and cannot be subset securely by a runtime filter; publish a physically derived subset for those formats instead.</li>
+<li><strong>Security boundary:</strong> Saved view definitions apply only to server-backed per-request layers (such as PostGIS tables served through the sidecar). Local files, embedded GeoJSON, DuckDB/SQL query layers, and files range-read directly by the browser (COG, PMTiles, MBTiles, Zarr) already live in or stream straight to the client and cannot be subset securely by a runtime filter; publish a physically derived subset for those formats instead. To prevent clients from omitting a view or switching to a broader saved view on the same table, enable <code>require_view</code> / <code>require_view_for_tables</code> (or <code>GEOLIBRE_POSTGIS_REQUIRE_VIEW=1</code>) and bind privileged views with <code>allowed_roles</code> / <code>allowed_users</code> plus caller authentication. Because the sidecar currently receives the libpq DSN from the client and does not hold database credentials itself, saved views are not a security boundary against a user who holds a direct DSN; enforce PostgreSQL roles and grants as well.</li>
 <li><strong>Martin vector tiles:</strong> Martin serves tiles directly from PostgreSQL tables, views, or tile functions rather than running sidecar runtime predicates per request. To publish a filtered tile layer in Martin, create a dedicated PostgreSQL <code>VIEW</code> or <code>ST_AsMVT</code> SQL function in the database and expose that view/function through Martin.</li>
 <li><strong>MBTiles and local files.</strong> The desktop app reads local MBTiles, rasters, and
   vector files with no server at all, which is the simplest possible private

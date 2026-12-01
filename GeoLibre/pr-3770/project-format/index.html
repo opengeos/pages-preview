@@ -4401,17 +4401,23 @@ an access-control mechanism on its own. For PostGIS tables served through the
 sidecar, <code>capabilities.view</code> can reference a server-stored <strong>saved view
 definition</strong> (see <a href="../server-api/#saved-view-definitions-sidecar-postgis">Server API: Saved view definitions</a>).
 When loaded through a saved view, the sidecar enforces the view's attribute
-predicate, spatial filter, field allowlist, own-features-only rule, and
-capability limits on both reads and writes, and returns non-authoritative
-display metadata in <code>layer.savedView</code> (<code>name</code>, <code>label</code>, <code>filterSummary</code>,
-<code>ownFeaturesOnly</code>, <code>fields</code>, <code>capabilities</code>, <code>enforcedServerSide: true</code>) so the
-UI can describe the active restriction honestly. Editing <code>layer.savedView</code> or
-widening <code>layer.capabilities</code> in the project file never widens server-side
-enforcement, and <code>savedView</code> is stripped from client-resident layers (local
-files, embedded GeoJSON, COG, PMTiles, Martin vector tiles) where a runtime
-view predicate cannot be enforced. Without a server-enforced saved view (and
-<code>GEOLIBRE_POSTGIS_REQUIRE_VIEW</code> / <code>require_view_for_tables</code>), use database
-grants for restrictions that must hold against an untrusted client.</p>
+predicate, spatial filter, field allowlist, own-features-only rule, caller
+authorization (<code>allowed_roles</code> / <code>allowed_users</code>), and capability limits on both
+reads and writes, and returns non-authoritative display metadata in
+<code>layer.savedView</code> (<code>name</code>, <code>label</code>, <code>filterSummary</code>, <code>ownFeaturesOnly</code>,
+<code>fields</code>, <code>capabilities</code>, <code>enforcedServerSide: true</code>) so the UI can describe the
+active restriction honestly. Editing <code>layer.savedView</code> or widening
+<code>layer.capabilities</code> in the project file never widens enforcement for that saved
+view, and <code>savedView</code> is stripped from client-resident layers (local files,
+embedded GeoJSON, COG, PMTiles, Martin vector tiles) where a runtime view
+predicate cannot be enforced. Because <code>capabilities.view</code> is supplied in the
+request, preventing a recipient from removing the view or switching to a broader
+view on the same table requires server-side enforcement: enable
+<code>require_view</code> / <code>require_view_for_tables</code> (or <code>GEOLIBRE_POSTGIS_REQUIRE_VIEW=1</code>),
+restrict broader views with <code>allowed_roles</code> / <code>allowed_users</code> alongside caller
+authentication, and use database roles/grants whenever a user holds a direct
+libpq DSN (the sidecar accepts the connection string from the client and holds
+no database credentials of its own).</p>
 <p>For WFS GetFeature and GeoJSON URL layers, <code>metadata.refresh</code> can persist an
 optional auto-refresh interval. <code>intervalMs</code> can be any positive interval in
 milliseconds:</p>

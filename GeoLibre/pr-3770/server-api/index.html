@@ -3064,10 +3064,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scope-and-martin-distinction" class="md-nav__link">
+  <a href="#scope-dsn-boundary-and-martin-distinction" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Scope and Martin distinction
+        Scope, DSN boundary, and Martin distinction
       </span>
     </span>
   </a>
@@ -4713,10 +4713,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scope-and-martin-distinction" class="md-nav__link">
+  <a href="#scope-dsn-boundary-and-martin-distinction" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Scope and Martin distinction
+        Scope, DSN boundary, and Martin distinction
       </span>
     </span>
   </a>
@@ -6400,6 +6400,7 @@ widen or bypass server enforcement.</p>
 <span class="w">      </span><span class="nt">"table"</span><span class="p">:</span><span class="w"> </span><span class="s2">"field_reports"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"own_features_only"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"creator_column"</span><span class="p">:</span><span class="w"> </span><span class="s2">"created_by"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"allowed_roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"field_editor"</span><span class="p">,</span><span class="w"> </span><span class="s2">"supervisor"</span><span class="p">,</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">],</span>
 <span class="w">      </span><span class="nt">"exempt_roles"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"supervisor"</span><span class="p">,</span><span class="w"> </span><span class="s2">"admin"</span><span class="p">],</span>
 <span class="w">      </span><span class="nt">"where"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"status"</span><span class="p">,</span><span class="w"> </span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"neq"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"archived"</span><span class="w"> </span><span class="p">},</span>
 <span class="w">      </span><span class="nt">"spatial_filter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -6422,10 +6423,28 @@ widen or bypass server enforcement.</p>
 <li><strong>Spatial predicates (<code>spatial_filter</code>):</strong> Accepts a WGS84 <code>bbox</code>
   (<code>[min_x, min_y, max_x, max_y]</code>) and/or a WGS84 GeoJSON <code>Polygon</code> or
   <code>MultiPolygon</code> (<code>geometry</code>), compiled with parameterized <code>ST_Intersects</code>
-  and <code>ST_Transform</code> into the table's stored SRID.</li>
+  and <code>ST_Transform</code> into the table's stored SRID. When <code>geometry_column</code> is
+  omitted on a spatial view, the server binds the predicate to the table's
+  catalog-default geometry column and rejects request overrides targeting a
+  different geometry column with HTTP 403 on both read and write.</li>
 <li><strong>Field allowlist (<code>fields</code>):</strong> Restricts both returned properties on
   <code>/postgis/read</code> and writable columns on <code>/postgis/write</code> (writes referencing
-  disallowed table columns fail with HTTP 403).</li>
+  disallowed table columns fail with HTTP 403). Views whose <code>fields</code> omit the
+  table's primary key are reported as read-only (<code>create</code>/<code>update</code>/<code>delete</code> set
+  to <code>false</code>) and rejected on <code>/postgis/write</code> with HTTP 403. Optimistic
+  concurrency row tokens for field-restricted views use a server-keyed
+  HMAC-SHA256 (<code>GEOLIBRE_ROW_HASH_SECRET</code>, falling back to the sidecar token or
+  an ephemeral process key) so hidden low-entropy columns cannot be guessed
+  offline from <code>row_hashes</code>.</li>
+<li><strong>Caller view authorization (<code>allowed_roles</code>, <code>allowed_users</code>):</strong> Optional
+  allowlists binding a saved view to authenticated callers holding a listed
+  role or exact username. When either is set, unauthenticated callers receive
+  HTTP 401 and unauthorized callers receive HTTP 403 on <code>/postgis/read</code>,
+  <code>/postgis/write</code>, and <code>/postgis/views/{view_name}</code>, and <code>/postgis/views</code>
+  omits views the caller cannot use. Use these alongside <code>require_view</code> /
+  <code>require_view_for_tables</code> whenever a table defines multiple views with
+  different access levels so editing <code>capabilities.view</code> in a project file
+  cannot widen access.</li>
 <li><strong>Own-features-only mode (<code>own_features_only</code>):</strong> Resolves to
   <code>creator_column = &lt;authenticated caller&gt;</code> (default <code>created_by</code>, matching
   GeoLibre's editor tracking column). Callers holding any role in <code>exempt_roles</code>
@@ -6441,10 +6460,18 @@ widen or bypass server enforcement.</p>
   HTTP 403 and rolls the transaction back.</li>
 <li><strong>Caller identity:</strong> Configure <code>GEOLIBRE_IDENTITY_JWT_SECRET</code> (HS256 JWT in
   <code>X-GeoLibre-Identity-Token</code>, with optional <code>GEOLIBRE_IDENTITY_JWT_ISSUER</code> and
-  <code>GEOLIBRE_IDENTITY_JWT_AUDIENCE</code>), or run behind an authenticating reverse
-  proxy using <code>GEOLIBRE_TRUSTED_USER_HEADER</code> and
-  <code>GEOLIBRE_TRUSTED_ROLES_HEADER</code> (nginx strips client-supplied
-  <code>X-GeoLibre-User</code> and <code>X-GeoLibre-Roles</code> by default).</li>
+  <code>GEOLIBRE_IDENTITY_JWT_AUDIENCE</code>), or opt into trusted reverse-proxy header
+  mode by setting <code>GEOLIBRE_TRUST_IDENTITY_HEADERS=1</code> behind an authenticating
+  gateway (Docker's <code>entrypoint.sh</code> enables this automatically when
+  <code>GEOLIBRE_TRUSTED_USER_HEADER</code> is set and JWT mode is off). When neither mode
+  is enabled, unsigned <code>X-GeoLibre-User</code> and <code>X-GeoLibre-Roles</code> headers are
+  ignored (fail closed). For <code>GEOLIBRE_TRUSTED_USER_HEADER</code> and
+  <code>GEOLIBRE_TRUSTED_ROLES_HEADER</code>: use hyphenated header names without
+  underscores (nginx drops underscored headers by default), ensure clients
+  cannot reach nginx directly without passing through the authenticating
+  gateway, and configure the gateway to unconditionally overwrite the
+  configured roles header on every request (sending an empty value when the
+  user has no roles).</li>
 </ul>
 <h3 id="sidecar-endpoints">Sidecar endpoints<a class="headerlink" href="#sidecar-endpoints" title="Permanent link">&para;</a></h3>
 <table>
@@ -6459,32 +6486,36 @@ widen or bypass server enforcement.</p>
 <tr>
 <td><code>GET</code></td>
 <td><code>/postgis/views</code></td>
-<td>List non-authoritative saved view summaries (optional <code>schema_name</code>, <code>table</code> query filters) plus <code>require_view</code> and <code>require_view_for_tables</code>.</td>
+<td>List non-authoritative saved view summaries accessible to the current caller (optional <code>schema_name</code>, <code>table</code> query filters; omits <code>exempt_roles</code>) plus effective <code>require_view</code> and <code>require_view_for_tables</code>.</td>
 </tr>
 <tr>
 <td><code>GET</code></td>
 <td><code>/postgis/views/{view_name}</code></td>
-<td>Return non-authoritative metadata for one saved view.</td>
+<td>Return non-authoritative metadata for one saved view (enforcing <code>allowed_roles</code> / <code>allowed_users</code>).</td>
 </tr>
 <tr>
 <td><code>POST</code></td>
 <td><code>/postgis/read</code></td>
-<td>Accepts optional <code>view_name</code>. Enforces view predicates, field allowlist, and <code>query</code> capability, and returns <code>view</code> summary metadata in the response.</td>
+<td>Accepts optional <code>view_name</code>. Enforces view predicates, caller authorization, field allowlist, and <code>query</code> capability, and returns <code>view</code> summary metadata in the response.</td>
 </tr>
 <tr>
 <td><code>POST</code></td>
 <td><code>/postgis/write</code></td>
-<td>Accepts optional <code>view_name</code>. Enforces view predicates, field allowlist, server capabilities, own-features creator ownership, and post-write view compliance inside one transaction.</td>
+<td>Accepts optional <code>view_name</code>. Enforces view predicates, caller authorization, field allowlist (rejecting PK-excluded views), server capabilities, own-features creator ownership, and post-write view compliance inside one transaction.</td>
 </tr>
 </tbody>
 </table>
-<h3 id="scope-and-martin-distinction">Scope and Martin distinction<a class="headerlink" href="#scope-and-martin-distinction" title="Permanent link">&para;</a></h3>
+<h3 id="scope-dsn-boundary-and-martin-distinction">Scope, DSN boundary, and Martin distinction<a class="headerlink" href="#scope-dsn-boundary-and-martin-distinction" title="Permanent link">&para;</a></h3>
 <p>Saved view definitions apply only to server-backed per-request endpoints.
 Client-resident layers (local files, embedded GeoJSON, COG, PMTiles, MBTiles,
 Zarr, DuckDB/SQL queries) cannot be subset securely by a client-side filter;
 publish physically derived subsets for those layers instead. For Martin vector
 tiles, create a dedicated PostgreSQL <code>VIEW</code> or <code>ST_AsMVT</code> function rather than
-relying on sidecar runtime predicates.</p>
+relying on sidecar runtime predicates. Note also that <code>/postgis/read</code> and
+<code>/postgis/write</code> currently accept the libpq connection string from the client
+and hold no database credentials on the server, so saved views are not a
+security boundary against a caller who holds a direct database DSN; enforce
+PostgreSQL roles and grants for untrusted credential holders.</p>
 <h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
 <p>The API is additive within version 1. Implementations must not repurpose fields
 or narrow visibility rules. New optional fields and endpoints may be added.
