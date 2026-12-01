@@ -4938,8 +4938,12 @@ together.</p>
   engine:</li>
 <li><code>map-transform-compat.ts</code> gives <code>@deck.gl/mapbox</code> a <code>map.transform</code> that
     reads <code>height</code>, <code>elevation</code> and <code>_nearZ</code>/<code>_farZ</code> from the live
-    <code>projectedCamera</code> (<code>tests/map-transform-compat.test.ts</code>). Without it deck.gl
-    overlays throw every frame once terrain is on.</li>
+    <code>projectedCamera</code>, and re-exposes <code>map.painter.transform</code> delegating to
+    <code>map.transform</code> for <code>@dvt3d/maplibre-three-plugin</code> (used by
+    <code>maplibre-gl-splat</code>, which reads <code>painter.transform.fov</code> and camera fields
+    in <code>MapScene</code> / <code>CameraSync</code>) (<code>tests/map-transform-compat.test.ts</code> and
+    <code>tests/upstream-contracts.test.ts</code>). Without it deck.gl overlays throw once
+    terrain is on and Gaussian Splatting fails to open.</li>
 <li><code>cameraAltitudeFromProjectedCamera</code> (same file) mirrors MapLibre's
     <code>getCameraAltitude</code> for the Eye alt readout; its test compares it with the
     installed engine's own camera math on Mercator and globe cameras.</li>
@@ -5394,6 +5398,14 @@ so a restore can put the asset back, and <code>hide</code>/<code>show</code> kee
 only for a restore out of sight. The compiler checks all of it;
 <code>tests/splatting-restore.test.ts</code> drives a fake with that API. After a bump,
 load a splat, save and reopen the project, and check it comes back in place.</p>
+<p>Because <code>maplibre-gl-splat</code>'s <code>sampleData</code> dropdown only writes the URL input,
+<code>bindSamplePresetSync</code> / <code>applySplattingSamplePlacement</code> in <code>splatting.ts</code>
+listens (capture phase) on the control container for clicks on
+<code>.splat-sample-option</code> buttons, looks up the preset by <code>option.title</code>, and
+populates the <code>Lng</code>/<code>Lat</code>/<code>Alt</code> (<code>placeholder</code>), <code>X</code>/<code>Y</code>/<code>Z</code> (<code>span</code> label),
+and <code>Scale</code> numeric inputs via <code>input</code> events. <code>tests/upstream-contracts.test.ts</code>
+checks those selectors and listeners against the published bundle; if a bump
+adds native per-sample placement to <code>sampleData</code>, drop the DOM sync.</p>
 <h3 id="maplibre-gl-geo-editor-edit-mode-names"><code>maplibre-gl-geo-editor</code> — edit mode names<a class="headerlink" href="#maplibre-gl-geo-editor-edit-mode-names" title="Permanent link">&para;</a></h3>
 <p><code>GEO_EDITOR_OPTIONS.editModes</code> in
 <code>packages/plugins/src/plugins/maplibre-geo-editor.ts</code> lists the toolbar's edit
