@@ -1,4 +1,4 @@
-import{n as h,t as g}from"./pyodide-config-yCaovKYq.js";import{n as b}from"./scriptingApi-BE85bF5P.js";var j=`"""GeoLibre in-app Python console API.
+import{n as h,t as g}from"./pyodide-config-yCaovKYq.js";import{n as b}from"./scriptingApi-C5gDlOj7.js";var j=`"""GeoLibre in-app Python console API.
 
 This module is loaded into a main-thread Pyodide runtime by the Python Console
 panel. It defines \`\`geolibre\`\` — a synchronous facade that drives the *running*
