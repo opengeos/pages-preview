@@ -4093,7 +4093,9 @@ into a virtualenv), give the interpreter instead:</p>
 <p>Call <code>show_map(path="city.geolibre.json")</code> after creating or changing a project.
 Clients supporting <a href="https://apps.extensions.modelcontextprotocol.io/">MCP Apps</a>
 render an interactive, <strong>read-only</strong> map inline: saved camera, GeoLibre layer
-styling, pan/zoom, and click-to-identify. Other clients receive a text/structured
+styling, pan/zoom, collapsible <strong>Layers</strong> and <strong>Legend</strong> panels (client-side
+visibility toggles, zoom-to-layer, saved legends and colorbars), and structured
+multi-feature click-to-identify popups. Other clients receive a text/structured
 summary without inlined feature data. Neither preview tool writes the project.</p>
 <p>The App uses the workspace <code>@geolibre/core</code> and <code>@geolibre/map/headless</code>
 renderer, not a hosted-viewer iframe. It draws MapLibre-native layers (inline
@@ -4117,15 +4119,19 @@ else in the project is named in a status notice instead of silently missing:
 plugin-rendered layers (point clouds, 3D Tiles, COGs in other CRSs, ArcGIS,
 DuckDB, deck.gl), desktop-local sources (MBTiles, in-memory PMTiles extracts,
 <code>file:</code> paths), video overlays,
-Z-elevated GeoJSON, active plugins, legends, map controls, additional map views,
+Z-elevated GeoJSON, active plugins, map controls, additional map views,
 and a non-MapLibre primary renderer. Mapbox basemaps are blank because
 credentials are stripped. Configured popup image fields show their URL as text,
-because the shared popup renderer would load the image outside the approval
-gate below.</p>
-<p>The status bar shows loading progress, and failures that need action: a failed
-project load, a basemap style that could not load (the preview falls back to a
-blank background and still draws the project's layers), and per-source tile
-errors, counted rather than repeated. Rendered content stays visible.</p>
+because remote popup images would load outside the approval gate below.</p>
+<p>The status bar shows loading progress, collapsible preview notes, and
+actionable recovery controls: a <strong>Review connections</strong> action to revisit
+blocked servers without reopening the preview, a <strong>Retry</strong> action for failed
+project loads, basemaps, or layers (a failed basemap style falls back to a
+blank background while still drawing the project's layers), and per-source
+errors, counted rather than repeated. Rendered content stays visible. The
+preview follows the host's theme, container dimensions, and locale (including
+right-to-left layouts and English fallback), with keyboard navigation and
+compact responsive drawers for narrow chat panes.</p>
 <p>The host must support App-to-server tool calls (<code>serverTools</code>): the preview
 loads the credential-redacted project through app-only <code>get_map_preview</code>, then
 uses app-only tools to approve origins, fetch resource bytes, and close the
@@ -4146,8 +4152,9 @@ up front. <strong>Allow all</strong> or <strong>Block all</strong> applies to th
 that begin loading after the basemap style. No resource request is sent before
 approval; blocking leaves inline data available over a blank map background.
 New origins discovered inside remote styles are batched into the same panel,
-not silently approved by an earlier decision. Already-blocked origins stay
-blocked. The panel supports light/dark themes, narrow views, and keyboard use.
+not silently approved by an earlier decision. Already-blocked origins stay blocked until you explicitly use <strong>Review
+connections</strong> in the preview. The panel supports light/dark themes, narrow
+views, and keyboard use.
 It uses GeoLibre's shared web/desktop palette from <code>@geolibre/ui/theme.css</code>:
 blue primary actions and slate/navy dark surfaces. The host selects light or
 dark mode; it does not replace GeoLibre's color scheme.</p>
