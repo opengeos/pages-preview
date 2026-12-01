@@ -6436,12 +6436,24 @@ widen or bypass server enforcement.</p>
   HMAC-SHA256 (<code>GEOLIBRE_ROW_HASH_SECRET</code>, falling back to the sidecar token or
   an ephemeral process key) so hidden low-entropy columns cannot be guessed
   offline from <code>row_hashes</code>.</li>
+<li><strong>Required-view enforcement (<code>require_view</code>, <code>require_view_for_tables</code>):</strong>
+  By default (<code>require_view: false</code>), saved view enforcement is opt-in per
+  request, so a request omitting <code>view_name</code> reads or writes the full table.
+  Operators who require every request to go through a saved view must set
+  <code>require_view: true</code>, list protected tables in <code>require_view_for_tables</code>, or
+  set <code>GEOLIBRE_POSTGIS_REQUIRE_VIEW=1</code>.</li>
+<li><strong>Capabilities (<code>capabilities</code>):</strong> Accepts only server-enforced operation
+  flags (<code>query</code>, <code>create</code>, <code>update</code>, <code>delete</code>), intersected with any
+  client-supplied capability hints so server <code>false</code> restrictions always win.
+  <code>export</code> is a client/project-sharing capability rather than a server-enforced
+  saved-view flag because <code>/postgis/read</code> serves features for rendering.</li>
 <li><strong>Caller view authorization (<code>allowed_roles</code>, <code>allowed_users</code>):</strong> Optional
   allowlists binding a saved view to authenticated callers holding a listed
   role or exact username. When either is set, unauthenticated callers receive
-  HTTP 401 and unauthorized callers receive HTTP 403 on <code>/postgis/read</code>,
-  <code>/postgis/write</code>, and <code>/postgis/views/{view_name}</code>, and <code>/postgis/views</code>
-  omits views the caller cannot use. Use these alongside <code>require_view</code> /
+  HTTP 401 and unauthorized callers receive HTTP 403 on <code>/postgis/read</code> and
+  <code>/postgis/write</code>, while <code>/postgis/views</code> omits restricted views and
+  <code>/postgis/views/{view_name}</code> returns HTTP 404 to unauthorized callers so view
+  names cannot be enumerated. Use these alongside <code>require_view</code> /
   <code>require_view_for_tables</code> whenever a table defines multiple views with
   different access levels so editing <code>capabilities.view</code> in a project file
   cannot widen access.</li>
