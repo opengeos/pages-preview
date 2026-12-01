@@ -3080,6 +3080,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#group-deployment-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group deployment policies
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Group deployment policies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#admin-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Admin endpoints
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effective-policy-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Effective policy retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Security boundary
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4717,6 +4767,56 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Scope, DSN boundary, and Martin distinction
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#group-deployment-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group deployment policies
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Group deployment policies">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#admin-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Admin endpoints
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effective-policy-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Effective policy retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#security-boundary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Security boundary
       </span>
     </span>
   </a>
@@ -6534,6 +6634,160 @@ relying on sidecar runtime predicates. Note also that <code>/postgis/read</code>
 and hold no database credentials on the server, so saved views are not a
 security boundary against a caller who holds a direct database DSN; enforce
 PostgreSQL roles and grants for untrusted credential holders.</p>
+<h2 id="group-deployment-policies">Group deployment policies<a class="headerlink" href="#group-deployment-policies" title="Permanent link">&para;</a></h2>
+<p>Organizations can assign complete <code>deployment.json</code> (version 1) policies to
+organization-owned GeoLibre groups so different user groups (for example
+Viewers versus Analysts) receive tailored plugin, interface, capability,
+data-source, and curated service-catalog configurations after signing in to the
+projects server.</p>
+<h3 id="admin-endpoints">Admin endpoints<a class="headerlink" href="#admin-endpoints" title="Permanent link">&para;</a></h3>
+<p>All admin endpoints require organization administrator permission (honoring the
+organization's admin IP allowlist and re-authentication window), return
+<code>Cache-Control: private, no-store</code>, and record audit events on mutations.
+Policies are validated strictly against <code>schema/deployment.schema.json</code> (version
+1) plus additional group-policy security rules:</p>
+<ul>
+<li>Invalid policies submitted through <code>PUT</code> or <code>PATCH</code> are rejected with <code>422</code>.
+  If a stored database row fails validation on read (<code>GET</code> admin endpoints or
+  <code>GET /api/deployment-policy/effective</code>), the server fails closed with <code>500</code>
+  rather than serving invalid policy data or silently falling through to a
+  lower-priority group; administrators can replace or remove the row with <code>PUT</code>
+  or <code>DELETE</code>.</li>
+<li><code>plugins.fileAccess</code> is rejected (<code>422</code>) because local filesystem allowlists
+  are only honoured from machine-wide desktop <code>deployment.json</code> files.</li>
+<li><code>sharing.shareUrl</code> may only be <code>"off"</code> (<code>422</code> for any URL) so group policies
+  cannot redirect member credentials to another projects host.</li>
+<li>URL fields beyond the base v1 schema undergo stricter checks: <code>https://</code> (or
+  <code>wss://</code> for <code>sharing.collabUrl</code>) is required, plain <code>http://</code>/<code>ws://</code> is
+  limited to loopback hosts (<code>localhost</code>, <code>127.0.0.1</code>, <code>[::1]</code>), and embedded
+  credentials, invalid host authorities/ports, whitespace, and disallowed query
+  or fragment strings are rejected with <code>422</code> (for example,
+  <code>geolens.url: "http://geolens.internal"</code> and
+  <code>plugins.registryUrl: "http://plugins.internal/registry.json"</code> are rejected).</li>
+<li>Catalog numeric field values must be finite and, when integral, within the
+  JavaScript safe-integer range (<code>±(2^53 - 1)</code>).</li>
+</ul>
+<blockquote>
+<p><strong>Important (complete policy replacement and plugin trust boundary):</strong> A
+matched group policy replaces the client's startup <code>deployment.json</code> as a
+complete document rather than merging with it. Any startup IT restrictions
+(<code>plugins.blocked</code>, <code>plugins.allowed</code>, <code>plugins.sideload: false</code>,
+<code>services.builtins: false</code>, or explicit <code>capabilities</code>) must be repeated in
+every group policy where they should remain in effect (except
+<code>plugins.fileAccess</code>, which is always rejected; <code>sharing.shareUrl</code>, which
+only permits <code>"off"</code>; and omitted <code>capabilities</code>, which retains the startup
+list). Setting <code>plugins.registryUrl</code> or <code>plugins.sideload: true</code> allows
+third-party plugin code to be fetched and executed in members' clients, so
+treat group-policy administration as a trusted operator capability.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Scope</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/organizations/:id/deployment-policies</code></td>
+<td><code>admin:org</code> or <code>read:projects</code></td>
+<td>List all group deployment policies in the organization, ordered by descending <code>priority</code>, then ascending <code>groupId</code></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/api/organizations/:id/groups/:groupId/deployment-policy</code></td>
+<td><code>admin:org</code> or <code>read:projects</code></td>
+<td>Fetch the deployment policy assigned to one group in the organization (<code>404</code> if none is assigned or the group is not in the organization)</td>
+</tr>
+<tr>
+<td><code>PUT</code></td>
+<td><code>/api/organizations/:id/groups/:groupId/deployment-policy</code></td>
+<td><code>admin:org</code> or <code>write:projects</code></td>
+<td>Assign or replace a group's complete deployment policy and integer <code>priority</code> (<code>-1000000</code> to <code>1000000</code>, default <code>0</code>)</td>
+</tr>
+<tr>
+<td><code>PATCH</code></td>
+<td><code>/api/organizations/:id/groups/:groupId/deployment-policy</code></td>
+<td><code>admin:org</code> or <code>write:projects</code></td>
+<td>Update <code>priority</code> and/or <code>policy</code> on an existing assignment (<code>404</code> if none exists)</td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>/api/organizations/:id/groups/:groupId/deployment-policy</code></td>
+<td><code>admin:org</code> or <code>write:projects</code></td>
+<td>Remove the group's deployment policy assignment (<code>204</code>, idempotent)</td>
+</tr>
+</tbody>
+</table>
+<p>Example <code>PUT /api/organizations/:id/groups/:groupId/deployment-policy</code> body:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"policy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"data:add"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"interface"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"beginner"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"lock"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"hiddenDataSources"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"postgres"</span><span class="p">,</span><span class="w"> </span><span class="s2">"arcgis"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"hiddenMenus"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"processing"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"plugins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"allowed"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"acme-viewer"</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">"sideload"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"services"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"builtins"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"catalog"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"city-wms"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"City WMS"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"wms"</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"fields"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"endpoint"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://maps.example.com/wms"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="effective-policy-retrieval">Effective policy retrieval<a class="headerlink" href="#effective-policy-retrieval" title="Permanent link">&para;</a></h3>
+<p><code>GET /api/deployment-policy/effective</code> (<code>read:projects</code> scope, <code>Cache-Control: private, no-store</code>)
+resolves the signed-in user's accepted GeoLibre organization and group
+memberships, including memberships populated through OIDC group mappings or
+SCIM (never raw identity-provider claims).</p>
+<ul>
+<li>When multiple assigned groups match, the server selects one complete policy:
+  the group with the highest integer <code>priority</code>, breaking ties deterministically
+  by ascending <code>groupId</code>. Competing policies are never merged.</li>
+<li>When no assigned group matches, the endpoint returns <code>200</code> with
+  <code>{"policy": null, "assignment": null}</code>.</li>
+<li>When a group matches, the endpoint returns <code>200</code> with:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"policy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"data:add"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"assignment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"groupId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"group-uuid"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"groupName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Viewers"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"organizationId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"org-uuid"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"priority"</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"updatedAt"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-11-30T12:00:00Z"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="security-boundary">Security boundary<a class="headerlink" href="#security-boundary" title="Permanent link">&para;</a></h3>
+<p>Group deployment policies govern the client experience (UI profile, hidden data
+sources and menus, external plugin controls, capabilities, and service
+catalogs). Hiding a data-source type or removing a catalog entry does not
+authorize access to underlying services or data. Client-side plugin or layout
+restrictions do not replace project permissions and do not alter a Docker
+container's startup-configured nginx route enforcement. Organization
+administrators who configure <code>plugins.registryUrl</code>, <code>sharing.collabUrl</code>, or
+<code>sharing.embedOrigins</code> are trusted to supply safe endpoints for their group
+members; <code>plugins.registryUrl</code> can introduce external plugin code that runs in
+the client. <code>sharing.shareUrl</code> cannot be redirected to another host.</p>
 <h2 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h2>
 <p>The API is additive within version 1. Implementations must not repurpose fields
 or narrow visibility rules. New optional fields and endpoints may be added.

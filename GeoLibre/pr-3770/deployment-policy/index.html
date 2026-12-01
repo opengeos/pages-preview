@@ -2908,6 +2908,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#group-specific-deployment-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group-specific deployment policies
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#precedence-between-sources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3943,6 +3954,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#group-specific-deployment-policies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Group-specific deployment policies
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#precedence-between-sources" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4484,6 +4506,68 @@ tile server, in mainland China or elsewhere, the same way it can name any other
 data source.</p>
 <p>Like the rest of the policy this is client-side: it stops GeoLibre from
 requesting those tiles, not a modified client.</p>
+<h2 id="group-specific-deployment-policies">Group-specific deployment policies<a class="headerlink" href="#group-specific-deployment-policies" title="Permanent link">&para;</a></h2>
+<p>Organizations running a compatible projects server can assign complete
+<code>deployment.json</code> (version 1) policies to GeoLibre groups with an explicit
+integer priority (see <a href="../server-api/#group-deployment-policies">Projects and Identity API: Group deployment policies</a>).</p>
+<p>Lifecycle on both web and desktop:</p>
+<ul>
+<li><strong>Before sign-in:</strong> GeoLibre applies the normal startup <code>deployment.json</code>
+  policy.</li>
+<li><strong>After sign-in:</strong> GeoLibre requests <code>GET /api/deployment-policy/effective</code>
+  from the configured projects server. The server resolves the user's accepted
+  GeoLibre organization and group memberships (including memberships populated
+  by OIDC group mappings or SCIM) and returns the single highest-priority
+  matching group policy (never merging competing policies).</li>
+<li><strong>Dynamic application:</strong> When a valid group policy matches, it replaces the
+  active deployment policy as a complete <code>deployment.json</code> document (not merged
+  with the startup policy) across capabilities, interface profile (hidden menus,
+  items, and data-source types), external plugin controls (<code>allowed</code>, <code>blocked</code>,
+  <code>sideload</code>, <code>registryUrl</code>, <code>bundled</code>, <code>defaultActive</code>), curated service
+  catalogs, regional basemaps, branding, and endpoints. Because each group
+  policy is complete:</li>
+<li>an explicit <code>capabilities</code> list replaces the startup list (allowing a
+    signed-in group such as Analysts to receive wider capabilities than a
+    locked-down pre-sign-in policy), while omitting <code>capabilities</code> retains any
+    startup <code>deployment.json</code> capability restriction rather than resetting to
+    the default full grant;</li>
+<li>plugin controls (<code>allowed</code>, <code>blocked</code>, <code>sideload</code>) come strictly from the
+    group policy's <code>plugins</code> section, so any base plugin restriction you want
+    enforced for a group must be declared in that group's policy;</li>
+<li>two security invariants are never overridden by remote group policies:
+    <code>plugins.fileAccess</code> is always ignored (machine-wide <code>deployment.json</code>
+    only), and remote <code>sharing.shareUrl</code> overrides are ignored except for
+    <code>"off"</code> so group policies cannot redirect member credentials to another
+    host.</li>
+<li><strong>Unmatched users or older servers:</strong> When no group assignment matches
+  (<code>policy: null</code>) or the server does not implement the endpoint (<code>404</code>),
+  GeoLibre keeps the normal startup policy unchanged.</li>
+<li><strong>Sign-out and account switching:</strong> GeoLibre immediately restores the normal
+  startup policy before fetching any new identity's policy. Group-policy
+  interface profiles are kept ephemeral in memory and are never persisted to
+  <code>localStorage</code>, so no layout, catalog, plugin, or policy state leaks across
+  identities.</li>
+<li><strong>Retrieval or validation failure:</strong> If fetching or strictly validating the
+  group policy fails, GeoLibre restores the normal startup policy and displays
+  a warning notification rather than retaining a previous identity's policy.</li>
+</ul>
+<p>Group deployment policies are client-side experience controls. They do not
+authorize access to underlying data or services, do not replace project
+permissions, and do not change a container's startup-configured nginx route
+enforcement.</p>
+<blockquote>
+<p><strong>Important trust boundary and replacement rules:</strong> Because a matched group
+policy replaces the startup <code>deployment.json</code> as a complete document (rather
+than merging fields), any startup IT restrictions in <code>plugins.blocked</code>,
+<code>plugins.allowed</code>, <code>plugins.sideload: false</code>, <code>services.builtins: false</code>, or
+explicit <code>capabilities</code> are replaced unless repeated in the group policy
+(the only exceptions are <code>plugins.fileAccess</code>, which is always ignored;
+<code>sharing.shareUrl</code>, where only <code>"off"</code> is honoured; and omitted
+<code>capabilities</code>, which keeps the startup list). In addition, organization
+administrators who configure <code>plugins.registryUrl</code> or <code>plugins.sideload: true</code>
+control which third-party plugin code members' clients can fetch and execute,
+so grant organization-admin policy permissions only to trusted operators.</p>
+</blockquote>
 <h2 id="precedence-between-sources">Precedence between sources<a class="headerlink" href="#precedence-between-sources" title="Permanent link">&para;</a></h2>
 <p>The order, highest first, is:</p>
 <ol>

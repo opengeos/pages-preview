@@ -4345,6 +4345,11 @@ do not enable AI. <code>GEOLIBRE_AI_MODEL</code> overrides policy only when
 <code>GEOLIBRE_AI_URL</code> is set. Keep proxy credentials, sidecar token, trusted
 proxies, Basic Auth and CSP private; only public policy belongs in the generated
 file.</p>
+<p>Container route enforcement is configured once at container boot from the
+mounted <code>deployment.json</code> and <code>GEOLIBRE_*</code> environment variables.
+<a href="../deployment-policy/#group-specific-deployment-policies">Group-specific deployment policies</a>
+served by a projects server customize the client experience after sign-in, but
+never loosen or alter the container's startup-configured nginx route guards.</p>
 <div class="admonition warning">
 <p class="admonition-title">Container guards are not general authorization</p>
 <p>These restrictions apply only to the bundled container's nginx routes.
