@@ -7103,20 +7103,31 @@ Declare <code>runtime</code> (<code>"iframe"</code> or <code>"worker"</code>) an
 </code></pre></div>
 <ul>
 <li><code>runtime</code>: <code>"iframe"</code> (default whenever <code>permissions</code> is declared; executes
-  in a <code>&lt;iframe sandbox="allow-scripts"&gt;</code> srcdoc with <code>connect-src 'none'</code> CSP),
-  <code>"worker"</code> (Web Worker with ambient network/storage globals locked down), or
-  legacy <code>"host"</code> (cannot be combined with <code>permissions</code>). Sandboxed plugins
-  use classic <code>.js</code> entries and cannot inject host-document CSS.</li>
+  in a <code>&lt;iframe sandbox="allow-scripts"&gt;</code> srcdoc loading a <code>blob:</code> bootstrap
+  script under <code>script-src blob:; connect-src 'none'</code> CSP for strict network
+  and origin isolation), <code>"worker"</code> (Web Worker with ambient network/storage
+  globals locked down as best-effort isolation; prefer <code>"iframe"</code> for strict
+  CSP network isolation), or legacy <code>"host"</code> (cannot be combined with
+  <code>permissions</code>; legacy manifests without <code>runtime</code> or <code>permissions</code> continue
+  to run in <code>"host"</code> mode for backward compatibility). Sandboxed plugins use
+  classic <code>.js</code> entries and cannot inject host-document CSS.</li>
 <li><code>permissions.capabilities</code>: explicit allowlist of sandbox RPC capabilities:
   <code>mapRead</code>, <code>mapWrite</code>, <code>layersRead</code>, <code>layersWrite</code> (removals are scoped to
   layers created by the plugin), <code>ui</code> (declarative JSON UI trees only, no raw
-  HTML), <code>network</code> (HTTPS GET via host proxy with <code>redirect: "error"</code>, 2 MiB
-  response cap, private/local IP blocking, and <code>allowedHosts</code> enforcement), and
-  <code>storage</code> (key/value quota-bounded scoped storage).</li>
-<li><code>permissions.allowedHosts</code>: exact hostnames permitted for <code>network.fetch</code>
-  (wildcards and paths are rejected; IDN hostnames are normalized to Punycode).</li>
+  HTML; host UI surfaces subscribe via <code>subscribeSandboxedPluginUi</code> and
+  dispatch events through <code>host.dispatchUiEvent</code>), <code>network</code> (HTTPS GET via
+  host proxy with <code>redirect: "error"</code>, <code>credentials: "omit"</code>, 2 MiB response
+  cap, concurrency cap, private/local IPv4/IPv6 blocking, and <code>allowedHosts</code>
+  enforcement), and <code>storage</code> (string key/value quota-bounded scoped storage).</li>
+<li><code>permissions.allowedHosts</code>: exact public hostnames permitted for
+  <code>network.fetch</code> (wildcards, paths, and private/loopback/IPv4-mapped IPv6
+  hosts are rejected; IDN hostnames are normalized to Punycode).</li>
 <li><code>permissions.maxUiNodes</code>: maximum declarative UI nodes (including <code>select</code>
   options) accepted per <code>ui.render</code> call.</li>
+<li>Lifecycle &amp; integrity: <code>SandboxedPluginHost.waitForActivation()</code> resolves
+  with the guest's activation outcome (including top-level module load errors),
+  and <code>computePluginBundleHash</code> pins canonicalized <code>runtime</code> and <code>permissions</code>
+  so manifest permission changes invalidate existing pin approvals.</li>
 </ul>
 
 
