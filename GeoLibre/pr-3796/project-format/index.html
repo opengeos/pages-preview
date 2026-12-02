@@ -3991,6 +3991,11 @@ file contents do not change.</p>
 <td>Optional Dashboard panel chart widgets (see below); omitted when there are none</td>
 </tr>
 <tr>
+<td><code>appParameters</code></td>
+<td>array</td>
+<td>Optional project-level reactive controls (<code>number</code>, <code>select</code>, <code>boolean</code>, <code>date-range</code>, <code>aoi</code>) driving derived layers in both authoring and <code>layout=viewer</code> modes; omitted when empty</td>
+</tr>
+<tr>
 <td><code>dashboardColumns</code></td>
 <td>number</td>
 <td>Optional Dashboard widget-grid column count (1-6, default 2); omitted when default</td>
@@ -4431,7 +4436,11 @@ milliseconds:</p>
 <p>Reloadable layers also persist a top-level <code>connection</code> record, which is the
 primary source of truth for the refresh cadence and carries the durable
 synchronization status shown in the Layers panel. <code>metadata.refresh</code> is kept as
-a legacy fallback for projects saved before <code>connection</code> existed:</p>
+a legacy fallback for projects saved before <code>connection</code> existed.</p>
+<p>Reactive derived layers may also persist a <code>derivation</code> record (<code>vector-tool</code>,
+<code>sql-query</code>, or <code>model-graph</code>, with optional <code>parameterBindings</code> and
+<code>autoUpdate</code>) so upstream layer edits or <code>appParameters</code> control changes
+recompute downstream layers automatically:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"connection"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"layerId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"layer-1"</span><span class="p">,</span>
