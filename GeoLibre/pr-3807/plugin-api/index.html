@@ -3255,6 +3255,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#sandboxed-external-plugin-manifests-runtime-and-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sandboxed external plugin manifests (<code>runtime</code> and <code>permissions</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4796,6 +4807,17 @@
         
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sandboxed-external-plugin-manifests-runtime-and-permissions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sandboxed external plugin manifests (<code>runtime</code> and <code>permissions</code>)
+      </span>
+    </span>
+  </a>
   
 </li>
       
@@ -7061,6 +7083,41 @@ clears parameters only if that activation published them, preserving untouched
 inbound deep links for retries. Callbacks from an older activation cannot republish them.
 Desktop hosts accept the API but leave the address unchanged. Older hosts may
 omit it, so plugins should use optional chaining.</p>
+<h2 id="sandboxed-external-plugin-manifests-runtime-and-permissions">Sandboxed external plugin manifests (<code>runtime</code> and <code>permissions</code>)<a class="headerlink" href="#sandboxed-external-plugin-manifests-runtime-and-permissions" title="Permanent link">&para;</a></h2>
+<p>External plugins packaged as <code>.zip</code> archives or hosted manifests can run inside
+an isolated capability sandbox instead of legacy host-context <code>blob:</code> execution.
+Declare <code>runtime</code> (<code>"iframe"</code> or <code>"worker"</code>) and a <code>permissions</code> object in
+<code>plugin.json</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"community-weather"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Community Weather"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"entry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"index.js"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"runtime"</span><span class="p">:</span><span class="w"> </span><span class="s2">"iframe"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"permissions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"capabilities"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mapRead"</span><span class="p">,</span><span class="w"> </span><span class="s2">"layersWrite"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ui"</span><span class="p">,</span><span class="w"> </span><span class="s2">"network"</span><span class="p">,</span><span class="w"> </span><span class="s2">"storage"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"allowedHosts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"api.open-meteo.com"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"maxUiNodes"</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>runtime</code>: <code>"iframe"</code> (default whenever <code>permissions</code> is declared; executes
+  in a <code>&lt;iframe sandbox="allow-scripts"&gt;</code> srcdoc with <code>connect-src 'none'</code> CSP),
+  <code>"worker"</code> (Web Worker with ambient network/storage globals locked down), or
+  legacy <code>"host"</code> (cannot be combined with <code>permissions</code>). Sandboxed plugins
+  use classic <code>.js</code> entries and cannot inject host-document CSS.</li>
+<li><code>permissions.capabilities</code>: explicit allowlist of sandbox RPC capabilities:
+  <code>mapRead</code>, <code>mapWrite</code>, <code>layersRead</code>, <code>layersWrite</code> (removals are scoped to
+  layers created by the plugin), <code>ui</code> (declarative JSON UI trees only, no raw
+  HTML), <code>network</code> (HTTPS GET via host proxy with <code>redirect: "error"</code>, 2 MiB
+  response cap, private/local IP blocking, and <code>allowedHosts</code> enforcement), and
+  <code>storage</code> (key/value quota-bounded scoped storage).</li>
+<li><code>permissions.allowedHosts</code>: exact hostnames permitted for <code>network.fetch</code>
+  (wildcards and paths are rejected; IDN hostnames are normalized to Punycode).</li>
+<li><code>permissions.maxUiNodes</code>: maximum declarative UI nodes (including <code>select</code>
+  options) accepted per <code>ui.render</code> call.</li>
+</ul>
 
 
 
