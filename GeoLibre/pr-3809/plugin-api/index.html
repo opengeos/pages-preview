@@ -6124,7 +6124,7 @@ its own bundle and read them back as raw bytes:</p>
 <div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nx">GeoLibreIcebergLayerOptions</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">name?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// Layers panel name (default: the table name derived from the URL)</span>
 <span class="w">  </span><span class="nx">rowLimit?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="c1">// maximum rows read (default 5,000, clamped by the host)</span>
-<span class="w">  </span><span class="nx">zoomTo?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w"> </span><span class="c1">// fly to the layer once it loads (default true)</span>
+<span class="w">  </span><span class="nx">zoomTo?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w"> </span><span class="c1">// fly to the layer once it loads (default: the project's zoom-to-new-layers preference)</span>
 <span class="w">  </span><span class="nx">signal?</span><span class="o">:</span><span class="w"> </span><span class="kt">AbortSignal</span><span class="p">;</span><span class="w"> </span><span class="c1">// abandon the load; no layer is added once it aborts</span>
 <span class="p">}</span>
 
