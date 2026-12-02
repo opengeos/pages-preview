@@ -4676,6 +4676,11 @@ up to five minutes by default (<code>timeout_seconds</code> changes that); when 
 runs out the app aborts the call's signal, so a tool that honors it stops too.
 Like every <code>live_*</code> tool, these work only while "Allow AI agents to drive the
 map" is on (or the Notebook relay is running).</p>
+<p>That consent is broader than the in-app Assistant's: there the user's own
+prompt starts each activation, while a Live MCP client may turn on any visible
+installed plugin and call its tools with any input, including tools that reach
+the network or use the plugin's stored credentials. Leave the setting off when
+no agent you trust is connected.</p>
 <h3 id="export">Export<a class="headerlink" href="#export" title="Permanent link">&para;</a></h3>
 <p><code>export_html</code> writes a standalone page that embeds the hosted GeoLibre viewer
 and injects the project into it, so the recipient needs no install. Credentials
