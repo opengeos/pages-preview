@@ -4667,7 +4667,9 @@ menu. <code>live_call_plugin_tool</code> waits up to two minutes for a result. C
 the call, or a relay timeout, asks the app to stop the tool through its
 cancel signal. This is best effort: the request is abandoned if the relay
 does not deliver it within three seconds, and a plugin that ignores the
-signal keeps running until it finishes.</p>
+signal keeps running until it finishes. The arguments reach the plugin as
+the agent sent them: like the in-app Assistant, the host does not check them
+against the tool's <code>inputSchema</code>, so a plugin validates its own input.</p>
 <h3 id="export">Export<a class="headerlink" href="#export" title="Permanent link">&para;</a></h3>
 <p><code>export_html</code> writes a standalone page that embeds the hosted GeoLibre viewer
 and injects the project into it, so the recipient needs no install. Credentials
