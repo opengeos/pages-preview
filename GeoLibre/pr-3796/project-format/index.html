@@ -4438,9 +4438,11 @@ primary source of truth for the refresh cadence and carries the durable
 synchronization status shown in the Layers panel. <code>metadata.refresh</code> is kept as
 a legacy fallback for projects saved before <code>connection</code> existed.</p>
 <p>Reactive derived layers may also persist a <code>derivation</code> record (<code>vector-tool</code>,
-<code>sql-query</code>, or <code>model-graph</code>, with optional <code>parameterBindings</code> and
-<code>autoUpdate</code>) so upstream layer edits or <code>appParameters</code> control changes
-recompute downstream layers automatically:</p>
+<code>sql-query</code>, or <code>model-graph</code>, with optional <code>autoUpdate</code>). <code>vector-tool</code> and
+<code>model-graph</code> derivations use <code>parameterBindings</code> to bind tool inputs to
+<code>appParameters</code> controls, while <code>sql-query</code> derivations interpolate <code>{{id}}</code>
+placeholders directly in <code>sql</code> (with optional <code>parameterIds</code> for dependency
+tracking):</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"connection"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"layerId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"layer-1"</span><span class="p">,</span>
