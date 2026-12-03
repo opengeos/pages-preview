@@ -6227,7 +6227,8 @@ its own bundle and read them back as raw bytes:</p>
 <span class="c1">// { time: Date, start: Date, end: Date, playing: boolean, granularity: "hour" | "day" | ... }</span>
 
 <span class="c1">// Follow it. Called once per change (marker, range, granularity or play state),</span>
-<span class="c1">// including every playback step. Does not fire for the current state, so read it first.</span>
+<span class="c1">// including every playback step; dock edits that leave those values alone do not</span>
+<span class="c1">// fire it. Does not fire for the current state, so read it first.</span>
 <span class="kd">const</span><span class="w"> </span><span class="nx">unsubscribe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">onTimelineChange</span><span class="o">?</span><span class="p">.((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">render</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">time</span><span class="p">));</span>
 
 <span class="c1">// Move it. Clamped to the range and snapped to the nearest step; returns false</span>
