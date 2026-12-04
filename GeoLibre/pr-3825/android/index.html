@@ -2632,6 +2632,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#publishing-to-f-droid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Publishing to F-Droid
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#known-limitations-follow-ups" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3790,6 +3801,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#publishing-to-f-droid" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Publishing to F-Droid
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#known-limitations-follow-ups" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3907,8 +3929,10 @@ rustup<span class="w"> </span>target<span class="w"> </span>add<span class="w"> 
 your shell profile so every session has them.</p>
 <p>The build uses API <strong>36</strong> (Android 16). After generating the Android project,
 <code>scripts/pin-android-sdk.mjs</code> sets <code>compileSdk</code> and <code>targetSdk</code> to match the
-installed platform. This keeps local and CI builds consistent when Tauri's
-template defaults change.</p>
+installed platform and disables AGP's encrypted <code>dependenciesInfo</code> signing
+block (<code>includeInApk = false</code>, <code>includeInBundle = false</code>) required for F-Droid
+and reproducible APK verification. This keeps local and CI builds consistent
+when Tauri's template defaults change.</p>
 <h3 id="16-kb-page-sizes">16 KB page sizes<a class="headerlink" href="#16-kb-page-sizes" title="Permanent link">&para;</a></h3>
 <p>Google Play rejects apps targeting Android 15+ whose native libraries are not
 aligned for 16 KB memory pages, and such libraries fail to load on 16 KB
@@ -4091,6 +4115,24 @@ is one-time Play Console onboarding.</p>
 are still inert on Android. A user tapping one and getting nothing is a one-star
 review, so gate them on mobile the way the sidecar tools already are via
 <code>isMobile()</code>.</p>
+<h2 id="publishing-to-f-droid">Publishing to F-Droid<a class="headerlink" href="#publishing-to-f-droid" title="Permanent link">&para;</a></h2>
+<p>GeoLibre's Android build contains no Google Play Services dependencies and no
+encrypted Google Play <code>DependencyInfoBlock</code>:</p>
+<ul>
+<li>The vendored <code>tauri-plugin-geolocation</code> uses Android's standard AOSP
+  <code>LocationManager</code> and <code>LocationManagerCompat</code> APIs instead of
+  <code>com.google.android.gms:play-services-location</code>, so GPS, GNSS satellite
+  counts, and Field Collection work on de-Googled devices (GrapheneOS,
+  LineageOS without microG, CalyxOS) as well as standard Android devices.</li>
+<li><code>scripts/pin-android-sdk.mjs</code> disables <code>dependenciesInfo</code> in the generated
+  Gradle config, and <code>.github/workflows/android.yml</code> verifies every signed
+  release APK with <code>scripts/verify-android-apk-foss.mjs</code>.</li>
+<li>App listing metadata, the 512x512 icon, and release changelogs live in
+  <code>fastlane/metadata/android/en-US/</code>.</li>
+<li>The reference <code>fdroiddata</code> recipe (<code>packaging/fdroid/org.geolibre.app.yml</code>)
+  and one-time submission instructions live in
+  <a href="https://github.com/opengeos/GeoLibre/blob/main/packaging/fdroid/README.md"><code>packaging/fdroid/README.md</code></a>.</li>
+</ul>
 <h2 id="known-limitations-follow-ups">Known limitations / follow-ups<a class="headerlink" href="#known-limitations-follow-ups" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Data-file pickers import Android documents into durable app storage, retaining

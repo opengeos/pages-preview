@@ -3926,6 +3926,11 @@ file contents do not change.</p>
 <td>Optional custom colour for the Blank background; <code>null</code> uses the theme default</td>
 </tr>
 <tr>
+<td><code>basemapLabelLanguage</code></td>
+<td>string</td>
+<td>Optional language of the basemap's place labels: <code>"style"</code> keeps the style's labels, or a BCP-47 tag such as <code>"it"</code>; omitted when it follows the interface language (<code>"auto"</code>)</td>
+</tr>
+<tr>
 <td><code>layers</code></td>
 <td>array</td>
 <td>Layer definitions (see below)</td>
@@ -4052,6 +4057,10 @@ file contents do not change.</p>
 </tr>
 </tbody>
 </table>
+<p><code>basemapLabelLanguage</code> applies to vector basemaps drawn by MapLibre. Symbol
+layers whose label reads an OpenStreetMap name field (<code>name</code>, <code>name_en</code>,
+<code>name:latin</code>…) show the name in the chosen language (<code>name:&lt;lang&gt;</code> or
+<code>name_&lt;lang&gt;</code>) where the feature has one, and keep the style's label otherwise.</p>
 <p>Native offline basemaps can use <code>geolibre://offline-basemap/pkg-&lt;id&gt;/&lt;flavor&gt;</code>
 instead of a remote style URL. The native package catalog restores these
 addresses before rendering the project. They identify a package on this device;
