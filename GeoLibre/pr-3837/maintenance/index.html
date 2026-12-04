@@ -3355,6 +3355,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#pmtiles-packagesmappackagejson-cache-and-header-internals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pmtiles</code> (<code>packages/map/package.json</code>) — cache and header internals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#maplibre-gl" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4215,6 +4226,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#pmtiles-packagesmappackagejson-cache-and-header-internals" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>pmtiles</code> (<code>packages/map/package.json</code>) — cache and header internals
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#maplibre-gl" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4945,6 +4967,18 @@ If a bump renames or reshapes that map, the pad stops working and those files
 fail again with "Unsupported data format/bitsPerSample";
 <code>readRasterData</code> warns when the map is missing, and
 <code>tests/upstream-contracts.test.ts</code> checks the map and key on a real image.</p>
+<h3 id="pmtiles-packagesmappackagejson-cache-and-header-internals"><code>pmtiles</code> (<code>packages/map/package.json</code>) — cache and header internals<a class="headerlink" href="#pmtiles-packagesmappackagejson-cache-and-header-internals" title="Permanent link">&para;</a></h3>
+<p><code>remotePMTilesArchive</code> (<code>packages/map/src/pmtiles-layer.ts</code>) reads a remote
+archive through <code>RemoteSource</code>, which calls <code>FetchSource.setHeaders</code> before each
+read so plugin request headers reach it, and through <code>RetryingCache</code>, a
+<code>SharedPromiseCache</code> subclass that empties the cache's <code>cache</code> and
+<code>invalidations</code> maps when a read fails, because the library keeps a failed read
+for good. If a bump stops sending <code>customHeaders</code> or keeps reads somewhere else,
+plugin headers or the retry stop working with no build error. The "plugin app
+API PMTiles archives" suite in <code>tests/app-api.test.ts</code> drives the real package for
+both. It cannot show that <code>getBytes</code> still copies <code>customHeaders</code> before its
+first <code>await</code>, which keeps each read in flight on its own headers; read the
+method after a bump.</p>
 <h3 id="maplibre-gl"><code>maplibre-gl</code><a class="headerlink" href="#maplibre-gl" title="Permanent link">&para;</a></h3>
 <p>MapLibre is pinned to an exact version (6.20.0, style spec 26.11.0, both also
 in the root <code>overrides</code>). Dependabot does not move the overrides, so a bump PR
