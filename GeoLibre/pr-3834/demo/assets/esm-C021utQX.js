@@ -1,1 +1,0 @@
-import{i as s}from"./esm-jeGcIS31.js";import{l as i,n as l,s as a}from"./esm-Bkh1g64L.js";function u(r,o={}){const e=[];if(l(r,t=>{e.push(t.coordinates)}),e.length<2)throw new Error("Must have at least 2 geometries");const n=s(e[0],...e.slice(1));return n.length===0?null:n.length===1?i(n[0],o.properties):a(n,o.properties)}var g=u;export{g as t};
