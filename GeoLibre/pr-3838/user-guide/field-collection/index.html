@@ -3875,13 +3875,14 @@ or upload step: captures live in the project until you save or export it.</p>
   permission the first time. If permission is refused the dialog says so; allow
   location for the site (browser) or app (system settings) and press
   <strong>Start GPS</strong> again.</li>
-<li><strong>NMEA receiver (serial or Bluetooth)</strong> reads an external GPS/GNSS receiver.
-  Choose a <strong>Baud rate</strong> (4800, 9600, 19200, 38400, 57600, or 115200; 9600 by
-  default, and remembered), then <strong>Connect serial</strong> or <strong>Connect Bluetooth</strong>.
-  Once connected the dialog shows the device and a running count such as
-  <code>1,204 sentences · 300 fixes</code> with the current fix quality (for example
-  <strong>RTK fixed</strong>, <strong>RTK float</strong>, <strong>Differential GPS</strong>). <strong>Disconnect</strong> releases
-  the receiver.</li>
+<li><strong>NMEA receiver (serial, Bluetooth, or TCP)</strong> reads an external GPS/GNSS
+  receiver. In a Chromium browser, choose a <strong>Baud rate</strong> (4800, 9600, 19200,
+  38400, 57600, or 115200; 9600 by default, and remembered), then <strong>Connect
+  serial</strong> or <strong>Connect Bluetooth</strong>. In the desktop and mobile apps, connect
+  natively over Bluetooth or TCP (see below). Once connected the dialog shows
+  the device and a running count such as <code>1,204 sentences · 300 fixes</code> with the
+  current fix quality (for example <strong>RTK fixed</strong>, <strong>RTK float</strong>, <strong>Differential
+  GPS</strong>). <strong>Disconnect</strong> releases the receiver.</li>
 </ul>
 <p>GeoLibre parses the GGA, RMC, VTG, GSA, and GST sentences from any talker (GP,
 GN, GL, …). Accuracy comes from GST when the receiver sends it; otherwise it is
@@ -3895,14 +3896,31 @@ settings and connect them as a serial port. <strong>Connect Bluetooth</strong> i
 Bluetooth Low Energy receivers only.</p>
 </div>
 <div class="admonition note">
-<p class="admonition-title">Bluetooth receivers in the Android app</p>
-<p>The Android app's WebView has neither API, so it reads the receiver
-natively instead. Pair the receiver in Android's Bluetooth settings, then
-pick it from <strong>Paired receiver</strong> and press <strong>Connect receiver</strong>. Android
-asks for the <em>Nearby devices</em> permission the first time. The app talks to
-the receiver over classic Bluetooth (Serial Port Profile), which is what
-most survey GNSS receivers use; Bluetooth Low Energy-only devices are
-listed but cannot be connected.</p>
+<p class="admonition-title">Bluetooth receivers in the Android and desktop apps</p>
+<p>The packaged apps' WebViews do not expose Web Serial or Web Bluetooth, so
+they read Bluetooth receivers natively instead:</p>
+<ul>
+<li><strong>Android</strong>: pick a receiver paired in Android's Bluetooth settings from
+  <strong>Paired receiver</strong> (classic Serial Port Profile or paired BLE) and press
+  <strong>Connect receiver</strong>, or press <strong>Scan for BLE receivers</strong> to discover
+  nearby Bluetooth Low Energy receivers advertising Nordic UART, u-blox SPS,
+  or HM-10 serial services. Android asks for <em>Nearby devices</em> permission on
+  Android 12+ (or <em>Location</em> on Android 11 and older) the first time. SPP
+  receivers and BLE receivers with a writable characteristic accept NTRIP
+  RTK corrections.</li>
+<li><strong>Desktop</strong> (Windows, Linux, and Developer ID macOS): press <strong>Scan for BLE
+  receivers</strong> to discover and connect to nearby BLE NMEA receivers natively.</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">TCP (network) and gpsd receivers</p>
+<p>In the desktop, Android, and iOS apps, <strong>TCP (network)</strong> connects directly
+to a local or LAN TCP NMEA stream: for example a receiver relay app on
+<code>127.0.0.1</code> so multiple apps can share one Bluetooth receiver, <code>gpsd</code> (tick
+<strong>gpsd protocol (?WATCH)</strong>, default port <code>2947</code>), RTKLIB <code>str2str</code> or
+RTKNAVI, or a network GNSS receiver. The host, port, and gpsd toggle are
+remembered between sessions. Browsers cannot open raw TCP sockets, so this
+option is only available in the packaged apps.</p>
 </div>
 <h3 id="rtk-corrections-ntrip">RTK corrections (NTRIP)<a class="headerlink" href="#rtk-corrections-ntrip" title="Permanent link">&para;</a></h3>
 <p>In the Android app, once a Bluetooth receiver is connected, the dialog shows
