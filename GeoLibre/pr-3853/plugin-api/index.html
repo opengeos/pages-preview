@@ -2813,6 +2813,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#pmtiles-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PMTiles layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#authenticated-tile-requests" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4407,6 +4418,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#pmtiles-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        PMTiles layers
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#authenticated-tile-requests" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5111,6 +5133,11 @@
 <span class="w">    </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="kt">GeoLibreVectorTileLayerOptions</span>
 <span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">addPMTilesLayer</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">options?</span><span class="o">:</span><span class="w"> </span><span class="kt">GeoLibrePMTilesLayerOptions</span>
+<span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">setLayerRequestHeaders</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="nx">layerId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span>
@@ -6043,8 +6070,31 @@ nothing (see <a href="#supporting-the-mapbox-renderer">Supporting the Mapbox ren
 <span class="p">});</span>
 </code></pre></div>
 <p>The URL must be absolute HTTP(S), and a template needs all three of <code>{z}</code>, <code>{x}</code> and <code>{y}</code>, written in lowercase (a URL with none is read as TileJSON). Other placeholders such as <code>{s}</code> or <code>{-y}</code> aren't recognized; for a TMS tileset, serve or rewrite an XYZ template. It throws when that isn't so, <code>name</code> is blank or not a string, <code>sourceLayers</code> is missing, empty or holds a blank name, <code>bounds</code> is not four numbers, the zoom range is out of bounds or inverted, or <code>opacity</code> is outside 0–1. The layer's <code>metadata.sourceKind</code> is <code>"plugin-vector-tiles"</code>; metadata keys GeoLibre uses to decide how a layer is drawn (<code>sourceKind</code>, <code>customLayerType</code>, <code>nativeLayerIds</code>, <code>sourceIds</code>, <code>sourceId</code>, <code>externalNativeLayer</code>, <code>externalDeckLayer</code>, <code>controlOwnsPaint</code>, <code>nativeFillExtrusion</code>) are dropped from <code>options.metadata</code>. With a TileJSON URL, MapLibre reads the zoom range from the TileJSON, so <code>minzoom</code> and <code>maxzoom</code> throw there; <code>bounds</code> is still kept as the extent <strong>Zoom to layer</strong> uses. <code>bounds</code> must lie within ±180° and ±90° with <code>west</code> ≤ <code>east</code> and <code>south</code> ≤ <code>north</code> (an extent can't cross the antimeridian). Tiles are drawn on MapLibre, Mapbox and the ArcGIS renderer, and draped on the Cesium globe, like other vector tile layers.</p>
+<h3 id="pmtiles-layers">PMTiles layers<a class="headerlink" href="#pmtiles-layers" title="Permanent link">&para;</a></h3>
+<p><code>addPMTilesLayer</code> adds a layer that draws a remote <a href="https://docs.protomaps.com/pmtiles/">PMTiles</a> archive, vector or raster, read with HTTP range requests. It resolves with the layer's id once it has read the archive's header and metadata. The layer is the kind <strong>Add Data → PMTiles</strong> adds: it appears in the Layers panel, takes the Style panel's controls, and persists with the project, and it is drawn on MapLibre, the Cesium globe and the ArcGIS renderer. GeoLibre reads the tile type, zoom range and extent from the archive, so a plugin passes only the URL. Add Data splits a vector archive into one layer per source layer; <code>addPMTilesLayer</code> adds one layer that draws every source layer it names, so the plugin has one id to style, hide or remove.</p>
+<div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nx">GeoLibrePMTilesLayerOptions</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">sourceLayers?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span><span class="w"> </span><span class="c1">// vector only; default: every layer in the archive's metadata</span>
+<span class="w">  </span><span class="nx">visible?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w"> </span><span class="c1">// default true</span>
+<span class="w">  </span><span class="nx">opacity?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="c1">// default 1</span>
+<span class="w">  </span><span class="nx">style?</span><span class="o">:</span><span class="w"> </span><span class="kt">Partial</span><span class="o">&lt;</span><span class="nx">LayerStyle</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="c1">// merged over the default style</span>
+<span class="w">  </span><span class="nx">beforeLayerId?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// insert beneath this layer</span>
+<span class="w">  </span><span class="nx">metadata?</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">unknown</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="c1">// provenance merged into layer.metadata</span>
+<span class="w">  </span><span class="nx">headers?</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="c1">// sent with the archive's range requests; see below</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">layerId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">addPMTilesLayer</span><span class="o">?</span><span class="p">.(</span>
+<span class="w">  </span><span class="s2">"Project boundary"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"https://tiles.example.org/boundaries/site-42.pmtiles"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">sourceLayers</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"boundary"</span><span class="p">],</span><span class="w"> </span><span class="nx">style</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fillColor</span><span class="o">:</span><span class="w"> </span><span class="s2">"#0f766e"</span><span class="p">,</span><span class="w"> </span><span class="nx">fillOpacity</span><span class="o">:</span><span class="w"> </span><span class="kt">0.2</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">layerId</span><span class="p">)</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">fitLayer</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">);</span>
+</code></pre></div>
+<p>A relative URL, such as <code>tiles/site-42.pmtiles</code> for an archive on the app's own host, resolves against the page. The resolved URL must use HTTP(S), and GeoLibre accepts and strips a leading <code>pmtiles://</code> prefix. Use an absolute URL for remote archives in the desktop app. The project saves the absolute URL, including its query string. GeoLibre rejects URLs containing a username or password. Keep tokens and signatures out of the URL. Use HTTPS and pass HTTP credentials in <code>options.headers</code>, which GeoLibre holds in memory for the session. GeoLibre rejects nonempty <code>options.headers</code> for archives it signs for S3.</p>
+<p>For vector archives, <code>sourceLayers</code> defaults to all <code>vector_layers</code> in the archive metadata. Explicit names must match those metadata entries exactly, including spaces. If the metadata lists no source layers, supply the names explicitly. Omitting them in that case rejects the call. Omit <code>sourceLayers</code> for raster archives. If two names generate the same style-layer ID, such as <code>a/b</code> and <code>a_2Fb</code>, add them in separate calls.</p>
+<p>GeoLibre merges <code>style</code> over its defaults after discarding unknown fields and incorrectly typed values. Out-of-range fill opacity and negative circle radii use the defaults. The outline takes <code>fillColor</code> unless <code>strokeColor</code> is set. Use this option to style the layer as it is added. <code>importLayerStyle</code> supports other layer formats.</p>
+<p>The call also rejects a blank or non-string <code>name</code>, an unreadable archive, invalid options, or a project switch while it reads the archive. The layer's <code>metadata.sourceKind</code> is <code>"pmtiles-url"</code>. GeoLibre removes the same render-routing keys as <code>addVectorTileLayer</code>, plus <code>controlArchiveId</code>, from <code>options.metadata</code>. The ArcGIS renderer supports MVT vector archives. An MLT archive can be added to the project for use in a renderer that supports it.</p>
 <h3 id="authenticated-tile-requests">Authenticated tile requests<a class="headerlink" href="#authenticated-tile-requests" title="Permanent link">&para;</a></h3>
-<p>A tile service that needs the signed-in user (an <code>Authorization</code> header, an API key header) can't take credentials in the tile URL without leaking them into the saved project. Pass <code>headers</code> to <code>addVectorTileLayer</code>, or call <code>setLayerRequestHeaders</code> for any tile layer (from <code>addVectorTileLayer</code>, <code>addTileLayer</code>, <code>addWmtsLayer</code> or Add Data), and GeoLibre adds them to the requests whose URL starts with the layer's tile template up to its first <code>{</code>, or with its TileJSON URL. A PMTiles layer's headers go with every range request for its archive URL.</p>
+<p>A tile service that needs the signed-in user (an <code>Authorization</code> header, an API key header) can't take credentials in the tile URL without leaking them into the saved project. Pass <code>headers</code> to <code>addVectorTileLayer</code> or <code>addPMTilesLayer</code>, or call <code>setLayerRequestHeaders</code> for any tile layer (from <code>addVectorTileLayer</code>, <code>addPMTilesLayer</code>, <code>addTileLayer</code>, <code>addWmtsLayer</code> or Add Data), and GeoLibre adds them to the requests whose URL starts with the layer's tile template up to its first <code>{</code>, or with its TileJSON URL. MapLibre, Cesium and ArcGIS send the headers with PMTiles range requests through GeoLibre's shared reader. Archives that GeoLibre signs for S3 use their signed URLs. When layers share an archive URL, the most recently set layer headers apply to its shared range requests.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">layerId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">addVectorTileLayer</span><span class="o">?</span><span class="p">.(</span><span class="s2">"Sites"</span><span class="p">,</span><span class="w"> </span><span class="nx">tilesUrl</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">sourceLayers</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"sites"</span><span class="p">],</span>
 <span class="w">  </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">accessToken</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">},</span>
