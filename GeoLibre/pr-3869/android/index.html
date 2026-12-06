@@ -4098,8 +4098,10 @@ is one-time Play Console onboarding.</p>
    up, since losing it requires a Play support reset.</li>
 <li><strong>Upload the AAB</strong> from the <code>geolibre-android-play-aab</code> CI artifact, or from
    the release's <code>geolibre-android.aab</code> asset once that artifact has expired. The
-   <code>versionCode</code> is derived from the version in <code>tauri.conf.json</code> and must
-   increase on every upload.</li>
+   <code>versionCode</code> is <code>bundle.android.versionCode</code> in <code>tauri.android.conf.json</code>,
+   kept equal to <code>major * 1_000_000 + minor * 1_000 + patch</code> of the version in
+   <code>tauri.conf.json</code> (a test fails if they disagree), so bump both together. It
+   must increase on every upload.</li>
 <li><strong>Store listing assets:</strong> 512×512 icon, a <strong>1024×500 feature graphic</strong>, and
    at least two phone screenshots. Add 7-inch and 10-inch tablet screenshots
    too — Play down-ranks apps without them, and a GIS workspace is genuinely
