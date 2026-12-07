@@ -1,1 +1,0 @@
-import{t as o}from"./preload-helper-CpbbYwza.js";var r;(function(e){e.load=function(){return o(()=>import("./webdggrid-DifeWt44.js").then(t=>t.Webdggrid.load()),[],import.meta.url)}})(r||(r={}));export{r as Webdggrid};
