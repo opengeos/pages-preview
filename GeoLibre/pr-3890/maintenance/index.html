@@ -6638,8 +6638,10 @@ output when a build actually runs. Rebuild, or delete the stale directory.</p>
   and a person have. Over the <code>?embed=1</code> bridge it sends <code>getView</code>, <code>flyTo</code>,
   <code>listLayers</code>, <code>addTileLayer</code>, <code>addCogLayer</code>, <code>setStyle</code> and
   <code>getDrawnFeatures</code>, plus <code>geolibre:request-state</code> and <code>geolibre:load-project</code>
-  to set <code>preferences.map.geoEditor</code>; <code>tests/digitize-skill.test.ts</code> fails when
-  one of those commands stops being a scripting handler. Everything else is a
+  to set <code>preferences.map.geoEditor</code>, and it finds the Sketches layer by
+  <code>metadata.sourceKind</code>; <code>tests/digitize-skill.test.ts</code> fails when one of those
+  commands stops being a scripting handler or <code>SKETCHES_SOURCE_KIND</code> changes.
+  Everything else is a
   click on DOM that <code>maplibre-gl-geo-editor</code> renders, which no test can see:
   <code>.geo-editor-tool-button[data-mode]</code> with modes <code>polygon</code>, <code>line</code>, <code>marker</code>,
   <code>select</code> and <code>delete</code>, the <code>--active</code> modifier, the "Clear selection" button
