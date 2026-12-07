@@ -2640,6 +2640,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Publishing to F-Droid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-hosted-f-droid-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Self-hosted F-Droid repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3809,6 +3826,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Publishing to F-Droid">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#self-hosted-f-droid-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Self-hosted F-Droid repository
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3863,8 +3897,11 @@ demand (same as the desktop build).</p>
 <a href="https://play.google.com/store/apps/details?id=org.geolibre.app">Google Play</a>.
 The Play build is signed and updates automatically:</p>
 <p><a class="md-button md-button--primary" href="https://play.google.com/store/apps/details?id=org.geolibre.app">Get GeoLibre on Google Play</a></p>
-<p>Prefer to sideload? Every <a href="https://github.com/opengeos/GeoLibre/releases">release</a>
-attaches signed, per-ABI APKs — see <a href="../downloads/#android-installation">Downloads</a>.
+<p>Prefer F-Droid or to sideload? GeoLibre's own
+<a href="../downloads/#f-droid-repository-no-google-account-needed">F-Droid repository</a>
+serves the signed release APKs with automatic updates, and every
+<a href="https://github.com/opengeos/GeoLibre/releases">release</a> attaches the same
+per-ABI APKs — see <a href="../downloads/#android-installation">Downloads</a>.
 The rest of this page is for developers building the app themselves.</p>
 <h2 id="what-works-on-android-vs-desktop">What works on Android vs desktop<a class="headerlink" href="#what-works-on-android-vs-desktop" title="Permanent link">&para;</a></h2>
 <p>The Android build ships the full map workspace, Add Data, the Whitebox
@@ -4135,6 +4172,31 @@ encrypted Google Play <code>DependencyInfoBlock</code>:</p>
   and one-time submission instructions live in
   <a href="https://github.com/opengeos/GeoLibre/blob/main/packaging/fdroid/README.md"><code>packaging/fdroid/README.md</code></a>.</li>
 </ul>
+<h3 id="self-hosted-f-droid-repository">Self-hosted F-Droid repository<a class="headerlink" href="#self-hosted-f-droid-repository" title="Permanent link">&para;</a></h3>
+<p>Until the app is in F-Droid's main repository, the website workflow
+(<code>.github/workflows/pages.yml</code>) publishes GeoLibre's own F-Droid repository at
+<code>https://geolibre.app/fdroid/repo</code>. On every deploy, and right after the
+Android release build finishes, it downloads the <code>arm64</code> and <code>arm</code> APKs of the
+newest release that has them and runs <code>scripts/build-fdroid-repo.sh</code>, which
+signs the repository index with <code>fdroid update</code>. App metadata comes from
+<code>packaging/fdroid-repo/</code> and <code>fastlane/metadata/android/</code>.</p>
+<p>The index signing key is separate from the APK signing key. It lives in the
+<code>FDROID_REPO_KEYSTORE</code> (base64 PKCS#12, alias <code>geolibre-fdroid-repo</code>) and
+<code>FDROID_REPO_KEYSTORE_PASSWORD</code> repository secrets. Clients pin its
+fingerprint when they add the repository, so keep a backup: a new key means
+every user has to remove and re-add the repository. Without the secrets (forks,
+pull requests) the step is skipped and the rest of the site still deploys.</p>
+<p>With the secrets set, the step fails instead of skipping when the GitHub API
+errors or none of the last 10 non-draft, non-prerelease releases carries both
+the <code>arm64</code> and <code>arm</code> APKs. That keeps the previous deploy, and its
+<code>/fdroid/repo</code>, live rather than publishing a site without the repository, but
+it also blocks website deploys until the cause clears: after an API error,
+rerun the workflow once GitHub recovers; for missing APKs, one of those 10
+releases (usually a new one) must have both, and the workflow must run again.
+Releases get APKs only when the Android workflow has the release keystore. A
+lapse in the APK signing secrets therefore first leaves the repository on the
+newest release that still has APKs, and fails website builds only once none of
+the last 10 releases does.</p>
 <h2 id="known-limitations-follow-ups">Known limitations / follow-ups<a class="headerlink" href="#known-limitations-follow-ups" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Data-file pickers import Android documents into durable app storage, retaining

@@ -728,6 +728,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#f-droid-repository-no-google-account-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F-Droid repository (no Google account needed)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sideload-an-apk" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4095,6 +4106,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#f-droid-repository-no-google-account-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        F-Droid repository (no Google account needed)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#sideload-an-apk" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4425,6 +4447,20 @@ blocks that changed rather than the whole image:</p>
 a native Android app, built from the same codebase as the desktop and web builds.
 The Play build is signed and updates automatically:</p>
 <p><a class="md-button md-button--primary" href="https://play.google.com/store/apps/details?id=org.geolibre.app">Get GeoLibre on Google Play</a></p>
+<h3 id="f-droid-repository-no-google-account-needed">F-Droid repository (no Google account needed)<a class="headerlink" href="#f-droid-repository-no-google-account-needed" title="Permanent link">&para;</a></h3>
+<p>GeoLibre runs its own <a href="https://f-droid.org/">F-Droid</a> repository. It serves
+the signed ARM APKs of the newest published release that has them (usually the
+latest release, once its Android build finishes), the same files attached to
+that GitHub release, and F-Droid (or a compatible client such as Neo Store or
+Droid-ify) installs updates as they are released.
+To add it, open this link on the phone, or in the client go to
+<strong>Settings → Repositories → +</strong> and enter the address:</p>
+<div class="highlight"><pre><span></span><code>https://geolibre.app/fdroid/repo?fingerprint=9ADE2C1F404A7FD046D9E11DFD5A9642C69703CC61B802990C6040737BAA4BFA
+</code></pre></div>
+<p><a class="md-button" href="https://geolibre.app/fdroid/repo?fingerprint=9ADE2C1F404A7FD046D9E11DFD5A9642C69703CC61B802990C6040737BAA4BFA">Add the GeoLibre repository</a></p>
+<p>The fingerprint lets the client confirm the repository is GeoLibre's. The
+repository offers 64-bit (<code>arm64-v8a</code>) and 32-bit (<code>armeabi-v7a</code>) ARM builds;
+for x86 devices, sideload an APK instead.</p>
 <h3 id="sideload-an-apk">Sideload an APK<a class="headerlink" href="#sideload-an-apk" title="Permanent link">&para;</a></h3>
 <p>Each <a href="https://github.com/opengeos/GeoLibre/releases">release</a> also attaches
 signed, per-ABI APKs. Download the one matching your device
@@ -4435,9 +4471,11 @@ from unknown sources, and tap it — or install it over ADB:</p>
 <p>Sideloaded builds do not update themselves, so download a newer APK to upgrade.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The Play build and the sideloaded APKs are signed with different keys, so
-Android will not upgrade one into the other. Uninstall the existing copy
-(<code>adb uninstall org.geolibre.app</code>) before switching between them.</p>
+<p>The Play build is signed with a different key from the sideloaded APKs and
+the F-Droid repository, so Android will not upgrade one into the other.
+Uninstall the existing copy (<code>adb uninstall org.geolibre.app</code>) before
+switching to or from the Play build. The F-Droid repository and the
+sideloaded APKs share a key, so either upgrades the other.</p>
 </div>
 <p>Tools that need a local desktop process — the Raster, Conversion, and AI
 Segmentation toolboxes, and the SQL Server data source — are hidden on Android.
