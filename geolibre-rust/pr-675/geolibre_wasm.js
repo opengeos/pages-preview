@@ -1398,7 +1398,9 @@ export class PmtilesExtractor {
     }
     /**
      * Coalesce tile-data requests whose byte gap is at most this (default
-     * 65,536). Larger values trade overfetch for fewer HTTP round-trips.
+     * 65,536). Larger values trade overfetch for fewer HTTP round-trips. Must
+     * be a finite non-negative safe integer (`<= Number.MAX_SAFE_INTEGER`);
+     * non-finite values such as `Infinity` or `NaN` are rejected.
      * @param {number} max_gap
      */
     set_max_range_gap(max_gap) {
@@ -1416,7 +1418,9 @@ export class PmtilesExtractor {
     }
     /**
      * Cap on addressed tiles (default 2,000,000). Raise for huge desktop
-     * extracts; lower to fail fast in memory-constrained embeds.
+     * extracts; lower to fail fast in memory-constrained embeds. Must be a
+     * finite non-negative safe integer (`<= Number.MAX_SAFE_INTEGER`);
+     * non-finite values such as `Infinity` or `NaN` are rejected.
      * @param {number} max_tiles
      */
     set_max_tiles(max_tiles) {
