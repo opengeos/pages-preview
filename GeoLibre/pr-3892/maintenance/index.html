@@ -6632,6 +6632,28 @@ output when a build actually runs. Rebuild, or delete the stale directory.</p>
   changed size cap, limit, or behavioral caveat still has to be carried over by
   hand — update the skill in the same PR. A stale caveat sends an agent down a
   path that no longer works, with no failure anywhere.</li>
+<li><strong>The digitizing skill.</strong> <code>skills/geolibre-digitize/</code> drives a running
+  GeoLibre from outside to trace features from imagery in the Geo Editor. It
+  holds no reference to the map or the editor; it uses what an embedding page
+  and a person have. Over the <code>?embed=1</code> bridge it sends <code>getView</code>, <code>flyTo</code>,
+  <code>listLayers</code>, <code>addTileLayer</code>, <code>addCogLayer</code>, <code>setStyle</code> and
+  <code>getDrawnFeatures</code>, plus <code>geolibre:request-state</code> and <code>geolibre:load-project</code>
+  to set <code>preferences.map.geoEditor</code>, and it finds the Sketches layer by
+  <code>metadata.sourceKind</code>; <code>tests/digitize-skill.test.ts</code> fails when one of those
+  commands stops being a scripting handler or <code>SKETCHES_SOURCE_KIND</code> changes.
+  Everything else is a click on DOM that <code>maplibre-gl-geo-editor</code> renders,
+  which no test can see:
+  <code>.geo-editor-tool-button[data-mode]</code> with modes <code>polygon</code>, <code>line</code>, <code>marker</code>,
+  <code>select</code> and <code>delete</code>, the <code>--active</code> modifier, the "Clear selection" button
+  by <code>title</code>, and the Feature properties form
+  (<code>.geo-editor-attribute-panel</code>, its <code>--hidden</code> modifier and <code>-close</code> button,
+  inputs by <code>name</code>, <code>[data-save-btn]</code>). It also relies on a sketch's <code>id</code>
+  surviving into <code>getDrawnFeatures</code>, on Select then Delete removing the
+  selection, and on the map element being <code>.maplibregl-map</code> with the app's
+  <code>button[aria-label="GeoEditor"]</code> to open the toolbar. After bumping
+  <code>maplibre-gl-geo-editor</code> or changing any of these, run the skill once against
+  a local build (<code>open --app http://localhost:5173 --headless</code>, a <code>draw</code> with a
+  <code>replace</code>, a <code>tag</code>, a <code>delete</code>).</li>
 </ul>
 <h2 id="module-architecture-and-monolith-boundaries">Module architecture and monolith boundaries<a class="headerlink" href="#module-architecture-and-monolith-boundaries" title="Permanent link">&para;</a></h2>
 <p>Large multi-concern modules are decomposed by domain with thin entry-point barrels so existing import paths stay backward compatible while keeping individual files focused and reviewable:</p>
