@@ -4980,7 +4980,7 @@ both. It cannot show that <code>getBytes</code> still copies <code>customHeaders
 first <code>await</code>, which keeps each read in flight on its own headers; read the
 method after a bump.</p>
 <h3 id="maplibre-gl"><code>maplibre-gl</code><a class="headerlink" href="#maplibre-gl" title="Permanent link">&para;</a></h3>
-<p>MapLibre is pinned to an exact version (6.20.0, style spec 26.11.0, both also
+<p>MapLibre is pinned to an exact version (6.21.0, style spec 27.1.0, both also
 in the root <code>overrides</code>). Dependabot does not move the overrides, so a bump PR
 that leaves them behind nests a second <code>maplibre-gl</code> and fails the build with
 <code>... is not assignable to parameter of type 'IControl'</code>; move all of them
