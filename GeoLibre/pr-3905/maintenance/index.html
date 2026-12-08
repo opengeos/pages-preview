@@ -3520,6 +3520,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#maplibre-gl-geo-editor-undoredo-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>maplibre-gl-geo-editor</code> — undo/redo keys
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4384,6 +4395,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>maplibre-gl-geo-editor</code> — edit mode names
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#maplibre-gl-geo-editor-undoredo-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>maplibre-gl-geo-editor</code> — undo/redo keys
       </span>
     </span>
   </a>
@@ -5478,6 +5500,18 @@ a new version stops on ERESOLVE. Until upstream widens the range, take the new
 entry's <code>version</code>, <code>resolved</code>, <code>integrity</code>, <code>dependencies</code> and
 <code>peerDependencies</code> from <code>npm view maplibre-gl-geo-editor@&lt;version&gt; --json</code>,
 edit them into <code>package-lock.json</code>, and check with <code>npm ci</code>.</p>
+<h3 id="maplibre-gl-geo-editor-undoredo-keys"><code>maplibre-gl-geo-editor</code> — undo/redo keys<a class="headerlink" href="#maplibre-gl-geo-editor-undoredo-keys" title="Permanent link">&para;</a></h3>
+<p><code>useUndoRedoShortcuts</code> (<code>apps/geolibre-desktop/src/hooks/</code>) skips a
+Ctrl/Cmd+Z, Ctrl/Cmd+Shift+Z or Ctrl+Y that is already <code>defaultPrevented</code>
+(#3891). That relies on two things the package does, neither checked by
+the compiler: its keydown handler is on <code>document</code>, so it runs before the
+app's <code>window</code> listener, and since 0.12.2 it calls <code>preventDefault()</code> only
+when its own <code>undo()</code>/<code>redo()</code> acted. If a bump moves the listener to
+<code>window</code>, the app undo runs too and reverts the restored feature. If it
+prevents the key unconditionally again, app undo stops working whenever
+the editor is open. <code>tests/upstream-contracts.test.ts</code> checks both in the
+published bundle. On a bump, still delete a selected sketch, press Ctrl+Z,
+and confirm it comes back and the app history is untouched.</p>
 <h3 id="geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals"><code>@geoman-io/maplibre-geoman-free</code> (<code>packages/plugins/package.json</code>) — change-mode and shape-marker internals<a class="headerlink" href="#geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals" title="Permanent link">&para;</a></h3>
 <p>Geoman's change mode removes a vertex on right-click, but only for LineString,
 Polygon and MultiPolygon. <code>installGeomanActionPatches</code> in
