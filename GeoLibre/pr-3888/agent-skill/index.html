@@ -3235,6 +3235,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#digitizing-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Digitizing skill
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#other-agent-runtimes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3579,6 +3590,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#digitizing-skill" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Digitizing skill
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#other-agent-runtimes" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3614,7 +3636,9 @@
 coding agent (Claude Code, Claude Desktop, or any runtime that loads skills) how
 to build GeoLibre maps on your behalf.</p>
 <p>It lives in the repository at
-<a href="https://github.com/opengeos/GeoLibre/tree/main/skills/geolibre"><code>skills/geolibre/</code></a>.</p>
+<a href="https://github.com/opengeos/GeoLibre/tree/main/skills/geolibre"><code>skills/geolibre/</code></a>.
+A second one, for <a href="#digitizing-skill">digitizing features from imagery</a>, sits
+beside it.</p>
 <h2 id="what-it-is-for">What it is for<a class="headerlink" href="#what-it-is-for" title="Permanent link">&para;</a></h2>
 <p>GeoLibre already has an in-app <a href="../user-guide/ai-assistant/">AI Assistant</a>, which
 chats with your data <em>inside</em> the running app and applies changes through the
@@ -3684,6 +3708,48 @@ claude<span class="w"> </span>mcp<span class="w"> </span>add<span class="w"> </s
 </code></pre></div>
 <p>The skill still works without it — it falls back to the Python API and to
 writing project JSON directly.</p>
+<h2 id="digitizing-skill">Digitizing skill<a class="headerlink" href="#digitizing-skill" title="Permanent link">&para;</a></h2>
+<p>A second skill,
+<a href="https://github.com/opengeos/GeoLibre/tree/main/skills/geolibre-digitize"><code>skills/geolibre-digitize/</code></a>,
+goes the other way from "you do not need to drive a UI": it has the agent
+digitize features from imagery <strong>in</strong> a running GeoLibre, where you can watch.</p>
+<p>Ask for something like <em>"digitize the buildings and roads around
+35.9606, -83.9207"</em> and the agent:</p>
+<ol>
+<li>Opens <a href="https://web.geolibre.app">https://web.geolibre.app</a> in a visible browser with Esri World Imagery
+   and the GeoEditor toolbar (see <a href="../user-guide/plugins/">Plugins</a>).</li>
+<li>Captures the view with a pixel grid, reads the imagery, and decides each
+   feature's vertices.</li>
+<li>Traces them with real mouse input: a labelled cursor picks the polygon, line
+   or marker tool, clicks each vertex, and types OSM-style tags
+   (<code>building=house</code>, <code>highway=residential</code>) into the Feature properties form.</li>
+<li>Captures the view again, compares each outline with the imagery under it,
+   and redraws the ones that missed.</li>
+<li>Exports GeoJSON, an <code>.osm</code> file for JOSM, and a <code>.geolibre.json</code> project.</li>
+</ol>
+<p>The result lands in the ordinary <strong>Sketches</strong> layer, so you can take the mouse
+at any point and keep editing with the same tools. The session can be recorded
+to video, which makes it a ready demonstration of AI-assisted mapping.</p>
+<p>Install it like the first skill, plus the browser driver it uses:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>-r<span class="w"> </span>/tmp/geolibre/skills/geolibre-digitize<span class="w"> </span>~/.claude/skills/
+npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@playwright/cli@latest
+</code></pre></div>
+<p>Things to know:</p>
+<ul>
+<li><strong>It is a draft for review.</strong> Accuracy depends on the imagery and on the
+  model reading it; expect to correct some outlines. The <code>.osm</code> export is
+  marked <code>upload="false"</code>, so a person validates it in JOSM or iD before
+  anything reaches OpenStreetMap.</li>
+<li><strong>Imagery licensing is yours to check.</strong> Esri permits OpenStreetMap tracing
+  from the default, World Imagery (see the
+  <a href="https://wiki.openstreetmap.org/wiki/Esri">OSM wiki</a>); check its terms for
+  any other use. <code>--imagery</code> accepts any XYZ template or a
+  CORS-readable COG; make sure its terms allow deriving vector data.</li>
+<li><strong>It needs a display</strong> for the watchable mode. <code>--headless</code> runs without a
+  window and still records video.</li>
+<li><strong>It targets the hosted app by default.</strong> <code>--app http://localhost:5173</code>
+  points it at a local build instead.</li>
+</ul>
 <h2 id="other-agent-runtimes">Other agent runtimes<a class="headerlink" href="#other-agent-runtimes" title="Permanent link">&para;</a></h2>
 <p><code>SKILL.md</code> is plain Markdown with YAML frontmatter, so most agent runtimes that
 support skills can load it as-is. If yours has no skill loader, paste the file
