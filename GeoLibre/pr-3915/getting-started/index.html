@@ -5569,7 +5569,10 @@ into <code>$XDG_CACHE_HOME/geolibre/fontconfig/fonts.conf</code> (or
 pointing fontconfig at a private cache directory, rejecting desktop <code>.woff</code> and
 <code>.woff2</code> files (web <code>@font-face</code> fonts are unaffected), and assigning a fallback
 family to any remaining scanned font that lacks one. All system font
-directories, aliases, hinting, and <code>~/.config/fontconfig</code> rules remain active.</p>
+directories, aliases, hinting, and <code>~/.config/fontconfig</code> rules remain active.
+The first launch populates GeoLibre's private font cache (which may add a brief
+one-time startup delay on systems with thousands of fonts); subsequent launches
+reuse the cache at normal speed.</p>
 <p>Setting <code>FONTCONFIG_FILE</code> in the environment always wins and opts out of this
 isolation:</p>
 <div class="highlight"><pre><span></span><code><span class="nv">FONTCONFIG_FILE</span><span class="o">=</span>/etc/fonts/fonts.conf<span class="w"> </span>geolibre-desktop
