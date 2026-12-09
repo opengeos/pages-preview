@@ -3750,6 +3750,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#crs-registry-appsgeolibre-desktopsrcdatacrs-registryjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CRS registry (<code>apps/geolibre-desktop/src/data/crs-registry.json</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4626,6 +4637,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Managed <code>uv</code> pin (sidecar runtimes and desktop sidecar bootstrap)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crs-registry-appsgeolibre-desktopsrcdatacrs-registryjson" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CRS registry (<code>apps/geolibre-desktop/src/data/crs-registry.json</code>)
       </span>
     </span>
   </a>
@@ -6050,6 +6072,38 @@ never from a local download, and update both files in the same PR.</p>
 <p>For a sidecar archive mirror, set <code>GEOLIBRE_UV_DOWNLOAD_BASE_URL</code> with the layout
 <code>&lt;base&gt;/&lt;version&gt;/&lt;archive&gt;</code>. The former <code>GEOLIBRE_UV_INSTALL_BASE_URL</code> setting
 is ignored with a warning because remote installer scripts are no longer used.</p>
+<h3 id="crs-registry-appsgeolibre-desktopsrcdatacrs-registryjson">CRS registry (<code>apps/geolibre-desktop/src/data/crs-registry.json</code>)<a class="headerlink" href="#crs-registry-appsgeolibre-desktopsrcdatacrs-registryjson" title="Permanent link">&para;</a></h3>
+<p>The coordinate system explorer (#3932) will read a generated catalog of the active
+geographic 2D and projected systems of EPSG and ESRI (names, projection
+methods, areas of use, bounding boxes). Nothing in it is written by hand:
+<code>scripts/gen-crs-registry.mjs</code> builds it from Terrio's CRS catalog, which Terrio
+itself derives from PROJ's database. The script reads the <code>crs.json</code> that the
+<code>terrio-crs</code> npm package ships, which is the only source: the package is a root
+<code>devDependency</code> pinned to an exact version, so a regeneration is reproducible,
+and the document records that version. <code>--source &lt;file&gt;</code> reads another
+<code>crs.json</code>.</p>
+<ul>
+<li><strong>Refresh it</strong> by bumping <code>terrio-crs</code> in the root <code>package.json</code>, running
+  <code>npm install</code> and <code>node scripts/gen-crs-registry.mjs</code>, then committing the
+  JSON. <code>--check</code> exits 1 when the committed JSON differs from a fresh build.</li>
+<li><strong>What it keeps:</strong> active (not deprecated) geographic 2D and projected
+  systems of EPSG and ESRI. A system the package does not list is not in the
+  explorer (for example ESRI:54099, Spilhaus, is absent from <code>terrio-crs</code>
+  0.3.2).</li>
+<li><strong>Known data error:</strong> <code>terrio-crs</code> 0.3.2 gives ESRI:102404 (UTM zone 4N, CORS96)
+  the area of use of zone 3N, so the "covers this point" filter misses it in
+  162°W-156°W (<a href="https://github.com/opengeos/terrio/issues/1593">opengeos/terrio#1593</a>).
+  The file is not patched by hand: bump the package when that is fixed and
+  remove this note.</li>
+<li><strong><code>tests/crs-registry.test.ts</code></strong> pins a few well-known systems and the
+  invariants the explorer relies on (unique ids, sane boxes, a method for every
+  projected EPSG system), so a refresh that breaks one fails there.</li>
+<li><strong>Keep the attribution</strong> in <a href="../acknowledgements/">Acknowledgements</a>: EPSG data
+  is redistributed under IOGP's terms with that notice.</li>
+<li><strong>It is loaded on demand</strong> (<code>loadCrsRegistry</code> in <code>lib/crs-registry.ts</code>), the
+  first time the explorer opens, and stays out of the startup bundle. Do not
+  import it statically.</li>
+</ul>
 <h2 id="shared-dependency-ranges">Shared dependency ranges<a class="headerlink" href="#shared-dependency-ranges" title="Permanent link">&para;</a></h2>
 <p><code>apps/geolibre-desktop</code> and <code>packages/plugins</code> declare many of the same
 upstream packages. If a bump moves the range in only one of them, npm can no

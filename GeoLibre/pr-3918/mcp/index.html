@@ -4338,6 +4338,14 @@ an unrelated <code>package.json</code> sitting inside a root cannot be rewritten
 <td>Summarize the camera, basemap, layers, and map controls. Inlined feature data is reported as a count, never echoed back.</td>
 </tr>
 <tr>
+<td><code>validate_project</code></td>
+<td>Validate JSON structure, non-empty layer ids/types, inline GeoJSON finite WGS84 coordinates, <code>derivedFrom</code> lineage cycles (not SQL <code>derivation.upstreamLayerIds</code>), credentials, and optional workspace-confined local files.</td>
+</tr>
+<tr>
+<td><code>render_project_image</code></td>
+<td>Render a project headlessly to PNG, SVG, or GeoPDF (pure Python, returning an inline image block for PNGs; omitting <code>out_path</code> uses a temporary file outside the workspace and deletes it after reading).</td>
+</tr>
+<tr>
 <td><code>get_point_cloud_annotations</code></td>
 <td>Per point cloud, how many points the app's annotator relabelled into each class and how many points each instance holds, plus the custom classes, 3D vectors and saved 3D boxes (with status and attributes).</td>
 </tr>
@@ -4443,6 +4451,10 @@ an unrelated <code>package.json</code> sitting inside a root cannot be rewritten
 <tr>
 <td><code>add_cesium_kml_layer</code></td>
 <td>Native globe KML/KMZ from a URL, inline XML, or KMZ data URL, preserving document styles and overlays.</td>
+</tr>
+<tr>
+<td><code>add_streaming_layer</code></td>
+<td>Persist a streaming layer configuration (WebSocket, SSE, MQTT, or OGC SensorThings) with trails, temporal windows, geofences, and an initial GeoJSON snapshot (renders statically until live subscription startup is wired on project open).</td>
 </tr>
 </tbody>
 </table>
@@ -4578,6 +4590,14 @@ what <code>describe_project</code> showed it without tracking UUIDs.</p>
 <tr>
 <td><code>set_print_layout</code></td>
 <td>Set the Print Layout composer's title, page size and orientation, map furniture, data blocks, and atlas. Only the settings given change.</td>
+</tr>
+<tr>
+<td><code>list_models</code> / <code>add_model</code> / <code>remove_model</code></td>
+<td>List, save, or remove reusable Model Builder processing pipelines (<code>steps</code> linear chain and/or directed <code>graph</code>).</td>
+</tr>
+<tr>
+<td><code>list_app_parameters</code> / <code>add_app_parameter</code> / <code>set_app_parameters</code> / <code>remove_app_parameter</code></td>
+<td>Author project-level reactive <code>appParameters</code> controls (<code>number</code>, <code>select</code>, <code>boolean</code>, <code>date-range</code>, <code>aoi</code>).</td>
 </tr>
 </tbody>
 </table>
