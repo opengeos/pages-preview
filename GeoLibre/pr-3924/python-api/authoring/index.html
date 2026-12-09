@@ -5392,7 +5392,9 @@ project object.</p>
     <div class="doc doc-contents ">
 
         <p>Atomically write raw bytes to <code>path</code> via a sibling temp file and <code>os.replace</code>.</p>
-<p>Parent directories are created. If an error occurs before replacement
+<p>Parent directories are created. Newly created files receive the process's
+default umask permissions (matching <code>Path.write_bytes</code>), while replacing
+an existing file preserves its mode. If an error occurs before replacement
 completes, the temporary file is unlinked and any existing destination file
 is left intact.</p>
 
@@ -13452,7 +13454,7 @@ does not resolve.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Return a detached list of the project's saved Model Builder models.</p>
+        <p>Return a detached, credential-redacted list of saved Model Builder models.</p>
 
 
     </div>

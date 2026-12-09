@@ -4339,11 +4339,11 @@ an unrelated <code>package.json</code> sitting inside a root cannot be rewritten
 </tr>
 <tr>
 <td><code>validate_project</code></td>
-<td>Validate JSON structure, layer schemas, GeoJSON bounds, reactive DAG acyclicity, credentials, and optional workspace-confined local files.</td>
+<td>Validate JSON structure, non-empty layer ids/types, inline GeoJSON finite WGS84 coordinates, <code>derivedFrom</code> lineage cycles (not SQL <code>derivation.upstreamLayerIds</code>), credentials, and optional workspace-confined local files.</td>
 </tr>
 <tr>
 <td><code>render_project_image</code></td>
-<td>Render a project headlessly to PNG, SVG, or GeoPDF (pure Python, returning an inline image block for PNGs).</td>
+<td>Render a project headlessly to PNG, SVG, or GeoPDF (pure Python, returning an inline image block for PNGs; omitting <code>out_path</code> uses a temporary file outside the workspace and deletes it after reading).</td>
 </tr>
 <tr>
 <td><code>get_point_cloud_annotations</code></td>
@@ -4454,7 +4454,7 @@ an unrelated <code>package.json</code> sitting inside a root cannot be rewritten
 </tr>
 <tr>
 <td><code>add_streaming_layer</code></td>
-<td>Real-time streaming layer (WebSocket, SSE, MQTT, or OGC SensorThings) with ring-buffered trails, temporal windows, and geofences.</td>
+<td>Persist a streaming layer configuration (WebSocket, SSE, MQTT, or OGC SensorThings) with trails, temporal windows, geofences, and an initial GeoJSON snapshot (renders statically until live subscription startup is wired on project open).</td>
 </tr>
 </tbody>
 </table>
