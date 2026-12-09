@@ -4575,6 +4575,35 @@ on mobile; the sidecar engine requires the desktop app and its permission.</p>
 </tr>
 </tbody>
 </table>
+<p><strong>Spectral index</strong> converts every band to reflectance before it computes the index: reflectance = <strong>Reflectance scale</strong> × pixel value + <strong>Reflectance offset</strong>. Leave them at 1 and 0 when the raster already holds reflectance (0–1). Raw products need both:</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Scale</th>
+<th>Offset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sentinel-2 L1C or L2A, processing baseline 04.00 or later (<code>N0400</code> and up in the product name)</td>
+<td>0.0001</td>
+<td>-0.1</td>
+</tr>
+<tr>
+<td>Sentinel-2 L1C or L2A, an earlier processing baseline</td>
+<td>0.0001</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Landsat Collection 2 Level-2 surface reflectance</td>
+<td>0.0000275</td>
+<td>-0.2</td>
+</tr>
+</tbody>
+</table>
+<p>ESA introduced processing baseline 04.00 on 25 January 2022 and has used it for every product since, including its reprocessing of the older archive, so a scene acquired before 2022 can carry the offset too: go by the baseline, not the date.</p>
+<p>An offset does not cancel in a ratio, so NDVI and the other normalized differences need it as much as EVI and SAVI do. A pixel whose true reflectance is 0.05 in red and 0.40 in near-infrared has an NDVI of 0.778, but computed from the raw values it comes out as 0.538 for Sentinel-2 at baseline 04.00 and 0.412 for Landsat Collection 2.</p>
 <p><strong>3D terrain analysis</strong> (browser only)</p>
 <table>
 <thead>
