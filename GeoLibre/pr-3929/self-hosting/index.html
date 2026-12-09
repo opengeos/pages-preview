@@ -4187,7 +4187,12 @@ generated final policy; build-only grants do not configure its guards.</p>
 <tr>
 <td><code>GEOLIBRE_CONVERSION_ROOTS</code></td>
 <td><code>/data</code> (the image default)</td>
-<td>Confines every sidecar read and write to the mounted directory.</td>
+<td>Confines every sidecar read and write to the mounted directory. The sidecar runs as the unprivileged <code>geolibre</code> user (uid/gid <code>1000</code>), so host directories bind-mounted at <code>/data</code> for conversion outputs must be writable by uid/gid <code>1000</code> (for example <code>chown -R 1000:1000</code> on an existing root-owned directory).</td>
+</tr>
+<tr>
+<td><code>GEOLIBRE_SIDECAR_USER</code></td>
+<td>unset (<code>geolibre</code>, uid/gid <code>1000</code>)</td>
+<td>Unprivileged container account used to run the bundled Python sidecar when the container starts as root. Must exist in the image and have a non-zero UID; unset defaults to <code>geolibre</code>.</td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_POSTGIS_HOSTS</code></td>
@@ -4197,12 +4202,12 @@ generated final policy; build-only grants do not configure its guards.</p>
 <tr>
 <td><code>GEOLIBRE_SAVED_VIEWS_FILE</code> / <code>GEOLIBRE_SAVED_VIEWS</code></td>
 <td>unset unless needed</td>
-<td>Path to a server-side JSON file (or inline JSON) defining named PostGIS saved views with parameterized attribute predicates, WGS84 spatial filters, field allowlists, capability limits, caller authorization (<code>allowed_roles</code> / <code>allowed_users</code>), and own-features-only rules (set one, never both).</td>
+<td>Path to a server-side JSON file (or inline JSON) defining named PostGIS and SQL Server saved views with parameterized attribute predicates, WGS84 spatial filters, field allowlists, capability limits, caller authorization (<code>allowed_roles</code> / <code>allowed_users</code>), and own-features-only rules (set one, never both).</td>
 </tr>
 <tr>
-<td><code>GEOLIBRE_POSTGIS_REQUIRE_VIEW</code></td>
+<td><code>GEOLIBRE_POSTGIS_REQUIRE_VIEW</code> / <code>GEOLIBRE_MSSQL_REQUIRE_VIEW</code></td>
 <td>unset (<code>0</code>), or <code>1</code></td>
-<td>When <code>1</code>, blocks direct unfiltered <code>/postgis/read</code> and <code>/postgis/write</code> requests with HTTP 403 unless a server-configured saved view is referenced. Per-table enforcement can also be set via <code>require_view_for_tables</code> inside the saved views JSON.</td>
+<td>When <code>1</code>, blocks direct unfiltered <code>/postgis/read</code> + <code>/postgis/write</code> (or <code>/mssql/read</code> + <code>/mssql/write</code>) requests with HTTP 403 unless a server-configured saved view is referenced. Per-table enforcement can also be set via <code>require_view_for_tables</code> inside the saved views JSON.</td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_IDENTITY_JWT_SECRET</code></td>
