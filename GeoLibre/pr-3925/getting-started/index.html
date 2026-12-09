@@ -4785,6 +4785,11 @@ writes are confined to <code>GEOLIBRE_CONVERSION_ROOTS</code> (default <code>/da
 image). Mount your files there:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>-p<span class="w"> </span><span class="m">8080</span>:80<span class="w"> </span>-v<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/data:/data"</span><span class="w"> </span>ghcr.io/opengeos/geolibre:latest
 </code></pre></div>
+<p>The bundled sidecar drops privileges to the unprivileged <code>geolibre</code> user
+(uid/gid <code>1000</code>, overridable via <code>GEOLIBRE_SIDECAR_USER</code>), so host directories
+bind-mounted at <code>/data</code> for conversion outputs must be writable by uid/gid
+<code>1000</code> (for example <code>chown -R 1000:1000 ./data</code> on an existing root-owned
+directory). Read-only mounts still work for read-only inputs.</p>
 <p>The sidecar's PostGIS endpoints are gated the same way: they refuse every
 destination until <code>GEOLIBRE_POSTGIS_HOSTS</code> lists the allowed databases, so that
 a caller reaching the image cannot aim them at hosts only the container can
