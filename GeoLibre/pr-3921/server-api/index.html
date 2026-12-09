@@ -2666,6 +2666,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#account-totp-mfa-apiaccountmfatotp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Account TOTP MFA (<code>/api/account/mfa/totp</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#organization-identity-provider" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4365,6 +4376,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#account-totp-mfa-apiaccountmfatotp" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Account TOTP MFA (<code>/api/account/mfa/totp</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#organization-identity-provider" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4958,11 +4980,14 @@ implementation or storage engine. The reference implementation lives in
   application workers entirely.
 - <strong>The secret encryption key.</strong> Set <code>GEOLIBRE_SECRET_KEYS</code> (comma-separated
   Fernet keys; see <code>backend/geolibre_server_api/README.md</code>) before configuring
-  organization single sign-on, including with the default localhost public URL.
-  Store it apart from the database and its backups; losing it means re-entering every
-  identity provider's client secret. An explicit
-  <code>GEOLIBRE_ALLOW_PLAINTEXT_SECRETS=1</code> opt-out is available only for loopback
-  development servers that are not publicly reachable.
+  organization single sign-on or upgrading a server that has account TOTP MFA
+  enrollments (including running <code>alembic upgrade head</code>), even with the default
+  localhost public URL. Store it apart from the database and its backups; losing
+  it means re-entering every identity provider's client secret and re-enrolling
+  TOTP MFA. Note that downgrading Alembic revision <code>0006_security_policy_upgrades</code>
+  decrypts stored TOTP seeds back to plaintext at rest so older server releases
+  can read them. An explicit <code>GEOLIBRE_ALLOW_PLAINTEXT_SECRETS=1</code> opt-out is
+  available only for loopback development servers that are not publicly reachable.
 - <strong>Database pooling and schema migrations.</strong> For PostgreSQL and other
   non-SQLite databases, the SQLAlchemy pool defaults to <code>GEOLIBRE_DB_POOL_SIZE=10</code>,
   <code>GEOLIBRE_DB_MAX_OVERFLOW=20</code> (up to 30 connections per worker process), and
@@ -5444,8 +5469,10 @@ duration. Password length is never below 8.</p>
 </ul>
 <h3 id="post-apiaccountpassword"><code>POST /api/account/password</code><a class="headerlink" href="#post-apiaccountpassword" title="Permanent link">&para;</a></h3>
 <p>Unauthenticated. Body:
-<code>{"username":"ada","currentPassword":"...","newPassword":"..."}</code> (new password
-up to 1024 characters). Works even when the current password has expired.
+<code>{"username":"ada","currentPassword":"...","newPassword":"...","totpCode":"..."}</code>
+(new password up to 1024 characters; <code>totpCode</code> is optional unless TOTP MFA is
+enabled on the account, in which case a current 6-digit TOTP code or single-use
+backup code is required). Works even when the current password has expired.
 Response: <code>204</code>.</p>
 <table>
 <thead>
@@ -5462,6 +5489,14 @@ Response: <code>204</code>.</p>
 <tr>
 <td>401</td>
 <td><code>account temporarily locked</code></td>
+</tr>
+<tr>
+<td>401</td>
+<td><code>mfa_required</code></td>
+</tr>
+<tr>
+<td>401</td>
+<td><code>invalid_mfa_code</code></td>
 </tr>
 <tr>
 <td>403</td>
@@ -5481,6 +5516,21 @@ Response: <code>204</code>.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="account-totp-mfa-apiaccountmfatotp">Account TOTP MFA (<code>/api/account/mfa/totp</code>)<a class="headerlink" href="#account-totp-mfa-apiaccountmfatotp" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>GET /api/account/mfa/totp</code> returns the caller's TOTP status (<code>enabled</code>,
+  <code>confirmedAt</code>, <code>backupCodesRemaining</code>).</li>
+<li><code>POST /api/account/mfa/totp/enroll</code>, <code>POST /api/account/mfa/totp/confirm</code>,
+  and <code>DELETE /api/account/mfa/totp</code> require a token holding <code>write:projects</code>
+  or <code>manage:sessions</code> plus a verified authentication timestamp within 5 minutes
+  (tightened to the organization's <code>adminReauthSeconds</code> for organization
+  administrators); stale or unattested credentials receive <code>401
+  {"error":"reauthentication_required"}</code> with <code>WWW-Authenticate: Bearer
+  error="insufficient_user_authentication", max_age="&lt;seconds&gt;"</code>.</li>
+<li><code>POST /api/account/mfa/totp/enroll</code> returns <code>503</code> when <code>GEOLIBRE_SECRET_KEYS</code>
+  is required but not configured. Stored TOTP secrets are encrypted at rest with
+  Fernet under <code>GEOLIBRE_SECRET_KEYS</code>.</li>
+</ul>
 <h3 id="organization-identity-provider">Organization identity provider<a class="headerlink" href="#organization-identity-provider" title="Permanent link">&para;</a></h3>
 <p>An organization administrator can connect one OpenID Connect provider (Entra
 ID, Okta, Google, Keycloak, ADFS 2016+, …) to the organization.</p>
