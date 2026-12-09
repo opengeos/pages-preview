@@ -5386,15 +5386,16 @@ project object.</p>
 
 
 <a href="#geolibre.authoring.write_bytes_atomic" class="headerlink" title="Permanent link">&para;</a></h2>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_bytes_atomic</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="pathlib.Path">Path</span></span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n"><span title="bytes">bytes</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">before_replace</span><span class="p">:</span> <span class="n"><span title="typing.Callable">Callable</span></span><span class="p">[[],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="pathlib.Path">Path</span></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">write_bytes_atomic</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="n"><span title="pathlib.Path">Path</span></span><span class="p">,</span> <span class="n">payload</span><span class="p">:</span> <span class="n"><span title="bytes">bytes</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">before_replace</span><span class="p">:</span> <span class="n"><span title="typing.Callable">Callable</span></span><span class="p">[[],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">mode</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">438</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="pathlib.Path">Path</span></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Atomically write raw bytes to <code>path</code> via a sibling temp file and <code>os.replace</code>.</p>
-<p>Parent directories are created. Newly created files receive the process's
-default umask permissions (matching <code>Path.write_bytes</code>), while replacing
-an existing file preserves its mode. If an error occurs before replacement
+<p>Parent directories are created. Newly created files use <code>mode</code> masked by
+the process umask (default <code>0o666</code>, matching <code>Path.write_bytes</code>; pass
+<code>0o600</code> for owner-only files such as saved projects), while replacing an
+existing file preserves its mode. If an error occurs before replacement
 completes, the temporary file is unlinked and any existing destination file
 is left intact.</p>
 
@@ -5418,7 +5419,8 @@ is left intact.</p>
 
         <p>Atomically write serialized UTF-8 LF-only project bytes to disk.</p>
 <p>Always writes LF line endings (binary mode) so project files produce
-identical SHA-256 <code>projectVersion</code> fingerprints across platforms.</p>
+identical SHA-256 <code>projectVersion</code> fingerprints across platforms. Newly
+created project files default to owner-only <code>0o600</code> permissions.</p>
 
 
     </div>
@@ -13765,7 +13767,7 @@ does not resolve.</p>
 
     <div class="doc doc-contents ">
 
-        <p>Return a detached list of the project's <code>appParameters</code> controls.</p>
+        <p>Return a detached, credential-redacted list of <code>appParameters</code> controls.</p>
 
 
     </div>
