@@ -6108,7 +6108,8 @@ and the document records that version. <code>--source &lt;file&gt;</code> reads 
   <code>**/crs-registry-*.js</code>; the generated JSON is about 690 KB. After changing
   chunking, build and check that <code>dist/sw.js</code> does not list those chunks.</li>
 <li><strong>It is loaded on demand</strong> (<code>loadCrsRegistry</code> in <code>lib/crs-registry.ts</code>), the
-  first time the explorer opens, and stays out of the startup bundle. Do not
+  first time the explorer opens or a table list needs system names (<code>useCrsRegistry</code>),
+  and stays out of the startup bundle. Do not
   import it statically.</li>
 </ul>
 <h2 id="shared-dependency-ranges">Shared dependency ranges<a class="headerlink" href="#shared-dependency-ranges" title="Permanent link">&para;</a></h2>
