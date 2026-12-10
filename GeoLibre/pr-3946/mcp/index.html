@@ -4853,7 +4853,7 @@ its name:</p>
 <td>no</td>
 <td>no</td>
 <td>yes</td>
-<td>Sets how existing things look or behave (camera, basemap, renderer, style, labels, popups, filters, layout, visibility, order) to the values given. Nothing is deleted, and the same call again changes nothing more.</td>
+<td>Sets or resets display and layout settings (camera, basemap, renderer, style, labels, popups, filters, print layout, visibility, order) to the values given. User data and stored content are not deleted, and the same call again changes nothing more.</td>
 </tr>
 <tr>
 <td>Destructive</td>
@@ -4866,8 +4866,10 @@ its name:</p>
 </table>
 <p>The idempotent column errs on the side of "no". Several destructive tools take
 a name, a title, or an index, so the same call again can remove the next match.
-<code>move_story_chapter</code> is an update that is not marked idempotent for the same
-reason: given an index, the same call moves whichever chapter is there next.</p>
+<code>move_story_chapter</code> and <code>update_layer</code> are updates that are not marked
+idempotent for the same reason: given an index, <code>move_story_chapter</code> moves
+whichever chapter is there next, and given a layer name while renaming,
+<code>update_layer</code> can match another layer case-insensitively on repeat.</p>
 <h3 id="destructive-tools">Destructive tools<a class="headerlink" href="#destructive-tools" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>They delete something:</strong> <code>remove_layer</code>, <code>remove_story_chapter</code>,
@@ -4884,9 +4886,11 @@ reason: given an index, the same call moves whichever chapter is there next.</p>
   <code>render_project_image</code>, <code>write_labeled_point_cloud</code>, and <code>live_to_image</code>.
   Each replaces an existing file only when called with <code>overwrite=true</code>, but a
   hint describes the tool, not one call.</li>
-<li><strong>It runs plugin code:</strong> <code>live_call_plugin_tool</code>. A plugin's tool can do
-  anything, so it keeps the protocol's cautious defaults: destructive, not
-  idempotent, and open-world.</li>
+<li><strong>They run plugin code:</strong> <code>live_set_plugin_active</code> and
+  <code>live_call_plugin_tool</code>. Turning a plugin on runs its <code>activate</code> code with a
+  scoped app that can remove layers, and a plugin's tool can do anything, so
+  both keep the protocol's cautious defaults: destructive, not idempotent, and
+  open-world.</li>
 </ul>
 <h3 id="tools-that-reach-the-network">Tools that reach the network<a class="headerlink" href="#tools-that-reach-the-network" title="Permanent link">&para;</a></h3>
 <p>A tool is open-world only when a call reaches the network while it runs:</p>
@@ -4897,6 +4901,10 @@ reason: given an index, the same call moves whichever chapter is there next.</p>
   <code>fetch_map_resource</code>.</li>
 <li><strong>The desktop loads a URL the call passes:</strong> <code>live_add_tile_layer</code>,
   <code>live_add_cog</code>, <code>live_add_raster</code>, and <code>live_set_basemap</code>.</li>
+<li><strong>Whitebox and Model Builder runs can fetch the catalog or remote inputs:</strong>
+  <code>live_list_whitebox_tools</code>, <code>live_run_whitebox_tool</code>, and
+  <code>live_run_model_builder</code> (catalog loading falls back to an upstream URL on a
+  cold cache, and Whitebox runs fetch bytes for remote raster or LiDAR layers).</li>
 <li><strong>Plugin code runs:</strong> <code>live_set_plugin_active</code> and <code>live_call_plugin_tool</code>.</li>
 </ul>
 <p>The other tools that take a URL only store it in the project. The app loads it
@@ -4904,8 +4912,9 @@ when the project opens, which is not part of the call.</p>
 <h3 id="the-live-tools">The live tools<a class="headerlink" href="#the-live-tools" title="Permanent link">&para;</a></h3>
 <p>The <code>live_*</code> tools are classified by what they do to the map on screen, the
 same way the file tools are classified by what they do to the project. A
-<code>live_set_*</code> call or a camera move changes a setting in place, <code>live_add_*</code> and
-<code>live_run_*</code> add layers, and <code>live_remove_layer</code> is destructive. The app's undo
+<code>live_set_*</code> call (other than <code>live_set_plugin_active</code>, which runs plugin code)
+or a camera move changes a setting in place, <code>live_add_*</code> and <code>live_run_*</code> add
+layers, and <code>live_remove_layer</code> is destructive. The app's undo
 history can usually bring a removed layer back, but an MCP client has no undo
 tool, and a layer that was never saved has nowhere else to come back from.</p>
 <p>To add a tool, pass <code>kind=</code> to the <code>tool()</code> wrapper in <code>build_server</code>, plus
