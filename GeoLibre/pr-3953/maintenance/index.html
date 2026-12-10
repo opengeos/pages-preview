@@ -3399,6 +3399,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#deckglcore-and-deckgllayers-small-city-models-drawn-in-meters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — small city models drawn in meters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3751,6 +3762,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#deckglcore-and-deckgllayers-small-city-models-drawn-in-meters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — small city models drawn in meters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4084,6 +4106,15 @@ layers into a native <code>ArcgisDeckOverlay</code> without mounting the MapLibr
 The cast hides upstream changes from TypeScript. After either deck.gl package is
 bumped, run <code>tests/arcgis-control-adapters.test.ts</code> and confirm the overlay still
 exposes <code>_props</code> with the initial <code>DeckProps</code> object.</p>
+<h3 id="deckglcore-and-deckgllayers-small-city-models-drawn-in-meters"><code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — small city models drawn in meters<a class="headerlink" href="#deckglcore-and-deckgllayers-small-city-models-drawn-in-meters" title="Permanent link">&para;</a></h3>
+<p><code>packages/plugins/src/plugins/deckgl-viz/local-frame.ts</code> inverts how deck.gl
+places <code>meter-offsets</code> positions (<code>unitsPerMeter</code> and the second-order
+<code>unitsPerMeter2</code> of <code>getDistanceScales</code>), and <code>elevation.ts</code> gives the layer a
+second id because <code>SolidPolygonLayer</code> chooses its preprojection only when it is
+created. After bumping deck.gl, run <code>tests/city-local-frame.test.ts</code>: it places
+offsets with <code>addMetersToLngLat</code> and imports the unexported
+<code>@deck.gl/layers/dist/solid-polygon-layer/polygon.js</code>, so a moved file fails it
+at the import.</p>
 <h3 id="loadersgltiles-via-deckglgeo-layers-tile-cache-cap"><code>@loaders.gl/tiles</code> (via <code>@deck.gl/geo-layers</code>) — tile cache cap<a class="headerlink" href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" title="Permanent link">&para;</a></h3>
 <p><code>applyThreeDTilesTilesetMemoryLimit</code> (<code>packages/plugins/src/plugins/arcgis-i3s-tiles.ts</code>)
 works around <code>Tileset3D</code> trimming its tile cache against a <code>maximumMemoryUsage</code>
