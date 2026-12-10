@@ -4296,10 +4296,23 @@ by provider (<code>waymarkedtrails</code>), because the catalog has no opacity f
 raster it misses counts as an opaque cover at full opacity: the MapLibre map
 hides the style's 3D buildings beneath it (<code>computeBasemapExtrusionOcclusion</code>,</p>
 <h1 id="3874-and-the-maptoolkit-logo-hides-over-a-maptoolkit-style-that-still-shows">3874), and the Maptoolkit logo hides over a Maptoolkit style that still shows.<a class="headerlink" href="#3874-and-the-maptoolkit-logo-hides-over-a-maptoolkit-style-that-still-shows" title="Permanent link">&para;</a></h1>
-<p><code>tests/basemap-overlays.test.ts</code> checks every raster the installed catalog tags
-<code>overlay</code> or describes as transparent. After a bump, also look for new overlays
-among the rasters it cannot see: those with neither mark, outside the listed
-categories.</p>
+<p>A full basemap it matches by mistake brings #3874 back under that basemap: the
+hidden buildings stay in the depth buffer and clip later 3D layers.</p>
+<p><code>tests/basemap-overlays.test.ts</code> checks the list against the installed catalog
+in both directions:</p>
+<ul>
+<li>Every raster the catalog marks as an overlay must match. The marks are the
+  <code>overlay</code> tag, a description that calls the tiles transparent, and a Google
+  overlay session.</li>
+<li>Every raster that matches must carry one of those marks or be on the test's
+  <code>UNMARKED_OVERLAYS</code>, the overlays checked by hand. A new unmarked raster in
+  the listed categories fails until someone looks at its tiles, then lists it or
+  changes the check.</li>
+<li>Every id on <code>UNMARKED_OVERLAYS</code> must still be in the catalog, matched and
+  unmarked. An unmarked overlay moved to another category fails here.</li>
+</ul>
+<p>The test can't see an unmarked overlay outside the listed categories, so after
+a bump, look for those by hand.</p>
 <h3 id="maplibre-gl-vector-packagespluginspackagejson"><code>maplibre-gl-vector</code> (<code>packages/plugins/package.json</code>)<a class="headerlink" href="#maplibre-gl-vector-packagespluginspackagejson" title="Permanent link">&para;</a></h3>
 <p><code>MAX_VECTOR_BYTES</code> (<code>packages/plugins/src/plugins/remote-file-formats.ts</code>) copies
 <code>MAX_REMOTE_FILE_BYTES</code>, which that package exports from 0.12.0 (2 GiB:
