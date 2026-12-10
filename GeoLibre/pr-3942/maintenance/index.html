@@ -4302,14 +4302,15 @@ hidden buildings stay in the depth buffer and clip later 3D layers.</p>
 in both directions:</p>
 <ul>
 <li>Every raster the catalog marks as an overlay must match. The marks are the
-  <code>overlay</code> tag, a description that calls the tiles transparent, and a Google
-  overlay session.</li>
-<li>Every raster that matches must carry one of those marks or be on the test's
-  <code>UNMARKED_OVERLAYS</code>, the overlays checked by hand. A new unmarked raster in
-  the listed categories fails until someone looks at its tiles, then lists it or
-  changes the check.</li>
+  <code>overlay</code> tag, a Google overlay session, and a description that calls the
+  tiles transparent.</li>
+<li>Every raster that matches must carry the <code>overlay</code> tag or a Google overlay
+  session, or be on the test's <code>UNMARKED_OVERLAYS</code>, the overlays checked by
+  hand. A description doesn't count here, because a full basemap's could call
+  something transparent. A new untagged raster in the listed categories fails
+  until someone looks at its tiles, then lists it or changes the check.</li>
 <li>Every id on <code>UNMARKED_OVERLAYS</code> must still be in the catalog, matched and
-  unmarked. An unmarked overlay moved to another category fails here.</li>
+  untagged. An untagged overlay moved to another category fails here.</li>
 </ul>
 <p>The test can't see an unmarked overlay outside the listed categories, so after
 a bump, look for those by hand.</p>
