@@ -5041,9 +5041,19 @@ and the document records that version. <code>--source &lt;file&gt;</code> reads 
   invariants the explorer relies on (unique ids, sane boxes, a method for every
   projected EPSG system), so a refresh that breaks one fails there.</li>
 <li><strong>Keep the attribution</strong> in <a href="../acknowledgements/">Acknowledgements</a>: EPSG data
-  is redistributed under IOGP's terms with that notice.</li>
+  is redistributed under IOGP's terms with that notice.
+  Every build also writes the notices to <code>licenses/crs-registry/</code> (the
+  <code>thirdPartyLicensePlugin</code> in <code>vite.config.ts</code> copies <code>NOTICE</code> and
+  <code>LICENSE-THIRD-PARTY.md</code> from the installed <code>terrio-crs</code>), so the attribution
+  travels with the data.</li>
+<li><strong>Keep the data out of the service worker precache, and the code in it.</strong> The JSON
+  (about 690 KB) is the <code>crs-registry-data</code> chunk (<code>manualChunks</code> in <code>vite-chunking.ts</code>),
+  and <code>vite.config.ts</code> ignores <code>**/crs-registry-data-*.js</code>. The small <code>crs-registry-&lt;hash&gt;</code>
+  module holds the code <code>CrsField</code> imports statically, so it must stay precached. After
+  changing chunking, build and check that <code>dist/sw.js</code> lists the second and not the first.</li>
 <li><strong>It is loaded on demand</strong> (<code>loadCrsRegistry</code> in <code>lib/crs-registry.ts</code>), the
-  first time the explorer opens, and stays out of the startup bundle. Do not
+  first time the explorer opens or a table list needs system names (<code>useCrsRegistry</code>),
+  and stays out of the startup bundle. Do not
   import it statically.</li>
 </ul>
 <h2 id="shared-dependency-ranges">Shared dependency ranges<a class="headerlink" href="#shared-dependency-ranges" title="Permanent link">&para;</a></h2>

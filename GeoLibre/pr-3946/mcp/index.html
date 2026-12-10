@@ -4839,7 +4839,7 @@ its name:</p>
 <td>yes</td>
 <td>no</td>
 <td>yes</td>
-<td>Changes nothing: <code>describe_project</code>, the <code>list_*</code> and <code>get_*</code> tools, <code>validate_project</code>, <code>show_map</code>, and the <code>live_*</code> tools that read the open map.</td>
+<td>Changes nothing in the project or on the map: <code>describe_project</code>, the <code>list_*</code> and <code>get_*</code> tools, <code>validate_project</code>, <code>show_map</code>, and the <code>live_*</code> tools that read the open map.</td>
 </tr>
 <tr>
 <td>Add</td>
@@ -4864,6 +4864,10 @@ its name:</p>
 </tr>
 </tbody>
 </table>
+<p>The internal app-only preview tools (<code>visibility: ["app"]</code>) follow the same
+convention for the project file: <code>get_map_preview</code> opens an in-memory preview
+session without modifying the project (<code>read</code>), while <code>approve_map_origin</code>
+records user-confirmed origin consent for that preview session (<code>update</code>).</p>
 <p>The idempotent column errs on the side of "no". Several destructive tools take
 a name, a title, or an index, so the same call again can remove the next match.
 <code>move_story_chapter</code> and <code>update_layer</code> are updates that are not marked
@@ -4893,7 +4897,8 @@ whichever chapter is there next, and given a layer name while renaming,
   open-world.</li>
 </ul>
 <h3 id="tools-that-reach-the-network">Tools that reach the network<a class="headerlink" href="#tools-that-reach-the-network" title="Permanent link">&para;</a></h3>
-<p>A tool is open-world only when a call reaches the network while it runs:</p>
+<p>A tool is open-world when any call to it can reach the network while it runs
+(a hint describes the tool, not one call):</p>
 <ul>
 <li><strong>The server fetches a URL:</strong> <code>add_geojson_layer</code>, <code>add_sql_query_layer</code>,
   and <code>live_add_geojson</code> when <code>data</code> is a URL, <code>add_arcgis_layer</code> with
