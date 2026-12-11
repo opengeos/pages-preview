@@ -4155,13 +4155,22 @@ derives keys from the registry's ids
 and falls back to the registry's English. <code>tests/deck-viz-i18n.test.ts</code> fails
 when <code>en.json</code> and the registry disagree, so update both together.</p>
 <h2 id="known-limitations">Known limitations<a class="headerlink" href="#known-limitations" title="Permanent link">&para;</a></h2>
-<p>Some plugins wrap <strong>third-party MapLibre controls</strong> that render their own UI
-(e.g. the Esri Wayback plugin's <code>maplibre-gl-esri-wayback</code> control, with labels
-such as "Only versions with local changes"). Those strings live inside the
-external library and never pass through GeoLibre's <code>react-i18next</code> pipeline, so
-they stay English regardless of the selected language. Translating them requires
-an upstream change to the library (or a fork); it can't be done from a locale
-catalog here.</p>
+<ul>
+<li><strong>Third-party MapLibre controls:</strong> Some plugins wrap third-party MapLibre
+  controls that render their own UI (e.g. the Esri Wayback plugin's
+  <code>maplibre-gl-esri-wayback</code> control, with labels such as "Only versions with
+  local changes"). Those strings live inside the external library and never pass
+  through GeoLibre's <code>react-i18next</code> pipeline, so they stay English regardless
+  of the selected language. Translating them requires an upstream change to the
+  library (or a fork); it can't be done from a locale catalog here.</li>
+<li><strong>Rust-owned native security confirmation dialogs:</strong> In the desktop Tauri
+  backend, OS-level confirmation dialogs that gate security boundaries (such as
+  authorizing an external plugin directory in <code>plugins_io.rs</code>, re-authorizing a
+  previously revoked folder in <code>image_scope.rs</code>, or allowing ambient AWS
+  credentials for a custom non-AWS S3 endpoint in <code>s3_media_protocol.rs</code>) keep
+  their prompt copy hardcoded in trusted Rust rather than accepting localized
+  text over webview IPC, so a compromised webview cannot spoof the prompt text.</li>
+</ul>
 
 
 
