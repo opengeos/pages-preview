@@ -4571,12 +4571,18 @@ Transport on macOS, OpenSSL on Linux), which also reads the OS trust store.
 Convert a PKCS#12 export to PEM with
 <code>openssl pkcs12 -in cert.p12 -out cert.pem -nodes</code> if you prefer the rustls path.
 A set-but-empty value for any of these variables is treated as unset.</p>
-<p>The configured client certificate is held on the shared native HTTP client and
-is therefore <strong>presented to any HTTPS server that requests one</strong> during a native
-fetch (tile, style, and OGC hosts a project points at), not only the endpoint the
-certificate was issued for. TLS sends a client certificate only when the server
-asks for one, so this is not an unconditional disclosure, but configure a client
-certificate only when the hosts the app talks to are trusted.</p>
+<p><code>GEOLIBRE_HTTP_CA_CERT</code> is applied across native HTTP clients (data/S3 fetches,
+AWS SSO/STS calls, and Martin/<code>uv</code> binary downloads) so corporate
+TLS-inspecting proxies are trusted consistently. The configured mutual-TLS
+client certificate (<code>GEOLIBRE_HTTP_CLIENT_CERT</code>) is scoped only to data and S3
+clients (<code>guarded_http</code> and <code>s3_media_protocol</code>), and is not presented to public
+bootstrap downloaders (Martin, <code>uv</code>) or AWS OAuth/STS endpoints. On those
+data/S3 clients, the certificate is <strong>presented to any HTTPS server that
+requests one</strong> during a native fetch (tile, style, OGC, and S3 hosts a project
+points at), not only the endpoint the certificate was issued for. TLS sends a
+client certificate only when the server asks for one, so this is not an
+unconditional disclosure, but configure a client certificate only when the
+hosts the app talks to are trusted.</p>
 <h2 id="performance-map-rendering-on-linux-webkitgtk">Performance: map rendering on Linux (WebKitGTK)<a class="headerlink" href="#performance-map-rendering-on-linux-webkitgtk" title="Permanent link">&para;</a></h2>
 <p>The desktop app uses the system WebView. On Linux that is <strong>WebKitGTK</strong>, whose
 WebGL/JavaScript pipeline is materially slower than the Chromium engine the
