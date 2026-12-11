@@ -3690,6 +3690,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#geolibre.authoring.flatten_positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;flatten_positions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#geolibre.authoring.feature_bbox" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5110,6 +5121,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#geolibre.authoring.flatten_positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;flatten_positions
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#geolibre.authoring.feature_bbox" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5465,6 +5487,29 @@ is left intact.</p>
 <p>Always writes LF line endings (binary mode) so project files produce
 identical SHA-256 <code>projectVersion</code> fingerprints across platforms. Newly
 created project files default to owner-only <code>0o600</code> permissions.</p>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>payload</code> exceeds <code>MAX_PROJECT_BYTES</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
 
 
     </div>
@@ -14175,6 +14220,26 @@ does not resolve.</p>
           </tr>
       </tbody>
     </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="geolibre.authoring.flatten_positions" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">flatten_positions</span>
+
+
+<a href="#geolibre.authoring.flatten_positions" class="headerlink" title="Permanent link">&para;</a></h2>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">flatten_positions</span><span class="p">(</span><span class="n">coords</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">,</span> <span class="n">out</span><span class="p">:</span> <span class="n"><span title="list">list</span></span><span class="p">[</span><span class="n"><span title="tuple">tuple</span></span><span class="p">[</span><span class="n"><span title="float">float</span></span><span class="p">,</span> <span class="n"><span title="float">float</span></span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span>
+</code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Collect finite 2D <code>(x, y)</code> positions from nested GeoJSON coordinate arrays.</p>
 
 
     </div>
