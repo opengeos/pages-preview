@@ -7334,12 +7334,12 @@ Declare <code>runtime</code> (<code>"iframe"</code> or <code>"worker"</code>) an
 <li><code>runtime</code>: <code>"iframe"</code> (default whenever <code>permissions</code> is declared; executes
   in a <code>&lt;iframe sandbox="allow-scripts"&gt;</code> srcdoc loading a <code>blob:</code> bootstrap
   script under <code>script-src blob:; connect-src 'none'</code> CSP for strict network
-  and origin isolation), <code>"worker"</code> (Web Worker with ambient network/storage
-  globals locked down as best-effort isolation; prefer <code>"iframe"</code> for strict
-  CSP network isolation), or legacy <code>"host"</code> (cannot be combined with
-  <code>permissions</code>; legacy manifests without <code>runtime</code> or <code>permissions</code> continue
-  to run in <code>"host"</code> mode for backward compatibility). Sandboxed plugins use
-  classic <code>.js</code> entries and cannot inject host-document CSS.</li>
+  and origin isolation). Untrusted manifests declaring <code>"worker"</code> are coerced
+  to <code>"iframe"</code> isolation rather than spawning same-origin <code>blob:</code> Web Workers.
+  Legacy <code>"host"</code> cannot be combined with <code>permissions</code> (legacy manifests
+  without <code>runtime</code> or <code>permissions</code> continue to run in <code>"host"</code> mode for
+  backward compatibility). Sandboxed plugins use classic <code>.js</code> entries and
+  cannot inject host-document CSS.</li>
 <li><code>permissions.capabilities</code>: explicit allowlist of sandbox RPC capabilities:
   <code>mapRead</code>, <code>mapWrite</code>, <code>layersRead</code>, <code>layersWrite</code> (removals are scoped to
   layers created by the plugin), <code>ui</code> (declarative JSON UI trees only, no raw
@@ -7353,10 +7353,19 @@ Declare <code>runtime</code> (<code>"iframe"</code> or <code>"worker"</code>) an
   hosts are rejected; IDN hostnames are normalized to Punycode).</li>
 <li><code>permissions.maxUiNodes</code>: maximum declarative UI nodes (including <code>select</code>
   options) accepted per <code>ui.render</code> call.</li>
-<li>Lifecycle &amp; integrity: <code>SandboxedPluginHost.waitForActivation()</code> resolves
-  with the guest's activation outcome (including top-level module load errors),
-  and <code>computePluginBundleHash</code> pins canonicalized <code>runtime</code> and <code>permissions</code>
-  so manifest permission changes invalidate existing pin approvals.</li>
+<li>Lifecycle &amp; integrity: <code>createSandboxedExternalPlugin</code> returns an async
+  <code>activate()</code> that awaits <code>SandboxedPluginHost.waitForActivation()</code> with a
+  60-second default timeout (configurable via <code>activationTimeoutMs</code>). Guest
+  load errors, activation errors, and timeouts tear down the sandbox, roll back
+  activation in <code>PluginManager</code>, and report the error via
+  <code>PluginManager.onActivationError</code> and <code>getLastActivationError</code>.
+  <code>computePluginBundleHash</code> produces versioned <code>v2:&lt;sha256&gt;</code> digests covering
+  <code>entrySource</code>, <code>styleSource</code>, <code>id</code>, <code>runtime</code>, <code>permissions</code>, <code>assistant</code>,
+  and <code>activeByDefault</code>. Existing legacy unversioned (<code>v1</code>) pins remain
+  verifiable and upgrade silently only when the manifest introduces no
+  unreviewed <code>assistant</code> or <code>activeByDefault</code> declarations and matches any
+  pinned plugin ID; otherwise the bundle is held back as <code>"changed"</code> for
+  explicit reload approval.</li>
 </ul>
 
 
