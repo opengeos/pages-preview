@@ -1,0 +1,752 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./duckdb-processing-BHwWSUXO.js","./duckdb-processing-CbLIUlvR.js","./duckdb-geometry-CgQUom6T.js","./geometry-wkb-C__fTHR_.js","./preload-helper-CpbbYwza.js"])))=>i.map(i=>d[i]);
+import{Ft as Nt,Lt as Ot,cn as _t,dn as jt,dr as Ft,fn as ue,fr as $t,hn as Gt,lr as Vt,mn as Bt,rt as S,sn as Dt,un as Ut,vn as pe,yn as Ht}from"./src-phPoxoeo.js";import{$r as Wt,Bt as Yt,Ci as qt,Di as Jt,Ei as Kt,Ht as K,Jr as Xt,Kr as Zt,Mn as fe,Pt as Qt,S as er,Ti as me,Yr as tr,Zr as rr,ai as or,bi as ge,cr as nr,ea as ir,gi as ar,hi as he,hr as P,ni as X,oa as sr,oi as lr,pi as cr,qr as ye,ra as be,so as ve,ta as dr,ti as ur,ui as we,vi as pr,vo as b,w as fr,wi as xe,xi as mr,yi as Se,yr as gr,zt as Le}from"./datum-shift-CuY3ZyFy.js";import{At as hr,Ba as Ee,Dt as yr,E as br,M as vr,N as wr,Pt as xr,Ws as Sr,j as Lr,k as Er,na as kr,xa as Cr}from"./src-Bqef9FsP.js";import"./geo-editor-state--OQa35j7.js";import{o as ke}from"./label-number-format-NE2Oh4ML.js";import{r as Tr}from"./layer-filters-Byzg1hT0.js";import{n as Ir,t as Mr}from"./visibility-CpyteBju.js";import{Kt as Rr,Ut as Pr}from"./headless-Bq9gJY2V.js";import{M as Ar,t as Ce}from"./maplibre-raster-DDfYxPcy.js";import{t as zr}from"./binary-output-CVM0TAsG.js";import{t as Te}from"./processing-history-nMFDXGAW.js";import"./src-LSdRk4bb.js";import{n as Nr}from"./map-capture-Fyvliw1V.js";import{r as Ie}from"./whitebox-param-kind-EQT3KoVT.js";import{n as Or,t as _r}from"./whitebox-layer-inputs-BYkiCS3m.js";import{ct as jr,s as O,st as Fr}from"./usePlugins-C9W4_g-8.js";import{T as $r}from"./sidecar-client-C8cWOHmD.js";import{t as Gr}from"./model-tool-catalog-Bt1c9px3.js";import{t as Me}from"./mapbox-style-export-DJXP0BNL.js";import{u as Re}from"./xyz-url-HFhoZRRb.js";import{t as Vr}from"./colormap-colors-CgpNbnI2.js";import{a as G}from"./i18n-D99OL9AM.js";import{n as Br}from"./derived-geometry-CKksZ4Lv.js";import{n as Dr,t as Pe}from"./csv-CNyXUx9B.js";import{u as Ur}from"./maplibre-vector-CTx_A3rs.js";import{t as Hr}from"./preload-helper-CpbbYwza.js";function Wr(e){return e.map(t=>t.geojson&&Qt(t.geojson)?{...t,geojson:{...t.geojson}}:t)}async function Ae(e,t){const n=new Map(t),r=t?e.filter(o=>!t.has(o.id)):e;if(r.length>0)for(const[o,i]of await Ur(r))n.set(o,i);return jr(e,n)}async function ze(e){return Wr(await Ae(e))}var Yr=new Set(["geojson","flatgeobuf","geoparquet","vector-tiles","pmtiles","duckdb-query","deckgl-viz"]),Ne=new Set(["lidar","gaussian-splat","3d-tiles","video","image"]),V="#94a3b8",Oe=6,qr={centroid:"Centroids","bounding-box":"Bounding boxes","convex-hull":"Convex hulls",buffer:"Buffers"};function Jr(e,t={}){const n=[];for(const r of[...e].reverse()){if(!r.visible)continue;const o=_e(r,t);o.length!==0&&n.push({id:r.id,name:r.name,swatches:o})}return n}function _e(e,t={}){if(Ne.has(e.type))return[];if(Fe(e)){const n=je(e,t),r=m=>{if(!n)return m;const p=m.map(g=>g.label===void 0?{...g,label:e.name}:g),d=n.swatches.map(g=>({...g,label:n.fieldLabel?`${n.label} (${n.fieldLabel}): ${g.label??""}`:n.label}));return[...p,...d]},o=b(e.style,"vectorStyleMode"),i=b(e.style,"vectorStyleStops"),a=De(e),s=no(e)?we(e.style):null,l=s&&He(e)!=="line"?B(e.style)?.marker??void 0:void 0;if((o==="graduated"||o==="categorized")&&Array.isArray(i)&&i.length>0){const m=o==="categorized"?i.slice(0,100).map((y,f)=>f):Ye(i.map((y,f)=>f),Math.min(i.length,Oe)),p=m.map(y=>i[y]),d=Ue(oo(p,o),m),g=b(e.style,"vectorStyleProperty");return s&&o==="graduated"&&s.property===g?r([...io(d,p,s,l),...a]):r([...d,...s?ee(s,We(d,e.style),l):[],...a])}if(o==="rule-based"){const m=ro(e);if(m.length>0)return r([...m,...s?ee(s,We(m,e.style),l):[],...a])}return r(s?[...ee(s,b(e.style,"fillColor")||V,l),...a]:[B(e.style)??{color:b(e.style,"fillColor")},...a])}return[{color:V}]}function je(e,t={}){const n=b(e.style,"geometryGenerator"),r=Array.isArray(e.timeFilter)&&e.timeFilter.length>0||Array.isArray(e.embedFilter)&&e.embedFilter.length>0||Tr(e)!==null||cr(e.style)!==null,o=Array.isArray(e.metadata.nativeLayerIds)&&e.metadata.nativeLayerIds.length>0,i=e.metadata.sourceKind==="maplibre-gl-vector"&&typeof e.metadata.customLayerType=="string";if(n==="none"||e.type!=="geojson"||!e.geojson||e.metadata.externalDeckLayer===!0||o||i||e.style.extrusionEnabled||r)return null;const a=Br(e.geojson,n,b(e.style,"geometryGeneratorBufferDistance"),b(e.style,"geometryGeneratorBufferProperty"));if(!a||a.features.length===0)return null;const s=t.labels?.[n]??qr[n],l=b(e.style,"geometryGeneratorFillColor")||V;if(n!=="centroid")return{label:s,shape:"square",swatches:[{color:l,label:s}]};const m=Wt(e.style);if(!m)return{label:s,shape:"circle",swatches:[{color:l,label:s,size:Math.max(1,b(e.style,"geometryGeneratorCircleRadius"))}]};const p=t.formatValue??D;return{label:s,shape:"circle",fieldLabel:m.property,swatches:[0,.5,1].map(d=>({color:l,label:p(_(m.minValue,m.maxValue,d)),size:_(m.minRadius,m.maxRadius,d)}))}}function Fe(e){return Yr.has(e.type)||e.type==="mbtiles"&&e.metadata.tileType!=="raster"&&e.source.type!=="raster"}function B(e){if(b(e,"markerEnabled")!==!0||b(e,"pointRenderer")!=="single")return null;const t=b(e,"markerShape"),n=be(b(e,"markerColor"))??"#3b82f6";if(t==="custom"){const r=b(e,"markerSvg").trim();return r?{color:n,marker:{shape:t,color:n,svg:r}}:null}return{color:n,marker:{shape:t,color:n}}}function $e(e,t){return`${e}::${t}`}function Kr(e,t){return`${e}::p:${t}`}function Ge(e,t,n){const r=t.label??"";return t.panelRowIndex===void 0||n.customEntries?.[e]?r:Z(n.overrides[Kr(e,t.panelRowIndex)]?.label,r)}function Z(e,t){const n=e?.trim();return n||t}function Q(e){return e!==void 0&&e.trim()!==""}function Ve(e,t){if(t.length===0)return e;const n=new Map(e.map(i=>[i.id,i])),r=new Set,o=[];for(const i of t){const a=n.get(i);a&&!r.has(i)&&(o.push(a),r.add(i))}for(const i of e)r.has(i.id)||o.push(i);return o}function Xr(e,t){const n=Ve(e,t.order),r=[];for(const o of n){const i=t.overrides[o.id];if(i?.hidden)continue;const a=Z(i?.label,o.name);if(o.swatches.length<=1){r.push({id:o.id,name:a,swatches:o.swatches});continue}const s=[];o.swatches.forEach((l,m)=>{const p=t.overrides[$e(o.id,m)];if(p?.hidden)return;const d=Ge(o.id,l,t);s.push({color:l.color,label:Q(p?.label)?Z(p?.label,d):l.label===void 0&&d===""?void 0:d,marker:l.marker,size:l.size})}),s.length!==0&&r.push({id:o.id,name:a,swatches:s})}return r}function Be(e,t,n){const r={...e.overrides};return n.label===void 0&&!n.hidden?delete r[t]:r[t]=n,{...e,overrides:r}}function Zr(e,t,n,r){const o=e.overrides[t]??{},i=n.trim(),a=i===""||i===r.trim()?void 0:n;return Be(e,t,{...o,label:a})}function Qr(e,t){const n=e.overrides[t]??{},r=!n.hidden;return Be(e,t,{label:n.label,hidden:r?!0:void 0})}function eo(e,t,n,r){const o=[...t],i=o.indexOf(n);if(i<0)return e;const a=r==="up"?i-1:i+1;return a<0||a>=o.length?e:([o[i],o[a]]=[o[a],o[i]],{...e,order:o})}function to(e,t){const n=Ve(e,t.order),r=[];for(const o of n){const i=t.overrides[o.id],a=o.swatches.length<=1;r.push({key:o.id,layerId:o.id,kind:"entry",color:a?o.swatches[0]?.color:void 0,marker:a?o.swatches[0]?.marker:void 0,defaultLabel:o.name,label:Q(i?.label)?i?.label:o.name,hidden:!!i?.hidden,reorderable:!0}),!a&&o.swatches.forEach((s,l)=>{const m=$e(o.id,l),p=t.overrides[m],d=Ge(o.id,s,t);r.push({key:m,layerId:o.id,kind:"class",color:s.color,marker:s.marker,defaultLabel:d,label:Q(p?.label)?p?.label:d,hidden:!!p?.hidden,reorderable:!1})})}return r}function De(e){return!e.geojson||e.type==="deckgl-viz"||e.metadata.externalDeckLayer===!0||b(e.style,"diagramType")==="none"||Vt(e.geojson,e.style)?[]:b(e.style,"diagramFields").filter(t=>t.property!=="").map(t=>({color:t.color,label:t.property}))}function ro(e){const{rules:t,elseRule:n}=ye(e.style),r=Ye(t.map((i,a)=>a),Math.min(t.length,Oe)),o=Ue(r.map(i=>({color:t[i].color,label:t[i].label||JSON.stringify(t[i].filter)})),r);return n&&X(n.color)&&o.push({color:n.color,label:n.label||"Other",panelRowIndex:Math.min(t.length,100)}),o}function Ue(e,t){return e.map((n,r)=>{const o=t[r];return o!==void 0&&o<100?{...n,panelRowIndex:o}:n})}function oo(e,t){return e.map(n=>({color:n.color,label:n.label?.trim()||(t==="graduated"?`≥ ${D(n.value)}`:D(n.value))}))}function He(e){const t=typeof e.metadata?.geometryType=="string"?e.metadata.geometryType:null;if(t==="point"||t==="line"||t==="polygon")return t;const n=e.geojson?.features;if(!n||n.length===0)return null;for(const r of n.slice(0,200)){const o=r.geometry?.type??"";if(o==="Point"||o==="MultiPoint")return"point";if(o==="LineString"||o==="MultiLineString")return"line";if(o==="Polygon"||o==="MultiPolygon")return"polygon"}return null}function no(e){return He(e)!=="polygon"}function _(e,t,n){return e+(t-e)*n}function ee(e,t,n){return[0,.5,1].map(r=>({color:t,label:D(_(e.minValue,e.maxValue,r)),size:_(e.minRadius,e.maxRadius,r),...n?{marker:n}:{}}))}function io(e,t,n,r){return e.map((o,i)=>{const a=Number(t[i]?.value),s=Number(t[i+1]?.value),l=Number.isFinite(s)?(a+s)/2:a;if(!Number.isFinite(l))return o;const m=(l-n.minValue)/(n.maxValue-n.minValue);return{...o,size:_(n.minRadius,n.maxRadius,Math.min(1,Math.max(0,m))),...r?{marker:r}:{}}})}function We(e,t){return e.length>0?e[Math.floor(e.length/2)].color:b(t,"fillColor")||V}function Ye(e,t){if(e.length<=t||t<=1)return e.slice(0,t);const n=[];for(let r=0;r<t;r++)n.push(e[Math.round(r*(e.length-1)/(t-1))]);return n}function D(e){return typeof e=="number"?Number.isInteger(e)?String(e):e.toFixed(2):String(e??"")}var ao=new Set(["geojson","flatgeobuf","geoparquet","vector-tiles","pmtiles","duckdb-query","deckgl-viz"]),so=new Set(["lidar","gaussian-splat","3d-tiles","video","image"]);function qe(e){return ao.has(e.type)||so.has(e.type)?!1:e.type==="mbtiles"?e.metadata.tileType==="raster"||e.source.type==="raster":!0}var lo="#94a3b8";function co(e){return typeof e=="string"?e:null}function Je(e){if(qe(e))return"raster";const t=co(e.metadata?.geometryType);if(t==="point")return"circle";if(t==="line")return"line";if(t==="polygon")return"square";const n=e.geojson?.features;if(n&&n.length>0){let o=!1,i=!1,a=!1;for(const s of n.slice(0,500)){const l=s.geometry?.type??"";l.includes("Polygon")?o=!0:l.includes("LineString")?i=!0:l.includes("Point")&&(a=!0)}if(o)return"square";if(i)return"line";if(a)return"circle"}const r=gr(e);if(r){const o=nr(r.geometryType);return o==="point"?"circle":o==="line"?"line":"square"}return"square"}function uo(e){return{color:_e(e)[0]?.color??lo,shape:Je(e)}}var po=1024,Ke="viridis";function fo(e,t,n=po){const r=new Map;for(let o=0;o<e.length;o++){const i=e[o];if(Number.isNaN(i)||t!==null&&i===t)continue;const a=r.get(i);if(a===void 0){if(r.size>=n)return null;r.set(i,1)}else r.set(i,a+1)}return r}function mo(e){try{const t=new URL(e);return t.pathname+=".aux.xml",t.toString()}catch{return null}}function go(e){return e.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#0?39;|&apos;/g,"'").replace(/&amp;/g,"&")}function U(e,t){return e.match(new RegExp(`<${t}(?:\\s[^>]*)?>[\\s\\S]*?</${t}>`,"g"))??[]}function te(e,t){const n=new RegExp(`<${t}(?:\\s[^>]*)?>([\\s\\S]*?)</${t}>`).exec(e);return n?go(n[1]).trim():""}function H(e,t){const n=new RegExp(`^<[^>]*\\b${t}="([^"]*)"`).exec(e);if(!n)return null;const r=Number(n[1]);return Number.isFinite(r)?r:null}var ho=1,yo=2,bo=3,vo=5,wo=6,xo=7,So=8,Lo=new Set(["value"]),Eo=new Set(["count","histogram","pixelcount"]),ko=new Set(["label","name","class_name","classname"]);function Co(e,t=1){const n=U(e,"PAMRasterBand").find(c=>(H(c,"band")??1)===t)??null;if(!n)return null;const r=U(n,"GDALRasterAttributeTable")[0];if(!r)return null;let o=null,i=null,a=null,s=null,l=null,m=null;for(const c of U(r,"FieldDefn")){const u=H(c,"index");if(u===null)continue;const h=Number(te(c,"Usage")),v=te(c,"Name").toLowerCase();h===vo||h===bo?o??=u:h===ho?i??=u:h===yo?a??=u:h===wo?s??=u:h===xo?l??=u:h===So?m??=u:Lo.has(v)?o??=u:Eo.has(v)?i??=u:ko.has(v)&&(a??=u)}const p=H(r,"Row0Min"),d=H(r,"BinSize");if(o===null&&!(p!==null&&d!==null&&d>0))return null;const g=(c,u)=>{if(u===null)return null;const h=Number(c[u]);return Number.isFinite(h)?Math.max(0,Math.min(255,Math.round(h))):null},y=c=>(c.match(/<F(?:\s[^>]*)?\/>|<F(?:\s[^>]*)?>[\s\S]*?<\/F>/g)??[]).map(u=>u.endsWith("/>")?"":te(u,"F")),f=[];for(const[c,u]of U(r,"Row").entries()){const h=y(u),v=o===null?p+c*d:Number(h[o]);if(!Number.isFinite(v))continue;const L={value:v};if(i!==null){const x=Number(h[i]);Number.isFinite(x)&&x>=0&&(L.count=x)}a!==null&&h[a]&&(L.label=h[a]);const T=g(h,s),I=g(h,l),w=g(h,m);T!==null&&I!==null&&w!==null&&(L.color=sr({r:T,g:I,b:w})),f.push(L)}return f.length===0?null:f.sort((c,u)=>c.value-u.value)}var To=1,Io=2,Mo=9001,Ro=111132,Po=111320;function Ao(e){const t=Number(e.geoKeys.GTModelTypeGeoKey);if(t===To){const n=e.geoKeys.ProjLinearUnitsGeoKey;return n!==void 0&&Number(n)!==Mo?null:Math.abs(e.resX*e.resY)}if(t===Io){const n=e.height*e.resY/2,r=e.flipY?e.originY+n:e.originY-n;if(!Number.isFinite(r)||Math.abs(r)>90)return null;const o=Po*Math.cos(r*Math.PI/180);return Math.abs(e.resX*o*e.resY*Ro)}return null}function zo(e,t={}){const n=[...e.keys()].sort((i,a)=>i-a),r=new Map((t.rat??[]).map(i=>[i.value,i])),o=dr(ir(Ke).colors,n.length);return n.map((i,a)=>{const s=r.get(i);return{value:i,count:e.get(i)??0,label:s?.label??String(i),color:s?.color??t.palette?.get(i)??o[a]??"#808080"}})}function Xe(e){const t=e.metadata.rasterAttributeTable;if(!t||typeof t!="object"||Array.isArray(t))return null;const n=t,r=typeof n.band=="number"&&Number.isInteger(n.band)&&n.band>=1?n.band:null;if(r===null||!Array.isArray(n.rows))return null;const o=[];for(const i of n.rows){if(!i||typeof i!="object"||Array.isArray(i))continue;const a=i;if(typeof a.value!="number"||!Number.isFinite(a.value)||typeof a.count!="number"||!Number.isFinite(a.count)||a.count<0)continue;const s=typeof a.color=="string"?be(a.color):null;s&&o.push({value:a.value,count:a.count,label:typeof a.label=="string"?a.label:String(a.value),color:s})}return o.length===0||o.length>1024?null:(o.sort((i,a)=>i.value-a.value),{band:r,rows:o,pixelAreaM2:typeof n.pixelAreaM2=="number"&&Number.isFinite(n.pixelAreaM2)&&n.pixelAreaM2>0?n.pixelAreaM2:null})}function No(e){let t=.5;for(let r=1;r<e.length;r++)t=Math.min(t,(e[r]-e[r-1])/2);t>0||(t=.5);const n=[e[0]-t];for(let r=1;r<e.length;r++)n.push((e[r-1]+e[r])/2);return n.push(e[e.length-1]+t),n}function Oo(e){if(e.length===0||e.length>256)return null;let t=e.map(o=>o.value),n=e.map(o=>o.color);e.length===1&&(t=[t[0]-.25,t[0]+.25],n=[n[0],n[0]]);const r=No(t);return{symbology:{classified:!0,ramp:Ke,customColors:n,method:"manual",classCount:t.length,breaks:r},rescale:[[r[0],r[r.length-1]]]}}function _o(e,t){const n=e.reduce((i,a)=>i+a.count,0),r=["value","count","percent"];t!==null&&r.push("area_m2"),r.push("color","label");const o=[r.map(Pe).join(",")];for(const i of e){const a=[i.value,i.count,n>0?(i.count/n*100).toFixed(2):"0.00"];t!==null&&a.push((i.count*t).toFixed(1)),a.push(i.color,Dr(i.label)),o.push(a.map(Pe).join(","))}return o.join(`
+`)}var z="#94a3b8",jo=6,Ze="custom:";function Fo(e,t){return`${e}::p:${t}`}function E(e,t){const n=Math.abs(e),r=Math.round(n/100)/10,o={minimumFractionDigits:1,maximumFractionDigits:1};return r>=1e3?`${(e/1e6).toLocaleString(t,o)}M`:n>=1e4?`${(e/1e3).toLocaleString(t,o)}K`:Number.isInteger(e)?e.toLocaleString(t):e.toLocaleString(t,{maximumFractionDigits:2})}function Qe(e,t,n){const r=E(e[t],n);return t>=e.length-1?`≥ ${r}`:`${r} – ${E(e[t+1],n)}`}function et(e,t){const n=e?.label?.trim();return n||t}function re(e,t,n){return e+(t-e)*n}function $o(e,t,n,r){const o=e.slice(0,100);if(t==="categorized")return o.map(a=>({label:a.label?.trim()||String(a.value??""),color:a.color||z,shape:n}));const i=o.map(a=>Number(a.value));return o.map((a,s)=>({label:a.label?.trim()||Qe(i,s,r),color:a.color||z,shape:n}))}function Go(e,t){const{rules:n,elseRule:r}=ye(e.style),o=n.slice(0,100).map(i=>({label:i.label||JSON.stringify(i.filter),color:i.color,shape:t}));return r&&X(r.color)&&o.push({label:r.label||"Other",color:r.color,shape:t}),o}function oe(e){if(!Array.isArray(e)||e.length!==3)return null;const[t,n,r]=e;if(typeof t!="string"||!["<","<=",">",">=","==","!="].includes(t))return null;const o=l=>Array.isArray(l)&&l[0]==="get"&&typeof l[1]=="string"?l[1]:null,i=l=>typeof l=="number"||typeof l=="string"?l:null,a=o(n)??o(r),s=i(r)??i(n);return a===null||s===null?null:{op:o(n)===null?{"<":">","<=":">=",">":"<",">=":"<="}[t]??t:t,property:a,value:s}}function j(e,t){return typeof e=="number"?E(e,t):e}function Vo(e,t){if(Array.isArray(e)&&e[0]==="all"&&e.length===3){const o=oe(e[1]),i=oe(e[2]);if(o&&i&&o.property===i.property){const a=o.op.startsWith(">")?o:i.op.startsWith(">")?i:null,s=o.op.startsWith("<")?o:i.op.startsWith("<")?i:null;if(a&&s)return`${j(a.value,t)} – ${j(s.value,t)}`}}const n=oe(e);if(!n)return null;const r=j(n.value,t);return n.op==="=="?r:`${{"<":"<","<=":"≤",">":">",">=":"≥","!=":"≠"}[n.op]} ${r}`}function F(e){if(Array.isArray(e)){if(e[0]==="get"&&typeof e[1]=="string")return e[1];for(const t of e){const n=F(t);if(n)return n}}}function tt(e,t,n){if(!Array.isArray(e))return null;const r=Bo(e,t,n);if(r)return r;for(const o of e){const i=tt(o,t,n);if(i)return i}return null}function Bo(e,t,n){const r=e[0];if(r==="step"&&e.length>=5&&typeof e[2]=="string"){const o=e[2],i=[],a=[];for(let s=3;s+1<e.length;s+=2){const l=e[s],m=e[s+1];if(typeof l!="number"||typeof m!="string")return null;i.push(l),a.push(m)}return{rows:[{label:`< ${E(i[0],n)}`,color:o,shape:t},...a.map((s,l)=>({label:l+1<i.length?`${E(i[l],n)} – ${E(i[l+1],n)}`:`≥ ${E(i[l],n)}`,color:s,shape:t}))].slice(0,100),gradient:null,fieldLabel:F(e[1])}}if(r==="match"&&e.length>=5){const o=[];for(let a=2;a+1<e.length-1;a+=2){const s=e[a],l=e[a+1];if(typeof l!="string")return null;const m=Array.isArray(s)?s.map(p=>j(p,n)).join(", "):j(s,n);o.push({label:m,color:l,shape:t})}const i=e[e.length-1];return o.length===0?null:(typeof i=="string"&&o.push({label:"Other",color:i,shape:t}),{rows:o.slice(0,100),gradient:null,fieldLabel:F(e[1])})}if(r==="case"&&e.length>=4){const o=[];let i;for(let s=1;s+1<e.length;s+=2){const l=e[s],m=e[s+1];if(typeof m!="string")return null;o.push({label:Vo(l,n)??JSON.stringify(l),color:m,shape:t}),i??=F(l)}const a=e[e.length-1];return o.length===0?null:(typeof a=="string"&&o.push({label:"Other",color:a,shape:t}),{rows:o.slice(0,100),gradient:null,fieldLabel:i})}if(r==="interpolate"&&e.length>=7){const o=[],i=[];for(let a=3;a+1<e.length;a+=2){const s=e[a],l=e[a+1];if(typeof s!="number"||typeof l!="string")return null;o.push(s),i.push(l)}return i.length<2?null:{rows:[],gradient:{colors:i,minLabel:E(o[0],n),maxLabel:E(o[o.length-1],n)},fieldLabel:F(e[2])}}return null}function Do(e,t,n){const r=e.trim();if(!r)return null;let o;try{o=JSON.parse(r)}catch{return null}return tt(o,t,n)}function W(e,t,n,r,o,i){const a=n==="line"?"line":"circle";return[0,.5,1].map((s,l)=>({label:E(re(e.minValue,e.maxValue,s),r),color:t,shape:a,size:re(e.minRadius,e.maxRadius,s),...i?{marker:i}:{},...l===0&&o?{caption:o}:{}}))}function Uo(e,t){const n=(t-e.minValue)/(e.maxValue-e.minValue);return re(e.minRadius,e.maxRadius,Math.min(1,Math.max(0,n)))}function Ho(e,t,n,r){return e.map((o,i)=>{const a=Number(t[i]?.value),s=Number(t[i+1]?.value),l=Number.isFinite(s)?(a+s)/2:a;return Number.isFinite(l)?{...o,size:Uo(n,l),...r?{marker:r}:{}}:o})}function ne(e,t){return e.length>0?e[Math.floor(e.length/2)].color:b(t,"fillColor")||z}var Wo=["#1f2937","#9ca3af","#f9fafb"];function rt(e,t,n,r){const o=e?.customColors,i=[...o&&o.length>=2?o:r(e?.ramp??t)??Wo];return n?i.reverse():i}function ot(e,t){if(e.length===0)return[];if(t<=1)return t===1?[e[0]]:[];if(e.length===1)return Array(t).fill(e[0]);const n=[];for(let r=0;r<t;r++)n.push(e[Math.round(r*(e.length-1)/(t-1))]);return n}var Yo=new Set(["wms","wmts","xyz","arcgis","mbtiles"]);function nt(e){return!!e&&typeof e=="object"&&!Array.isArray(e)}function qo(e){const t=nt(e.metadata.rasterState)?e.metadata.rasterState:{},n=Array.isArray(t.rescale)?t.rescale[0]:null,r=Array.isArray(n)&&n.length===2&&typeof n[0]=="number"&&typeof n[1]=="number"?[n[0],n[1]]:null;return{mode:t.mode==="rgb"?"rgb":t.mode==="index"?"index":"single",colormap:typeof t.colormap=="string"?t.colormap:"",reversed:t.reversed===!0,rescale:r}}function Jo(e,t,n){const r=Ar(e);if(Yo.has(e.type)&&!nt(e.metadata.rasterState)&&!r)return{rows:[],gradient:null};const o=qo(e);if(r?.classified){const i=Xe(e),a=rt(r,o.colormap,o.reversed,n),s=Math.max(1,r.classCount),l=ot(a,s);if(i&&i.rows.length===s)return{rows:i.rows.slice(0,100).map((p,d)=>({label:p.label,color:p.color||l[d]||z,shape:"square"})),gradient:null};const m=r.breaks.slice(0,-1);return{rows:l.slice(0,100).map((p,d)=>({label:d<s-1?Qe(m,d,t):`${E(r.breaks[d],t)} – ${E(r.breaks[s],t)}`,color:p,shape:"square"})),gradient:null}}if(o.mode==="single"&&o.colormap!=="palette"||o.mode==="index"){const i=rt(r,o.colormap,o.reversed,n),a=o.rescale??(o.mode==="index"?[-1,1]:null);return{rows:[],gradient:{colors:ot(i,jo),minLabel:a?E(a[0],t):null,maxLabel:a?E(a[1],t):null}}}return{rows:[],gradient:null}}function Ko(e,t,n,r){const o=e.style,i=b(o,"vectorStyleMode"),a=b(o,"vectorStyleStops"),s=De(e).map(u=>({label:u.label,color:u.color,shape:"square"})),l=je(e,{labels:r,formatValue:u=>E(u,n)}),m=l?l.swatches.map((u,h)=>({label:l.fieldLabel?u.label??"":l.label,color:u.color,shape:l.shape,...u.size!==void 0?{size:u.size}:{},...h===0&&l.fieldLabel?{caption:`${l.label} · ${l.fieldLabel}`}:{}})):[];if(t==="circle"&&b(o,"pointRenderer")==="heatmap"){const u=ur(o);return{rows:[...s,...m],gradient:{colors:["rgba(0,0,0,0)",...u],minLabel:null,maxLabel:null},headerSwatch:null}}const p=t==="circle"||t==="line"?we(o):null,d=t==="circle"?B(o)?.marker:void 0;if((i==="graduated"||i==="categorized")&&a.length>0){const u=b(o,"vectorStyleProperty"),h=$o(a,i,t,n),v=p!==null&&i==="graduated"&&p.property===u;return{rows:[...v&&p?Ho(h,a,p,d):h,...p&&!v?W(p,ne(h,o),t,n,p.property===u?void 0:p.property,d):[],...s,...m],gradient:null,headerSwatch:null,fieldLabel:u||void 0,...i==="graduated"?{classification:{scheme:b(o,"vectorStyleClassificationScheme"),classCount:a.length}}:{}}}if(i==="rule-based"){const u=Go(e,t);if(u.length>0)return{rows:[...u,...p?W(p,ne(u,o),t,n,p.property,d):[],...s,...m],gradient:null,headerSwatch:null}}if(i==="expression"){const u=Do(b(o,"vectorStyleExpression"),t,n);if(u)return{rows:[...u.rows,...p?W(p,ne(u.rows,o),t,n,p.property===u.fieldLabel?void 0:p.property,d):[],...s,...m],gradient:u.gradient,headerSwatch:null,fieldLabel:u.fieldLabel}}const g=p?W(p,b(o,"fillColor")||z,t,n,void 0,d):[],y=B(o),f=y?{color:y.color,marker:y.marker}:{color:b(o,"fillColor")||z},c=p?p.property:void 0;return{rows:[...g,...s,...m],gradient:null,headerSwatch:f,fieldLabel:c}}function it(e){return e.items.slice(0,100).map(t=>({label:t.label,color:t.color,shape:t.shape??"square",...typeof t.size=="number"&&Number.isFinite(t.size)?{size:t.size}:{}}))}function Xo(e){const t=typeof e.opacity=="number"?e.opacity:1,n=Fe(e)?b(e.style,"fillOpacity"):1,r=t*(typeof n=="number"?n:1);return Math.min(1,Math.max(.15,r))}function Zo(e,t){if(t.length===0)return e;const n=new Map(e.map(i=>[i.id,i])),r=new Set,o=[];for(const i of t){const a=n.get(i);a&&!r.has(i)&&(o.push(a),r.add(i))}for(const i of e)r.has(i.id)||o.push(i);return o}function at(e,t,n={}){const{locale:r}=n,o=n.resolveColormapColors??(()=>null),i=t.customEntries??{},a=[];for(const l of[...e].reverse()){if(!l.visible)continue;const m=i[l.id];if(!m&&Ne.has(l.type))continue;const p=Je(l);let d,g=null,y=null,f,c,u=l.name;if(m)d=it(m),u=m.title?.trim()||l.name;else if(qe(l)){const h=Jo(l,r,o);d=h.rows,g=h.gradient,f=h.fieldLabel}else{const h=Ko(l,p,r,n.geometryGeneratorLabels);d=h.rows,g=h.gradient,y=h.headerSwatch,f=h.fieldLabel,c=h.classification}a.push(st(l.id,u,p,y,f,d,g,{config:t,custom:!!m,standalone:!1,opacity:m?1:Xo(l),classification:c}))}const s=new Set(e.map(l=>l.id));for(const[l,m]of Object.entries(i))s.has(l)||a.push(st(l,m.title?.trim()||"Legend","square",null,void 0,it(m),null,{config:t,custom:!0,standalone:!0,opacity:1}));return Zo(a,t.order)}function st(e,t,n,r,o,i,a,s){const{config:l}=s,m=l.overrides[e];return{id:e,name:et(m,t),defaultName:t,shape:n,headerSwatch:r,...o?{fieldLabel:o}:{},...s.classification?{classification:s.classification}:{},rows:i.map((p,d)=>{const g=Fo(e,d),y=l.overrides[g];return{key:g,...p.caption?{caption:p.caption}:{},label:et(y,p.label),defaultLabel:p.label,color:p.color,shape:p.shape,...p.marker?{marker:p.marker}:{},...p.size!==void 0?{size:p.size}:{},hidden:!!y?.hidden}}),gradient:a,opacity:s.opacity,custom:s.custom,standalone:s.standalone,hidden:!!m?.hidden}}function Qo(e,t,n){return{...e,customEntries:{...e.customEntries,[t]:n}}}function en(e,t){const n={...e.customEntries};delete n[t];const r={},o=`${t}::`;for(const[a,s]of Object.entries(e.overrides))a===t||a.startsWith(o)||(r[a]=s);const i={...e,overrides:r,order:e.order.filter(a=>a!==t),customEntries:n};return Object.keys(n).length===0&&delete i.customEntries,i}function tn(e,t){const n={title:t,entries:e.filter(r=>!r.hidden).map(r=>({title:r.name,...r.fieldLabel?{field:r.fieldLabel}:{},...r.headerSwatch?{color:r.headerSwatch.color,shape:r.shape}:{},items:r.rows.filter(o=>!o.hidden).map(o=>({label:o.label,color:o.color,shape:o.shape,...o.size!==void 0?{size:o.size}:{}})),...r.gradient?{gradient:{colors:r.gradient.colors,...r.gradient.minLabel!==null?{min:r.gradient.minLabel}:{},...r.gradient.maxLabel!==null?{max:r.gradient.maxLabel}:{}}}:{}}))};return JSON.stringify(n,null,2)}function rn(e){const t=e.trim();if(!t)return null;if(t.startsWith("{"))try{const r=JSON.parse(t);if(!r||typeof r!="object"||Array.isArray(r))return null;const o=[];for(const[i,a]of Object.entries(r)){if(typeof a!="string"||!i.trim()||!a.trim())return null;o.push({label:i,color:a.trim()})}return o.length>0?o:null}catch{return null}const n=[];for(const r of t.split(/\r?\n/)){const o=r.trim();if(!o)continue;const i=o.lastIndexOf(":"),a=o.lastIndexOf(","),s=i>=0?i:a;if(s<=0||s===o.length-1)return null;const l=o.slice(0,s).trim(),m=o.slice(s+1).trim();if(!l||!m)return null;n.push({label:l,color:m})}return n.length>0?n:null}function on(e){const t=new Set(Object.keys(e.customEntries??{}));let n=1;for(;t.has(`${Ze}${n}`);)n+=1;return`${Ze}${n}`}var lt="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",ct="__story_start__",dt="__story_end__";function nn(e,t){return e==="black"?"#000000":e==="blank"?t==="light"?"#fafafa":"#444444":null}var ut={center:[0,20],zoom:.6,pitch:0,bearing:0},pt={version:8,sources:{},layers:[{id:"background",type:"background",paint:{"background-color":"#ffffff"}}]};function an(e){const{storymap:t,basemapStyleUrl:n,projection:r="globe",layers:o,navToggleLabel:i="Toggle chapter list"}=e;if(t.chapters.length===0)throw new Error("Cannot export a story map with no chapters.");const a=new Map;for(const c of t.chapters[0].onChapterEnter)a.set(c.layerId,c.opacity);const s=e.markerImages??{},l=[],m={},p={zoom:t.chapters[0].location.zoom,locale:ke()};for(const c of mt(t,o)){if(c.capabilities?.export===!1)continue;const u=ft({...c,source:Le(c.source),metadata:Le(c.metadata),...c.sourcePath!==void 0?{sourcePath:K(c.sourcePath)}:{}}),h=yt(u,s[u.id]);if(!h)continue;const v=gt(u,p);v&&(m[u.id]=v,h.source.generateId=!0),l.push({id:u.id,source:h.source,layerSpec:h.layerSpec,...h.labelSpec?{labelSpec:h.labelSpec}:{},layerOpacity:u.visible?u.opacity:0,chapterZeroOpacity:a.get(u.id)})}const d=new Set(l.map(c=>c.id)),g={};for(const c of l){const u=s[c.id];c.layerSpec.type==="symbol"&&u&&(g[ie(c.id)]={url:u.dataUrl,pixelRatio:u.pixelRatio})}const y=l.some(c=>typeof c.source.url=="string"&&c.source.url.startsWith("cog://")),f=c=>c.filter(u=>d.has(u.layerId)).map(u=>({layer:u.layerId,opacity:u.opacity,...u.duration!==void 0?{duration:u.duration}:{}}));return hn({style:n?K(n):pt,projection:r,showMarkers:t.showMarkers,markerColor:t.markerColor,inset:t.inset,insetPosition:t.insetPosition,insetStyle:lt,insetZoom:1,theme:t.theme,auto:!1,hideChapterNav:t.hideChapterNav,startSlide:t.startSlide,endSlide:t.endSlide,globalView:ut,startStepId:ct,endStepId:dt,navToggleLabel:i,labelLayerSuffix:ae,fadeBase:cn(l),labelGlyphs:ht,markerImages:g,popups:m,title:t.title,subtitle:t.subtitle,byline:t.byline,footer:Re(t.footer),chapters:t.chapters.map(c=>({id:c.id,alignment:c.alignment,hidden:c.hidden,title:c.title,image:c.image?K(c.image):"",description:Re(c.description),location:{center:c.location.center,zoom:c.location.zoom,pitch:c.location.pitch,bearing:c.location.bearing},mapAnimation:c.mapAnimation,rotateAnimation:c.rotateAnimation,callback:"",onChapterEnter:f(c.onChapterEnter),onChapterExit:f(c.onChapterExit)}))},l.map(c=>{const u=`${c.id}-source`,h={...c.layerSpec,id:c.id,source:u,paint:$(c.layerSpec.paint,Y(c.layerSpec.type),c)},v=[`    map.addSource(${C(u)}, ${C(c.source)});`,`    map.addLayer(${C(h)});`];if(c.labelSpec){const L={...c.labelSpec,id:`${c.id}${ae}`,source:u,paint:$(c.labelSpec.paint,["text-opacity"],c)};v.push(`    addLabelLayer(${C(L)});`)}return v.join(`
+`)}).join(`
+`),y)}function ft(e){if(!e.fieldVisibility||!Object.values(e.fieldVisibility).some(r=>r==="excluded"))return e;const t=P(e);if(!t)return e;const n=Mr(t,e.fieldVisibility);return n===e.geojson?e:{...e,geojson:n,datasetId:void 0,geoarrow:void 0}}function mt(e,t){const n=new Set;for(const r of e.chapters){for(const o of r.onChapterEnter)n.add(o.layerId);for(const o of r.onChapterExit)n.add(o.layerId)}return t.filter(r=>r.visible||n.has(r.id))}function ie(e){return`geolibre-story-marker-${e}`}function sn(e){const t=typeof e.value=="string"?e.value.trim():"";return e.kind==="image"&&ue(e.value,!0)||e.kind==="auto"&&_t(e.value)?/^data:/i.test(t)?{l:e.label,k:"image",v:"",p:e.field}:{l:e.label,k:"image",v:"",u:t}:e.kind==="link"&&ue(e.value)?{l:e.label,k:"link",v:e.linkLabel??e.text,u:t}:{l:e.label,k:"text",v:e.text}}function gt(e,t){const{popup:n,geojson:r}=e;if(e.type!=="geojson"||!r||!n)return null;const o=Ut(n),i=jt(n);if(!o&&!i)return null;const a=e.fieldVisibility;return r.features.map(s=>{const l=s.properties??{},m={feature:s,fieldVisibility:a,zoom:t.zoom},{locale:p}=t,d={};if(o){d.t=Ht(e.name,l,n,m);const g=Gt(l,n,m);g!==null?d.b=g:d.r=pe(l,{popup:n,fieldVisibility:a,locale:p}).filter(y=>!(y.kind==="auto"&&Dt(y.value))).map(sn)}if(i){const g=pe(l,{popup:n,fieldVisibility:a,hover:!0,locale:p}),y=Bt(l,n,m);(g.length>0||y!==null)&&(d.ht=y??e.name,d.hr=g.map(f=>({l:f.label,k:"text",v:f.text})))}return d})}function C(e,t){return JSON.stringify(e,null,t).replace(/<\//g,"<\\/").replace(/<!--/g,"<\\!--")}var ae="::label",ht="https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf";function $(e,t,n){const r={...e},o=n.chapterZeroOpacity??n.layerOpacity;for(const i of t)r[i]=ln(r[i],o);return r}function ln(e,t){return e==null?t:typeof e=="number"?e*t:t===1?e:lr(e,n=>typeof n=="number"?n*t:["*",n,t])}function cn(e){const t={},n=(r,o,i)=>{const a={};for(const s of i){const l=o?.[s];l!==void 0&&(a[s]=l)}Object.keys(a).length>0&&(t[r]=a)};for(const r of e)n(r.id,r.layerSpec.paint,Y(r.layerSpec.type)),r.labelSpec&&n(`${r.id}${ae}`,r.labelSpec.paint,["text-opacity"]);return t}function dn(e){const t=me(e),n=ge(e);if(n>=1||typeof t!="string"||!X(t))return t;const r=t.trim().slice(1),[o,i,a]=[0,2,4].map(s=>Number.parseInt(r.slice(s,s+2),16));return`rgba(${o}, ${i}, ${a}, ${n})`}function Y(e){switch(e){case"fill":return["fill-opacity"];case"line":return["line-opacity"];case"circle":return["circle-opacity","circle-stroke-opacity"];case"symbol":return["icon-opacity"];case"fill-extrusion":return["fill-extrusion-opacity"];case"raster":return["raster-opacity"];default:return[]}}function yt(e,t){if(e.type==="geojson"){const r=P(e);if(r){const o=e.geojson?e:{...e,geojson:r},i=mn(o,t);if(!i)return null;const a=gn(o);return{source:{type:"geojson",data:r},layerSpec:i,...a?{labelSpec:a}:{}}}}const n=un(e)??pn(e);return n?{source:n,layerSpec:{type:"raster",paint:{"raster-opacity":1,"raster-brightness-min":b(e.style,"rasterBrightnessMin"),"raster-brightness-max":b(e.style,"rasterBrightnessMax"),"raster-saturation":b(e.style,"rasterSaturation"),"raster-contrast":b(e.style,"rasterContrast"),"raster-hue-rotate":b(e.style,"rasterHueRotate")}}}:null}function un(e){if(e.type!=="raster"&&e.type!=="xyz"&&e.type!=="wms"&&e.type!=="wmts")return null;const t=s=>typeof s=="string"&&/^https?:\/\//i.test(s),n=Array.isArray(e.source.tiles)?e.source.tiles.filter(t):[];let r=n,o=e.source.scheme==="tms"?"tms":"xyz";if(n.length>0)try{const s=$t(e,n);r=s.tiles,o=s.scheme}catch(s){if(!Ft(s))throw s;return null}const i=e.type==="raster"&&t(e.source.url)?e.source.url:null;if(r.length===0&&!i)return null;const a={type:"raster",...r.length>0?{tiles:r}:{url:i},tileSize:typeof e.source.tileSize=="number"?e.source.tileSize:256};return typeof e.source.minzoom=="number"&&(a.minzoom=e.source.minzoom),typeof e.source.maxzoom=="number"&&(a.maxzoom=e.source.maxzoom),o==="tms"&&(a.scheme="tms"),typeof e.source.attribution=="string"&&(a.attribution=e.source.attribution),Array.isArray(e.source.bounds)&&e.source.bounds.length===4&&e.source.bounds.every(s=>typeof s=="number"&&Number.isFinite(s))&&(a.bounds=e.source.bounds),a}function pn(e){if(e.type!=="cog")return null;const t=[e.source.url,e.sourcePath].find(n=>typeof n=="string"&&/^https?:\/\//i.test(n.trim()));return t?{type:"raster",url:`cog://${t.trim()}`,tileSize:256}:null}function fn(e){const t={polygon:0,line:0,point:0};for(const r of e.features){const o=bt(r.geometry);o&&t[o]++}let n=null;for(const r of["polygon","line","point"])t[r]>0&&(n===null||t[r]>t[n])&&(n=r);return n}function bt(e){if(!e)return null;switch(e.type){case"Polygon":case"MultiPolygon":return"polygon";case"LineString":case"MultiLineString":return"line";case"Point":case"MultiPoint":return"point";case"GeometryCollection":for(const t of e.geometries){const n=bt(t);if(n)return n}return null;default:return null}}function mn(e,t){if(!e.geojson)return null;const n=fn(e.geojson);if(!n)return null;if(n==="polygon")return e.style.extrusionEnabled?{type:"fill-extrusion",paint:{"fill-extrusion-color":tr(e.style),"fill-extrusion-opacity":b(e.style,"extrusionOpacity"),"fill-extrusion-height":rr(e.style),"fill-extrusion-base":Xt(e.style),"fill-extrusion-vertical-gradient":!0}}:{type:"fill",paint:{"fill-color":qt(e.style),"fill-opacity":xe(e.style,he(e.style,"fill-opacity",b(e.style,"fillOpacity"))),...ge(e.style)>0?{"fill-outline-color":dn(e.style)}:{}}};if(n==="line"){const r=pr(e.style);return{type:"line",paint:{"line-color":me(e.style),"line-width":or(e.style),"line-opacity":Se(e.style),...r?{"line-dasharray":r}:{},"line-blur":ar(e.style)}}}return t&&b(e.style,"markerEnabled")?{type:"symbol",layout:{"icon-image":ie(e.id),"icon-size":t.iconSize,"icon-allow-overlap":!0,"icon-ignore-placement":!0},paint:{"icon-opacity":1}}:{type:"circle",paint:{"circle-color":mr(e.style),"circle-radius":Zt(e.style),"circle-stroke-color":Kt(e.style),"circle-stroke-width":Jt(e.style,b(e.style,"strokeWidth")),"circle-opacity":xe(e.style,he(e.style,"marker-opacity",b(e.style,"fillOpacity"))),"circle-stroke-opacity":Se(e.style)}}}function gn(e){if(!e.style.labels?.enabled)return null;const{style:t}=Me({...e,opacity:1,visible:!0},e.geojson??null),n=t.layers.find(s=>s.type==="symbol"&&s.layout?.["text-field"]!==void 0);if(!n)return null;const{id:r,source:o,...i}=n,a={...i.layout};return delete a["text-font"],delete a.visibility,{...i,layout:a}}var vt="sha384-t1PE7x+ltzMRnLBdPzuY56UPewCP9ZGEFqEuaEa579Mq61Q0psO4LM+lNUFP5WqP",wt=`        // Labels borrow a font the basemap style already serves glyphs for (as
+        // the live map does), falling back to Noto Sans on a public glyph server
+        // when the basemap has no text layers (e.g. a blank or raster basemap).
+        // resolveLabelFont mirrors resolveTextFontFromStyleLayers in
+        // @geolibre/map's text-font.ts; keep the two in step.
+        var labelFont = null;
+        function addLabelLayer(spec) {
+            if (!labelFont) {
+                var style = map.getStyle();
+                labelFont = resolveLabelFont(style.layers) || ['Noto Sans Regular'];
+                // Swap the glyphs only when no basemap label reads them (or there
+                // are none), so a basemap label on a default or data-driven font
+                // keeps its glyph source.
+                var basemapText = (style.layers || []).some(function (layer) {
+                    return layer.type === 'symbol' && layer.layout && layer.layout['text-field'];
+                });
+                if (!style.glyphs || !basemapText) map.setGlyphs(config.labelGlyphs);
+            }
+            spec.layout['text-font'] = labelFont;
+            map.addLayer(spec);
+        }
+        function resolveLabelFont(layers) {
+            var operators = ['literal', 'get', 'has', 'at', 'in', 'case', 'match', 'coalesce', 'step', 'interpolate', 'let', 'var', 'concat', 'to-string', 'string', 'array', 'format'];
+            for (var i = 0; i < (layers || []).length; i++) {
+                var layer = layers[i];
+                if (layer.type !== 'symbol' || !layer.layout || !layer.layout['text-field']) continue;
+                var font = layer.layout['text-font'];
+                if (!Array.isArray(font)) continue;
+                var fonts = font[0] === 'literal' && Array.isArray(font[1]) ? font[1] : font;
+                if (fonts.length > 0 && fonts.every(function (f) { return typeof f === 'string'; }) && operators.indexOf(fonts[0]) === -1) return fonts;
+            }
+            return null;
+        }
+`,xt=`        // Feature popups and hover tooltips, from content resolved at export
+        // time (#2597). Everything is drawn as text; image and link URLs were
+        // validated as http(s) or inline raster images before export.
+        function popupRows(parent, rows, properties) {
+            (rows || []).forEach(function (row) {
+                var line = document.createElement('div'); line.className = 'sm-popup-row';
+                var label = document.createElement('span'); label.className = 'sm-popup-label'; label.textContent = row.l;
+                var value = document.createElement('span'); value.className = 'sm-popup-value';
+                // A "p" row was validated as an inline raster image at export.
+                var src = row.u || (row.p && properties && typeof properties[row.p] === 'string' ? properties[row.p].trim() : '');
+                if (row.k === 'image' && src) {
+                    var img = document.createElement('img'); img.src = src; img.alt = row.l; img.loading = 'lazy';
+                    value.appendChild(img);
+                } else if (row.k === 'link' && row.u) {
+                    var a = document.createElement('a'); a.href = row.u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = row.v;
+                    value.appendChild(a);
+                } else {
+                    value.textContent = row.v;
+                }
+                line.appendChild(label); line.appendChild(value); parent.appendChild(line);
+            });
+        }
+        function popupElement(title, body, rows, properties) {
+            var root = document.createElement('div'); root.className = 'sm-popup';
+            var heading = document.createElement('div'); heading.className = 'sm-popup-title'; heading.textContent = title;
+            root.appendChild(heading);
+            if (body) { var b = document.createElement('div'); b.className = 'sm-popup-body'; b.textContent = body; root.appendChild(b); }
+            popupRows(root, rows, properties);
+            return root;
+        }
+        // config.popupLayers (optional) maps a project layer's other MapLibre
+        // layers, such as a polygon's outline, to the id its popups are under.
+        function popupAt(layerId, feature) {
+            var list = config.popups[layerId] || config.popups[(config.popupLayers || {})[layerId]];
+            return list && feature && typeof feature.id === 'number' ? list[feature.id] : null;
+        }
+        function setupPopups() {
+            var ids = Object.keys(config.popups || {}).concat(Object.keys(config.popupLayers || {})).filter(function (id) { return map.getLayer(id); });
+            if (ids.length === 0) return;
+            var tooltip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'sm-tooltip', offset: 12 });
+            map.on('click', function (e) {
+                var hits = map.queryRenderedFeatures(e.point, { layers: ids });
+                for (var i = 0; i < hits.length; i++) {
+                    var entry = popupAt(hits[i].layer.id, hits[i]);
+                    if (entry && entry.t !== undefined) {
+                        tooltip.remove();
+                        new maplibregl.Popup({ maxWidth: '320px' }).setLngLat(e.lngLat).setDOMContent(popupElement(entry.t, entry.b, entry.r, hits[i].properties)).addTo(map);
+                        return;
+                    }
+                }
+            });
+            map.on('mousemove', function (e) {
+                var hits = map.queryRenderedFeatures(e.point, { layers: ids });
+                var entry = null;
+                for (var i = 0; i < hits.length && !entry; i++) {
+                    var candidate = popupAt(hits[i].layer.id, hits[i]);
+                    if (candidate && (candidate.ht !== undefined || candidate.t !== undefined)) entry = candidate;
+                }
+                map.getCanvas().style.cursor = entry ? 'pointer' : '';
+                if (entry && entry.ht !== undefined) {
+                    tooltip.setLngLat(e.lngLat).setDOMContent(popupElement(entry.ht, null, entry.hr)).addTo(map);
+                } else {
+                    tooltip.remove();
+                }
+            });
+            // Moving straight onto a chapter card fires no further map
+            // mousemove, so clear the tooltip when the pointer leaves the map.
+            map.on('mouseout', function () {
+                map.getCanvas().style.cursor = '';
+                tooltip.remove();
+            });
+        }
+`,St=`        .sm-popup { font-size: 12px; line-height: 1.4; max-width: 300px; color: #222; }
+        .sm-popup-title { font-weight: 600; margin: 0 16px 6px 0; }
+        .sm-popup-body { white-space: pre-wrap; }
+        .sm-popup-row { display: flex; gap: 6px; padding: 2px 0; border-top: 1px solid rgba(127,127,127,0.2); }
+        .sm-popup-label { flex: 0 0 40%; color: #666; overflow-wrap: anywhere; }
+        .sm-popup-value { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+        .sm-popup-value img { display: block; max-width: 100%; max-height: 200px; border-radius: 2px; }
+        .sm-tooltip .maplibregl-popup-content { pointer-events: none; }
+`;function hn(e,t,n){const r=n?`
+    <script src='https://unpkg.com/@geomatico/maplibre-cog-protocol@0.10.0/dist/index.js' integrity='${vt}' crossorigin='anonymous'><\/script>`:"",o=C(e,4);return`<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset='utf-8' />
+    <title>${Lt(String(e.title||"Story Map"))}</title>
+    <meta name='viewport' content='initial-scale=1,maximum-scale=1,user-scalable=no' />
+    <!-- SRI hashes are pinned to the versions above; update both together. -->
+    <script src='https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js' integrity='sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp' crossorigin='anonymous'><\/script>
+    <link href='https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css' rel='stylesheet' integrity='sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK' crossorigin='anonymous' />
+    <script src="https://unpkg.com/scrollama@3.2.0/build/scrollama.js" integrity="sha384-cQr5Cx9W8UDNyE09swPH4QMork1pq5sHUzY32DbxJ/WpWFSpr2MG8FGs/3pMjp2S" crossorigin="anonymous"><\/script>${r}
+    <style>
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        a, a:hover, a:visited { color: #0071bc; }
+        #map { top: 0; height: 100vh; width: 100vw; position: fixed; }
+        #header { margin: auto; width: 100%; position: relative; z-index: 5; }
+        #header h1, #header h2, #header p { margin: 0; padding: 2vh 2vw; text-align: center; }
+        #footer { width: 100%; min-height: 5vh; padding: 2vh 0; text-align: center; line-height: 25px; font-size: 13px; position: relative; z-index: 5; }
+        #features { padding-top: 10vh; padding-bottom: 10vh; }
+        .hidden { visibility: hidden; }
+        .centered { width: 50vw; margin: 0 auto; }
+        .lefty { width: 33vw; margin-left: 5vw; }
+        .righty { width: 33vw; margin-left: 62vw; }
+        .fully { width: 100%; margin: auto; }
+        .light { color: #444; background-color: #fafafa; }
+        .dark { color: #fafafa; background-color: #444; }
+        .step { padding-bottom: 50vh; opacity: 0.25; transition: opacity 0.3s; }
+        .step.active { opacity: 0.95; }
+        /* Start/closing slides are empty full-height scroll targets (#998). */
+        .sm-slide-step { min-height: 90vh; padding-bottom: 0; }
+        /* Solid cover painted over the map for a blank/black slide; below the
+           nav, and pointer-events:none so the page still scrolls. */
+        #slide-cover { position: fixed; inset: 0; z-index: 15; display: none; pointer-events: none; }
+        /* The start slide keeps the story's title block, above its cover. */
+        #header.sm-over-cover { z-index: 16; }
+        .sm-card { position: relative; display: flex; flex-direction: column; max-height: 70vh; line-height: 22px; font-size: 14px; border-radius: 6px; box-shadow: 0 6px 20px rgba(0,0,0,0.25); overflow: hidden; }
+        .sm-bar { display: flex; align-items: center; gap: 6px; padding: 7px 10px; cursor: move; user-select: none; touch-action: none; font-weight: 600; font-size: 13px; border-bottom: 1px solid rgba(127,127,127,0.25); }
+        .sm-grip { opacity: 0.5; flex-shrink: 0; }
+        .sm-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sm-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 18px; }
+        .sm-body p { margin: 0; }
+        .sm-body img { width: 100%; max-height: 38vh; object-fit: cover; border-radius: 2px; }
+        .sm-resize { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; }
+        .sm-resize::after { content: ''; position: absolute; right: 4px; bottom: 4px; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; opacity: 0.5; }
+        #nav { position: fixed; left: 12px; top: 52px; max-height: calc(100vh - 64px); width: 220px; overflow-y: auto; z-index: 20; border-radius: 6px; padding: 6px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); font-size: 13px; }
+        #nav.dark { background: rgba(40,40,40,0.85); color: #fafafa; }
+        #nav.light { background: rgba(250,250,250,0.92); color: #444; }
+        #nav.hidden-nav { display: none; }
+        /* Toggle button for the chapter list (#995). */
+        #nav-toggle { position: fixed; left: 12px; top: 12px; z-index: 21; width: 32px; height: 32px; border: none; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+        #nav-toggle.dark { background: rgba(40,40,40,0.85); color: #fafafa; }
+        #nav-toggle.light { background: rgba(250,250,250,0.92); color: #444; }
+        .nav-item { display: flex; gap: 8px; align-items: center; padding: 7px 9px; border-radius: 4px; cursor: pointer; }
+        .nav-item:hover { background: rgba(127,127,127,0.18); }
+        .nav-item.active { background: rgba(63,177,206,0.22); font-weight: 600; }
+        .nav-num { width: 20px; height: 20px; border-radius: 50%; background: rgba(127,127,127,0.3); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+        .nav-item.active .nav-num { background: #3fb1ce; color: #fff; }
+        .nav-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        /* Keep the nav toggle reachable on small screens so the chapter list
+           stays discoverable; only cap the pane width to the viewport. */
+        @media (max-width: 750px) { .centered, .lefty, .righty, .fully { width: 90vw; margin: 0 auto; } #nav { width: auto; max-width: calc(100vw - 24px); } }
+        /* While the chapter list is open, start left-hand and full-width cards
+           past it (12px inset + 220px list + 12px gap) so the list never covers
+           a card's title (#3477). Small screens keep the centered column. */
+        @media (min-width: 751px) {
+            body.sm-nav-open .lefty { margin-left: max(5vw, 244px); }
+            body.sm-nav-open .fully { margin-left: 244px; width: calc(100% - 244px); }
+        }
+        .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,
+        .maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas { touch-action: unset; }
+        #inset-map { position: fixed; width: 180px; height: 180px; border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 4px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); z-index: 10; }
+        #inset-map.top-left { top: 10px; left: 10px; }
+        #inset-map.top-right { top: 10px; right: 10px; }
+        #inset-map.bottom-left { bottom: 30px; left: 10px; }
+        #inset-map.bottom-right { bottom: 30px; right: 10px; }
+        /* The story column scrolls over the fixed map; let clicks outside the
+           cards reach the map so feature popups open (#2597). Wheel and touch
+           scrolling still move the page. */
+        #story { pointer-events: none; }
+        #header, #footer, .sm-card { pointer-events: auto; }
+${St}        .inset-marker { width: 12px; height: 12px; background-color: #ff6b6b; border: 2px solid white; border-radius: 50%; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+    <div id="story"></div>
+
+    <script>
+        var config = ${o};
+    <\/script>
+    <script>
+        var layerTypes = {
+            'fill': ['fill-opacity'],
+            'line': ['line-opacity'],
+            'circle': ['circle-opacity', 'circle-stroke-opacity'],
+            'symbol': ['icon-opacity', 'text-opacity'],
+            'raster': ['raster-opacity'],
+            'fill-extrusion': ['fill-extrusion-opacity'],
+            'heatmap': ['heatmap-opacity'],
+            'hillshade': ['hillshade-exaggeration']
+        };
+        var alignments = { 'left': 'lefty', 'center': 'centered', 'right': 'righty', 'full': 'fully' };
+
+        function getLayerPaintType(layer) { var sl = map.getLayer(layer); return sl ? layerTypes[sl.type] : null; }
+        // Mirrors scaleStoryOpacity in storymap-export.ts; keep the two in step.
+        function scaleOpacity(base, opacity) {
+            if (base === undefined || base === null) return opacity;
+            if (typeof base === 'number') return base * opacity;
+            if (opacity === 1) return base;
+            var scale = function (output) { return typeof output === 'number' ? output * opacity : ['*', output, opacity]; };
+            if (Array.isArray(base) && base[0] === 'step' && Array.isArray(base[1]) && base[1][0] === 'zoom') {
+                var out = ['step', base[1], scale(base[2])];
+                for (var i = 3; i < base.length; i += 2) out.push(base[i], scale(base[i + 1]));
+                return out;
+            }
+            return scale(base);
+        }
+        function fadeLayer(id, opacity, duration) {
+            if (!map.getLayer(id)) return;
+            var paintProps = getLayerPaintType(id);
+            if (!paintProps) return;
+            var base = (config.fadeBase && config.fadeBase[id]) || {};
+            paintProps.forEach(function (prop) {
+                if (duration) {
+                    map.setPaintProperty(id, prop + '-transition', { duration: duration });
+                }
+                // Hillshade exaggeration is not an opacity the style scales.
+                var value = /-opacity$/.test(prop) ? scaleOpacity(base[prop], opacity) : opacity;
+                map.setPaintProperty(id, prop, value);
+            });
+        }
+        // A layer's text labels live in a companion symbol layer that fades with it.
+        function setLayerOpacity(layer) {
+            fadeLayer(layer.layer, layer.opacity, layer.duration);
+            fadeLayer(layer.layer + config.labelLayerSuffix, layer.opacity, layer.duration);
+        }
+${wt}
+        var story = document.getElementById('story');
+        var features = document.createElement('div');
+        features.setAttribute('id', 'features');
+        var header = document.createElement('div');
+
+        if (config.title) { var t = document.createElement('h1'); t.innerText = config.title; header.appendChild(t); }
+        if (config.subtitle) { var s = document.createElement('h2'); s.innerText = config.subtitle; header.appendChild(s); }
+        if (config.byline) { var b = document.createElement('p'); b.innerText = config.byline; header.appendChild(b); }
+        if (header.children.length > 0) { header.classList.add(config.theme); header.setAttribute('id', 'header'); story.appendChild(header); }
+
+        function makeDraggable(handle, card) {
+            var dx = 0, dy = 0;
+            handle.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                var sx = e.clientX, sy = e.clientY, bx = dx, by = dy;
+                function move(ev) { dx = bx + (ev.clientX - sx); dy = by + (ev.clientY - sy); card.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; }
+                function up() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); }
+                window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+            });
+            handle.addEventListener('dblclick', function () { dx = 0; dy = 0; card.style.transform = ''; });
+        }
+        function makeResizable(handle, card) {
+            handle.addEventListener('pointerdown', function (e) {
+                e.preventDefault(); e.stopPropagation();
+                var sx = e.clientX, sy = e.clientY, r = card.getBoundingClientRect(), bw = r.width, bh = r.height;
+                function move(ev) { card.style.width = Math.max(200, bw + (ev.clientX - sx)) + 'px'; card.style.height = Math.max(120, bh + (ev.clientY - sy)) + 'px'; }
+                function up() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); }
+                window.addEventListener('pointermove', move); window.addEventListener('pointerup', up);
+            });
+        }
+
+        // Optional intro/outro slides are empty full-height scroll targets;
+        // their treatment (cover or camera) is applied on enter (#998).
+        function makeSlideStep(id) {
+            var s = document.createElement('div');
+            s.className = 'step sm-slide-step';
+            s.setAttribute('id', id);
+            return s;
+        }
+        if (config.startSlide && config.startSlide !== 'none') features.appendChild(makeSlideStep(config.startStepId));
+
+        config.chapters.forEach(function (record, idx) {
+            var container = document.createElement('div');
+            container.setAttribute('id', record.id);
+            container.classList.add('step');
+            container.classList.add(alignments[record.alignment] || 'centered');
+            // Don't pre-activate chapter 1 when a start slide opens the story, so
+            // its active state isn't shown during the intro slide (#998 review).
+            if (idx === 0 && !(config.startSlide && config.startSlide !== 'none')) container.classList.add('active');
+            if (record.hidden) container.classList.add('hidden');
+
+            var card = document.createElement('div');
+            card.className = 'sm-card ' + config.theme;
+
+            var bar = document.createElement('div');
+            bar.className = 'sm-bar';
+            var grip = document.createElement('span'); grip.className = 'sm-grip'; grip.textContent = '☰';
+            var barTitle = document.createElement('span'); barTitle.className = 'sm-title'; barTitle.innerText = record.title || ('Chapter ' + (idx + 1));
+            bar.appendChild(grip); bar.appendChild(barTitle);
+            makeDraggable(bar, card);
+            card.appendChild(bar);
+
+            var body = document.createElement('div');
+            body.className = 'sm-body';
+            if (record.image) { var img = new Image(); img.src = record.image; body.appendChild(img); }
+            if (record.description) { var p = document.createElement('p'); p.innerHTML = record.description; body.appendChild(p); }
+            card.appendChild(body);
+
+            var rz = document.createElement('div'); rz.className = 'sm-resize';
+            makeResizable(rz, card);
+            card.appendChild(rz);
+
+            container.appendChild(card);
+            features.appendChild(container);
+        });
+        if (config.endSlide && config.endSlide !== 'none') features.appendChild(makeSlideStep(config.endStepId));
+        story.appendChild(features);
+
+        // Navigation pane: list chapters and jump to one on click.
+        var nav = document.createElement('div');
+        nav.id = 'nav';
+        nav.className = config.theme;
+        config.chapters.forEach(function (record, idx) {
+            var item = document.createElement('div');
+            item.className = 'nav-item' + ((idx === 0 && !(config.startSlide && config.startSlide !== 'none')) ? ' active' : '');
+            item.setAttribute('data-id', record.id);
+            var num = document.createElement('span'); num.className = 'nav-num'; num.innerText = (idx + 1);
+            var t = document.createElement('span'); t.className = 'nav-title'; t.innerText = record.title || ('Chapter ' + (idx + 1));
+            item.appendChild(num); item.appendChild(t);
+            item.addEventListener('click', function () {
+                var c = document.getElementById(record.id);
+                var card = c && c.querySelector('.sm-card');
+                (card || c).scrollIntoView({ block: 'center' });
+            });
+            nav.appendChild(item);
+        });
+        document.body.appendChild(nav);
+        var navItems = nav.querySelectorAll('.nav-item');
+
+        // Toggle button so the chapter list can be opened/closed; it starts
+        // collapsed for a "discoverable chapters" story (#995).
+        var navToggle = document.createElement('button');
+        navToggle.id = 'nav-toggle';
+        navToggle.className = config.theme;
+        navToggle.type = 'button';
+        navToggle.title = config.navToggleLabel;
+        navToggle.setAttribute('aria-label', config.navToggleLabel);
+        // aria-pressed mirrors the in-app presenter so assistive tech announces
+        // whether the chapter list is open (#995). It is true when the nav shows.
+        navToggle.setAttribute('aria-pressed', config.hideChapterNav ? 'false' : 'true');
+        navToggle.textContent = '☰';
+        navToggle.addEventListener('click', function () {
+            var nowHidden = nav.classList.toggle('hidden-nav');
+            document.body.classList.toggle('sm-nav-open', !nowHidden);
+            navToggle.setAttribute('aria-pressed', nowHidden ? 'false' : 'true');
+        });
+        document.body.appendChild(navToggle);
+        if (config.hideChapterNav) nav.classList.add('hidden-nav');
+        else document.body.classList.add('sm-nav-open');
+
+        // Solid cover for a blank/black start or closing slide (#998).
+        var cover = document.createElement('div');
+        cover.id = 'slide-cover';
+        document.body.appendChild(cover);
+        function slideBg(mode) {
+            if (mode === 'black') return '#000000';
+            if (mode === 'blank') return config.theme === 'light' ? '#fafafa' : '#444444';
+            return null;
+        }
+
+        var footer = document.createElement('div');
+        if (config.footer) { var f = document.createElement('p'); f.innerHTML = config.footer; footer.appendChild(f); }
+        if (footer.children.length > 0) { footer.classList.add(config.theme); footer.setAttribute('id', 'footer'); story.appendChild(footer); }
+
+        // Apply the start slide's initial state during DOM construction (before
+        // map load) so a slow style/tile load can't flash the story footer or an
+        // uncovered map on the start slide (#998 review). The start slide is the
+        // story's opening screen, so its title block stays, above the cover.
+        if (config.startSlide && config.startSlide !== 'none') {
+            var startHeaderEl = document.getElementById('header');
+            if (startHeaderEl) startHeaderEl.classList.add('sm-over-cover');
+            var startFooterEl = document.getElementById('footer');
+            if (startFooterEl) startFooterEl.classList.add('hidden');
+            var startBg = slideBg(config.startSlide);
+            if (startBg) { cover.style.background = startBg; cover.style.display = 'block'; }
+        }
+
+        // Shape right-to-left scripts (Arabic, Hebrew, Persian, …) correctly so
+        // basemap labels are not rendered reversed. Lazy-loaded, so it only
+        // downloads when an RTL label is actually encountered. The URL is loaded
+        // by a Web Worker via importScripts(), which (unlike a <script> tag)
+        // cannot carry an SRI integrity hash; we pin the exact version instead,
+        // matching the CDN trust already extended to maplibre-gl/scrollama above.
+        if (maplibregl.getRTLTextPluginStatus?.() === 'unavailable') {
+            // MapLibre GL v4+ signature is (url, lazy?) returning a Promise; the
+            // lazy flag is the SECOND arg, and the Promise must be caught.
+            maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.4.0/dist/mapbox-gl-rtl-text.js', true).catch(function (e) { console.error('[GeoLibre] RTL plugin failed', e); });
+        }
+
+        // For a global start slide, open the map (and inset/markers) at the
+        // global view rather than chapter 0, so a slow style/tile load doesn't
+        // flash chapter 0's view before the load handler flies out (#998 review).
+        var openLocation = config.startSlide === 'global' ? config.globalView : config.chapters[0].location;
+
+        // Read Cloud Optimized GeoTIFF layers straight from their URL (#2597).
+        if (typeof MaplibreCOGProtocol !== 'undefined') {
+            maplibregl.addProtocol('cog', MaplibreCOGProtocol.cogProtocol);
+        }
+
+        var map = new maplibregl.Map({
+            container: 'map',
+            style: config.style,
+            center: openLocation.center,
+            zoom: openLocation.zoom,
+            bearing: openLocation.bearing,
+            pitch: openLocation.pitch,
+            interactive: false
+        });
+
+        var insetMap = null, insetMarker = null;
+        if (config.inset) {
+            var insetContainer = document.createElement('div');
+            insetContainer.id = 'inset-map';
+            insetContainer.classList.add(config.insetPosition || 'bottom-left');
+            document.body.appendChild(insetContainer);
+            insetMap = new maplibregl.Map({ container: 'inset-map', style: config.insetStyle, center: openLocation.center, zoom: config.insetZoom || 1, interactive: false, attributionControl: false });
+            var markerEl = document.createElement('div');
+            markerEl.className = 'inset-marker';
+            insetMarker = new maplibregl.Marker({ element: markerEl }).setLngLat(openLocation.center).addTo(insetMap);
+            // The global overview shows no marker; hide it immediately.
+            if (config.startSlide === 'global') insetMarker.getElement().style.visibility = 'hidden';
+        }
+
+        var marker = null;
+        if (config.showMarkers) {
+            marker = new maplibregl.Marker({ color: config.markerColor });
+            marker.setLngLat(openLocation.center).addTo(map);
+            if (config.startSlide === 'global') marker.getElement().style.visibility = 'hidden';
+        }
+
+${xt}
+        var scroller = scrollama();
+        var cameraToken = 0;
+        // Set once the start slide is initialized synchronously on load, so the
+        // first (redundant) Scrollama enter for it is skipped (#998 review).
+        var startSlideInitialized = false;
+
+        map.once('load', function () {
+            // Match the in-app projection (globe by default) so the exported
+            // story does not silently fall back to 2D Mercator (#917).
+            try {
+                map.setProjection({ type: config.projection || 'globe' });
+            } catch (e) {
+                console.error('[GeoLibre] projection failed', e);
+            }
+            // Register the baked marker sprites. Symbol layers added below lay
+            // out again once their image arrives, so no need to wait (#2597).
+            Object.keys(config.markerImages || {}).forEach(function (id) {
+                var entry = config.markerImages[id];
+                var img = new Image();
+                img.onload = function () {
+                    if (!map.hasImage(id)) map.addImage(id, img, { pixelRatio: entry.pixelRatio });
+                };
+                img.src = entry.url;
+            });
+${t}
+            setupPopups();
+
+            // Drive a start/closing slide (#998): blank/black paint a solid
+            // cover over the map; global zooms out; "adjacent" previews the
+            // first chapter (start) or holds the last chapter (end) with the
+            // text hidden.
+            // Hide/show the map (and inset) markers. The "global" overview slide
+            // is a clean world view, so its marker is hidden; chapters and the
+            // adjacent preview keep theirs.
+            function setMarkersVisible(visible) {
+                var value = visible ? '' : 'hidden';
+                if (marker) marker.getElement().style.visibility = value;
+                if (insetMarker) insetMarker.getElement().style.visibility = value;
+            }
+
+            // Hide/show the story title/byline/footer chrome, matching the
+            // in-app presenter. Slides carry no chapter text: the closing slide
+            // hides the header and footer, while the start slide keeps the
+            // title block (raised above a blank/black cover) and hides the footer.
+            function setChromeHidden(hidden, keepTitle) {
+                var headerEl = document.getElementById('header');
+                var footerEl = document.getElementById('footer');
+                if (headerEl) {
+                    headerEl.classList.toggle('hidden', hidden && !keepTitle);
+                    headerEl.classList.toggle('sm-over-cover', hidden && !!keepTitle);
+                }
+                if (footerEl) footerEl.classList.toggle('hidden', hidden);
+            }
+
+            function enterSlide(mode, isStart) {
+                navItems.forEach(function (it) { it.classList.remove('active'); });
+                map.stop();
+                ++cameraToken;
+                setChromeHidden(true, isStart);
+                var bg = slideBg(mode);
+                if (bg) { cover.style.background = bg; cover.style.display = 'block'; return; }
+                cover.style.display = 'none';
+                // The export never ships with zero chapters (buildStoryMapHtml
+                // throws first), but fall back to the global view defensively so
+                // an "adjacent" slide can never read an undefined location.
+                var adjacent = isStart
+                    ? config.chapters[0]
+                    : config.chapters[config.chapters.length - 1];
+                var loc = mode === 'global'
+                    ? config.globalView
+                    : ((adjacent && adjacent.location) || config.globalView);
+                map.flyTo(loc);
+                // Global overview shows no marker; adjacent preview keeps it.
+                if (mode === 'global') {
+                    setMarkersVisible(false);
+                } else {
+                    setMarkersVisible(true);
+                    if (config.showMarkers && marker) marker.setLngLat(loc.center);
+                    if (insetMap && insetMarker) { insetMap.setCenter(loc.center); insetMarker.setLngLat(loc.center); }
+                }
+            }
+
+            scroller.setup({ step: '.step', offset: 0.5 })
+                .onStepEnter(function (response) {
+                    var id = response.element.id;
+                    response.element.classList.add('active');
+                    if (id === config.startStepId || id === config.endStepId) {
+                        // Skip the redundant first enter for the start slide that
+                        // was already initialized synchronously on load, so
+                        // global/adjacent modes don't fly the camera twice.
+                        if (id === config.startStepId && startSlideInitialized) {
+                            startSlideInitialized = false;
+                            return;
+                        }
+                        enterSlide(id === config.startStepId ? config.startSlide : config.endSlide, id === config.startStepId);
+                        return;
+                    }
+                    cover.style.display = 'none';
+                    setChromeHidden(false);
+                    var idx = config.chapters.findIndex(function (c) { return c.id === id; });
+                    var chapter = config.chapters[idx];
+                    if (!chapter) return;
+                    navItems.forEach(function (it) { it.classList.toggle('active', it.getAttribute('data-id') === id); });
+                    // Cancel any in-progress move (e.g. a prior chapter's rotation)
+                    // and bump the token so its pending moveend handler is ignored.
+                    map.stop();
+                    var token = ++cameraToken;
+                    map[chapter.mapAnimation || 'flyTo'](chapter.location);
+                    // Re-show the marker in case a preceding global slide hid it.
+                    setMarkersVisible(true);
+                    if (config.showMarkers && marker) marker.setLngLat(chapter.location.center);
+                    if (insetMap && insetMarker) { insetMap.setCenter(chapter.location.center); insetMarker.setLngLat(chapter.location.center); }
+                    if (chapter.onChapterEnter.length > 0) chapter.onChapterEnter.forEach(setLayerOpacity);
+                    if (chapter.rotateAnimation) {
+                        map.once('moveend', function () {
+                            if (token !== cameraToken) return;
+                            var bearing = map.getBearing();
+                            map.rotateTo(bearing + 180, { duration: 30000, easing: function (t) { return t; } });
+                        });
+                    }
+                })
+                .onStepExit(function (response) {
+                    response.element.classList.remove('active');
+                    var chapter = config.chapters.find(function (c) { return c.id === response.element.id; });
+                    if (!chapter) return;
+                    if (chapter.onChapterExit.length > 0) chapter.onChapterExit.forEach(setLayerOpacity);
+                });
+
+            // Set the start slide's camera deterministically on load, mirroring
+            // the in-app presenter's first step (#998). This runs synchronously
+            // before Scrollama's first (async) onStepEnter fires for the in-view
+            // start slide, so the flag below skips that redundant second enter
+            // (which would otherwise fly the camera twice for global/adjacent).
+            if (config.startSlide && config.startSlide !== 'none') {
+                enterSlide(config.startSlide, true);
+                startSlideInitialized = true;
+            }
+        });
+
+        window.addEventListener('resize', scroller.resize);
+    <\/script>
+</body>
+
+</html>
+`}function Lt(e){return e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}var yn="::label";function Et(e,t=[]){return fe(e,t).filter(n=>n.visible)}function bn(e){return!!e&&typeof e=="object"&&e.type==="FeatureCollection"&&Array.isArray(e.features)}function vn(e,t){const n=new Map(t.map(i=>[i.id,i]));let r=!1;const o=e.layers.map(i=>{if(i.type!=="geojson"||P(i,{cache:!0}))return i;const a=i.metadata?.embeddedGeoJSON,s=bn(a)?a:P(n.get(i.id));return s?(r=!0,{...i,geojson:s}):i});return r?{...e,layers:o}:e}function wn(e,t){const n=fr({identify:t})?.identify;return n===void 0?e:{...e,interaction:{...e.interaction,identify:n}}}function xn(e,t,n){return e.filter(r=>!r.hidden&&(r.standalone||t.has(r.id))).map(r=>({name:r.name,shape:r.shape,color:r.rows.length===0&&!r.gradient?r.headerSwatch?.color??null:null,...r.fieldLabel?{caption:r.fieldLabel}:{},rows:r.rows.filter(o=>!o.hidden).map(o=>({label:o.label,color:o.color,shape:o.shape,...o.size!==void 0?{size:o.size}:{}})),gradient:r.gradient?{colors:r.gradient.colors,min:r.gradient.minLabel??n.low,max:r.gradient.maxLabel??n.high}:null,opacity:r.opacity}))}function Sn(e){const t=Yt(Ir(e.project)),n=e.markerImages??{},r=t.mapView,o={zoom:r.zoom,locale:ke()},i=[],a=[],s={},l={},m={},p=[];let d=!1;const g=new Set;for(const f of Et(t.layers,t.layerGroups??[])){const c=ft(f),u=yt(c,n[c.id]);if(!u){i.push(c.name);continue}g.add(c.id);const h=gt(En(c,t.interaction?.identify),o);h&&(s[c.id]=h,u.source.generateId=!0),typeof u.source.url=="string"&&u.source.url.startsWith("cog://")&&(d=!0);const v=n[c.id];u.layerSpec.type==="symbol"&&v&&(m[ie(c.id)]={url:v.dataUrl,pixelRatio:v.pixelRatio});const L={layerOpacity:c.opacity},T=`${c.id}-source`;p.push(`            map.addSource(${C(T)}, ${C(u.source)});`);const I=Ln(c,u,v);if(I.unclustered&&a.push(c.name),I.specs.forEach((w,x)=>{const k=x===0?c.id:`${c.id}::${w.type}`;x>0&&h&&(l[k]=c.id);const M={...w,id:k,source:T};p.push(`            addProjectLayer(${C(M)}, ${C(c.beforeId??null)});`)}),u.labelSpec){const w={...u.labelSpec,id:`${c.id}${yn}`,source:T,paint:$(u.labelSpec.paint,["text-opacity"],L)};p.push(`            addLabelLayer(${C(w)});`)}}const y=t.preferences?.map?.projection??"globe";return{html:In({style:t.basemapVisible!==!1&&t.basemapStyleUrl?t.basemapStyleUrl:pt,projection:y,view:{center:r.center,zoom:r.zoom,bearing:r.bearing,pitch:r.pitch},labelGlyphs:ht,markerImages:m,popups:s,popupLayers:l,legend:kn(e.legend,g)},p.join(`
+`),{title:e.title,lang:e.lang,usesCog:d}),skippedLayers:i,unclusteredLayers:a}}function Ln(e,t,n){const r={layerOpacity:e.opacity},o=t.source.type==="geojson"?t.source.data:null;if(e.type!=="geojson"||!o)return{specs:[{...t.layerSpec,...Cn(e),paint:$(t.layerSpec.paint,Y(t.layerSpec.type),r)}],unclustered:!1};const{style:i}=Me({...e,visible:!0},o),a=[];for(const s of i.layers){const{id:l,source:m,layout:p,...d}=s,{visibility:g,...y}=p??{};if(!(d.type==="symbol"&&y["text-field"]!==void 0)){if(d.type==="circle"&&t.layerSpec.type==="symbol"&&n){a.push({...t.layerSpec,...d.minzoom!==void 0?{minzoom:d.minzoom}:{},...d.maxzoom!==void 0?{maxzoom:d.maxzoom}:{},...d.filter!==void 0?{filter:d.filter}:{},paint:$(t.layerSpec.paint,Y("symbol"),r)});continue}a.push(Object.keys(y).length>0?{...d,layout:y}:d)}}return{specs:a,unclustered:b(e.style,"pointRenderer")==="cluster"&&a.length>0&&a.every(s=>s.type==="circle"||s.type==="symbol")}}function En(e,t){const n=t===void 0||t==="all"||(Array.isArray(t)?t.includes(e.id):t===e.id),r=e.popup??{};return{...e,popup:n?r:{...r,click:!1}}}function kn(e,t){if(!e)return null;const n=xn(e.entries,t,e);return n.length>0?{title:e.title,entries:n}:null}function Cn(e){const t=(i,a)=>Number.isFinite(i)?Math.min(24,Math.max(0,i)):a,n=t(b(e.style,"minZoom"),0),r=t(b(e.style,"maxZoom"),24),o={};return Math.min(n,r)>0&&(o.minzoom=Math.min(n,r)),Math.max(n,r)<24&&(o.maxzoom=Math.max(n,r)),o}function Tn(e){return e&&/^[a-z]{2,3}(-[a-z0-9]{1,8})*$/i.test(e)?e:"en"}function In(e,t,n){const r=n.usesCog?`
+    <script src='https://unpkg.com/@geomatico/maplibre-cog-protocol@0.10.0/dist/index.js' integrity='${vt}' crossorigin='anonymous'><\/script>`:"";return`<!DOCTYPE html>
+<html lang="${Tn(n.lang)}">
+
+<head>
+    <meta charset='utf-8' />
+    <title>${Lt(n.title||"Map")}</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='generator' content='GeoLibre' />
+    <!-- SRI hashes are pinned to the versions above; update both together. -->
+    <script src='https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js' integrity='sha384-5+cfbwT0iiub6VsQAdn6yz16nr6sDiQoHx6tm4O8OVYXHYOxcffFmCJBL0dgdvGp' crossorigin='anonymous'><\/script>
+    <link href='https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css' rel='stylesheet' integrity='sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK' crossorigin='anonymous' />${r}
+    <style>
+        html, body { margin: 0; padding: 0; height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        #map { position: absolute; inset: 0; }
+${St}        .gl-legend { position: absolute; left: 10px; bottom: 30px; z-index: 2; max-width: min(280px, calc(100vw - 20px)); max-height: calc(100% - 60px); overflow-y: auto; background: rgba(255,255,255,0.95); color: #222; border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); font-size: 12px; line-height: 1.35; }
+        .gl-legend summary { cursor: pointer; padding: 8px 10px; font-weight: 600; font-size: 13px; }
+        .gl-legend-body { padding: 0 10px 8px; }
+        .gl-legend-entry { margin-top: 6px; }
+        .gl-legend-name, .gl-legend-row { display: flex; align-items: center; gap: 6px; }
+        .gl-legend-name { font-weight: 600; }
+        .gl-legend-caption { color: #666; margin: 2px 0; }
+        .gl-legend-row { padding: 1px 0 1px 4px; }
+        .gl-swatch { flex: 0 0 auto; display: inline-block; width: 14px; height: 14px; border-radius: 2px; }
+        .gl-swatch.circle { border-radius: 50%; }
+        .gl-swatch.line { height: 3px; border-radius: 1px; }
+        .gl-gradient { height: 10px; border-radius: 2px; margin-top: 4px; }
+        .gl-gradient-ends { display: flex; justify-content: space-between; color: #666; }
+    </style>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <script>
+        var config = ${C(e,4)};
+    <\/script>
+    <script>
+${wt}
+        // Layers keep the app's order: each goes on top of the last, or just
+        // below its beforeId basemap layer (e.g. under the place labels).
+        function addProjectLayer(spec, beforeId) {
+            map.addLayer(spec, beforeId && map.getLayer(beforeId) ? beforeId : undefined);
+        }
+        // Legend: built with DOM nodes and textContent, never innerHTML, so
+        // layer and class names are shown as text.
+        function swatch(shape, color, opacity, size) {
+            var el = document.createElement('span');
+            el.className = 'gl-swatch ' + (shape || 'square');
+            el.style.background = color;
+            el.style.opacity = opacity;
+            if (shape === 'circle' && size) { el.style.width = el.style.height = Math.min(28, Math.max(4, size * 2)) + 'px'; }
+            if (shape === 'line' && size) { el.style.height = Math.min(10, Math.max(1, size)) + 'px'; }
+            return el;
+        }
+        function buildLegend(legend) {
+            var root = document.createElement('details');
+            root.className = 'gl-legend';
+            // Open on wide screens; a phone starts with the map uncovered.
+            if (window.matchMedia('(min-width: 600px)').matches) root.open = true;
+            var summary = document.createElement('summary');
+            summary.textContent = legend.title;
+            root.appendChild(summary);
+            var body = document.createElement('div');
+            body.className = 'gl-legend-body';
+            legend.entries.forEach(function (entry) {
+                var block = document.createElement('div');
+                block.className = 'gl-legend-entry';
+                var name = document.createElement('div');
+                name.className = 'gl-legend-name';
+                if (entry.color) name.appendChild(swatch(entry.shape, entry.color, entry.opacity));
+                name.appendChild(document.createTextNode(entry.name));
+                block.appendChild(name);
+                if (entry.caption) {
+                    var caption = document.createElement('div');
+                    caption.className = 'gl-legend-caption';
+                    caption.textContent = entry.caption;
+                    block.appendChild(caption);
+                }
+                entry.rows.forEach(function (row) {
+                    var line = document.createElement('div');
+                    line.className = 'gl-legend-row';
+                    line.appendChild(swatch(row.shape, row.color, entry.opacity, row.size));
+                    line.appendChild(document.createTextNode(row.label));
+                    block.appendChild(line);
+                });
+                if (entry.gradient) {
+                    var bar = document.createElement('div');
+                    bar.className = 'gl-gradient';
+                    bar.style.background = 'linear-gradient(to right, ' + entry.gradient.colors.join(', ') + ')';
+                    bar.style.opacity = entry.opacity;
+                    block.appendChild(bar);
+                    var ends = document.createElement('div');
+                    ends.className = 'gl-gradient-ends';
+                    var min = document.createElement('span'); min.textContent = entry.gradient.min;
+                    var max = document.createElement('span'); max.textContent = entry.gradient.max;
+                    ends.appendChild(min); ends.appendChild(max);
+                    block.appendChild(ends);
+                }
+                body.appendChild(block);
+            });
+            root.appendChild(body);
+            document.body.appendChild(root);
+        }
+
+        // Shape right-to-left scripts in basemap labels; loaded only when needed.
+        if (maplibregl.getRTLTextPluginStatus?.() === 'unavailable') {
+            maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.4.0/dist/mapbox-gl-rtl-text.js', true).catch(function (e) { console.error('[GeoLibre] RTL plugin failed', e); });
+        }
+        // Read Cloud Optimized GeoTIFF layers straight from their URL.
+        if (typeof MaplibreCOGProtocol !== 'undefined') {
+            maplibregl.addProtocol('cog', MaplibreCOGProtocol.cogProtocol);
+        }
+
+        var map = new maplibregl.Map({
+            container: 'map',
+            style: config.style,
+            center: config.view.center,
+            zoom: config.view.zoom,
+            bearing: config.view.bearing,
+            pitch: config.view.pitch
+        });
+        map.addControl(new maplibregl.NavigationControl(), 'top-right');
+        map.addControl(new maplibregl.ScaleControl(), 'bottom-right');
+${xt}
+        map.once('load', function () {
+            try {
+                map.setProjection({ type: config.projection || 'globe' });
+            } catch (e) {
+                console.error('[GeoLibre] projection failed', e);
+            }
+            Object.keys(config.markerImages || {}).forEach(function (id) {
+                var entry = config.markerImages[id];
+                var img = new Image();
+                img.onload = function () {
+                    if (!map.hasImage(id)) map.addImage(id, img, { pixelRatio: entry.pixelRatio });
+                };
+                img.src = entry.url;
+            });
+${t}
+            setupPopups();
+        });
+        if (config.legend) buildLegend(config.legend);
+    <\/script>
+</body>
+
+</html>
+`}async function kt(e){const t={};return await Promise.all(e.map(async n=>{if(!(n.type!=="geojson"||!b(n.style,"markerEnabled")))try{const r=await Rr(n.style);if(!r)return;t[n.id]={dataUrl:r.canvas.toDataURL("image/png"),pixelRatio:r.pixelRatio,iconSize:Pr(n.style)}}catch{}})),t}async function Ct(e,t,n=S.getState().layers){const r=vn(e,n),o=r.layerGroups??[],i=at(fe(r.layers,o),r.legend??ve,{locale:G.language,resolveColormapColors:Vr});return Sn({project:r,title:t,lang:G.language,markerImages:await kt(Et(r.layers,o)),legend:{title:r.legend?.title||ve.title,entries:i,low:G.t("legendPanel.low"),high:G.t("legendPanel.high")}})}var Tt=["navigation","fullscreen","compass","geolocate","globe","scale","attribution","logo"],It=["bookmark","search","measure","minimap","print"],Mt="geolibre-script-map-control",q=new Map;function Mn(e,t){q.set(e,t)}function Rn(){return[...q]}function Pn(e){se(e)&&q.delete(e)}function An(){q.clear()}function se(e){return Tt.includes(e)}function Rt(e){return It.includes(e)}function zn(e){const t=S.getState();if(e==null)return t.setIdentifyLayer(null),null;const n=Array.isArray(e)?e:[e];if(n.length===0||n.some(o=>typeof o!="string"||!o))throw new Error('setIdentify: layerId must be a layer id, a list of layer ids, "all", or null');if(e==="all")return t.setIdentifyLayer(Nt),"all";const r=n.find(o=>!t.layers.some(i=>i.id===o));if(r!==void 0)throw new Error(`No layer with id "${r}"`);return t.setIdentifyState(Ot(n,t.layers.map(o=>o.id))),Pt()}function Pt(){const{identifyLayerId:e,identifyLayerIds:t}=S.getState();return e!=="__geolibre_identify_all_layers__"?e:t?[...t]:"all"}function Nn(e){if(!e||typeof e!="object"||Array.isArray(e))return null;const t=e;return Object.keys(t).length>0?t:null}function At(e,t){if(typeof t!="string"||!/^https?:\/\//i.test(t))throw new Error(`${e}: url must be an http(s) URL string`);return t}function On(e){let t;try{t=atob(e)}catch{throw new Error("addRasterBytes: data is not valid base64")}return Uint8Array.from(t,n=>n.charCodeAt(0))}function zt(e){if(!e||typeof e!="object"||Array.isArray(e))return{};const t=e,n={};typeof t.bands=="string"&&(n.bands=t.bands),typeof t.colormap=="string"&&(n.colormap=t.colormap),typeof t.zoomTo=="boolean"&&(n.zoomTo=t.zoomTo),typeof t.beforeLayerId=="string"&&(n.beforeLayerId=t.beforeLayerId),(t.engine==="auto"||t.engine==="maplibre-gl-raster"||t.engine==="cog-tiler-wasm"||t.engine==="titiler")&&(n.engine=t.engine);for(const r of["rescaleMin","rescaleMax","nodata","opacity"]){const o=t[r];typeof o=="number"&&Number.isFinite(o)&&(n[r]=o)}return n}function _n(e){if(!e||typeof e!="object"||Array.isArray(e))return{};const t=e,n={};typeof t.attribution=="string"&&(n.attribution=t.attribution),typeof t.visible=="boolean"&&(n.visible=t.visible),(t.scheme==="xyz"||t.scheme==="tms")&&(n.scheme=t.scheme),typeof t.beforeLayerId=="string"&&(n.beforeLayerId=t.beforeLayerId),t.metadata&&typeof t.metadata=="object"&&!Array.isArray(t.metadata)&&(n.metadata=t.metadata);for(const o of["tileSize","minzoom","maxzoom","opacity"]){const i=t[o];typeof i=="number"&&Number.isFinite(i)&&(n[o]=i)}const r=t.bounds;return Array.isArray(r)&&r.length===4&&r.every(o=>typeof o=="number"&&Number.isFinite(o))&&(n.bounds=r),n}function N(e){return{get current(){return e()}}}function jn(e,t,n,r){const o=new File([t],r,{type:"image/tiff"});return Ce(O(N(e)),o,{name:n})}function le(e){return e.display_name||e.id.replace(/_/g," ")}async function ce(){const[e,t]=await Promise.allSettled([$r(),yr()]);e.status==="rejected"&&console.warn("[GeoLibre] Could not load Whitebox catalog snapshot:",e.reason),t.status==="rejected"&&console.warn("[GeoLibre] Could not enumerate WASM tool manifests:",t.reason);const n=e.status==="fulfilled"?e.value.filter(o=>!o.locked):[],r=t.status==="fulfilled"?t.value:[];return hr(n,r)}function de(){return[...Sr,...Ee,...Cr]}function R(e){const t=e.layerId;if(typeof t!="string"||!t)throw new Error("layerId must be a non-empty string");return t}function Fn(e){const{getController:t}=e,n={getView:()=>t()?.readView()??null,getCenter:()=>t()?.readView().center??null,getBounds:()=>t()?.readView().bbox??null,flyTo:r=>(t()?.flyTo(r),null),fitBounds:r=>(t()?.fitBounds(r.bounds),null),setView:r=>(S.getState().setMapView(r),null),identify:r=>{const o=r.lngLat,i=typeof r.layerId=="string"?r.layerId:void 0;return t()?.identifyFeatures(o,i)??[]},getLayerFeatures:r=>{const o=R(r),i=S.getState().layers.find(a=>a.id===o);if(!i)throw new Error(`No layer with id "${o}"`);return P(i)?.features??[]},getSelectedFeatures:()=>{const r=S.getState(),{selectedLayerId:o,selectedFeatureId:i}=r;if(!o||!i)return[];const a=r.layers.find(l=>l.id===o),s=(P(a)?.features??[]).find((l,m)=>String(l.id??m)===i);return s?[s]:[]},getDrawnFeatures:()=>{const r=[];for(const o of S.getState().layers)o.metadata.sourceKind==="geoeditor-sketches"&&r.push(...o.geojson?.features??[]);return r},listLayers:()=>S.getState().layers.map(r=>({id:r.id,name:r.name,type:r.type,visible:r.visible,opacity:r.opacity})),addGeoJsonLayer:r=>{const o=String(r.name??"GeoJSON"),i=r.geojson,a=S.getState().addGeoJsonLayer(o,i),s=Nn(r.style);return s&&S.getState().setLayerStyle(a,s),a},addTileLayer:r=>{const o=At("addTileLayer",r.url),i=O(N(t));if(!i.addTileLayer)throw new Error("addTileLayer: not available in this app");return i.addTileLayer(String(r.name??"Tile layer"),o,_n(r.options))},addCogLayer:async r=>{const o=At("addCogLayer",r.url),i=O(N(t));if(!i.addCogLayer)throw new Error("addCogLayer: not available in this app");return i.addCogLayer(String(r.name??"COG"),o,zt(r.options))},addRasterBytes:async r=>{if(typeof r.data!="string"||!r.data)throw new Error("addRasterBytes: data must be a base64-encoded GeoTIFF");const o=String(r.name??"Raster"),i=new File([On(r.data)],`${o}.tif`,{type:"image/tiff"}),{colormap:a,rescaleMin:s,rescaleMax:l,nodata:m,opacity:p,beforeLayerId:d,zoomTo:g}=zt(r.options);return Ce(O(N(t)),i,{name:o,...d?{beforeId:d}:{},...g!==void 0?{zoomTo:g}:{},state:{...a!==void 0?{colormap:a}:{},...s!==void 0&&l!==void 0?{rescale:[[s,l]]}:{},...m!==void 0?{nodata:m}:{},...p!==void 0?{opacity:p}:{}}})},removeLayer:r=>(S.getState().removeLayer(R(r)),null),setVisibility:r=>(S.getState().setLayerVisibility(R(r),!!r.visible),null),setOpacity:r=>{const o=R(r),i=Number(r.opacity);if(!Number.isFinite(i))throw new Error("setOpacity: opacity must be a finite number");return S.getState().setLayerOpacity(o,Math.min(1,Math.max(0,i))),null},setStyle:r=>(S.getState().setLayerStyle(R(r),r.style),null),setLabels:r=>{const o=R(r),i=S.getState().layers.find(l=>l.id===o);if(!i)throw new Error(`No layer with id "${o}"`);const a=r.labels;if(!a||typeof a!="object"||Array.isArray(a))throw new Error("setLabels: labels must be an object");const s={...i.style.labels,...a};if(typeof s.minZoom=="number"&&typeof s.maxZoom=="number"&&s.minZoom>s.maxZoom)throw new Error(`setLabels: merged minZoom (${s.minZoom}) must be <= maxZoom (${s.maxZoom})`);return S.getState().setLayerStyle(o,{labels:s}),s},setFilter:r=>{const o=R(r);if(!S.getState().layers.find(a=>a.id===o))throw new Error(`No layer with id "${o}"`);let i=r.expression;if(typeof i=="string"){const a=i.trim();if(!a)i=null;else try{i=JSON.parse(a)}catch{throw new Error("setFilter: expression string is not valid JSON")}}if(i==null)return S.getState().setLayerFilterExpression(o,null),null;if(!Array.isArray(i))throw new Error("setFilter: expression must be a MapLibre expression array or null");if(i.length===0)return S.getState().setLayerFilterExpression(o,null),null;if(typeof i[0]!="string"||!i[0].trim())throw new Error("setFilter: expression must start with an operator string");return S.getState().setLayerFilterExpression(o,i),i},setRenderer:r=>{const o=r.renderer;if(o!=="maplibre"&&o!=="cesium"&&o!=="mapbox"&&o!=="arcgis")throw new Error(`setRenderer: renderer must be "maplibre", "cesium", "mapbox", or "arcgis", got ${JSON.stringify(o)}`);return S.getState().setPrimaryRenderer(o),o},setBasemap:r=>{const o=r.url;if(typeof o!="string"||!/^https?:\/\//i.test(o)&&!o.startsWith("/"))throw new Error("setBasemap: url must be an http(s) or root-relative URL string");return S.getState().setBasemapStyleUrl(o),null},setIdentify:r=>zn(r.layerId),getIdentify:()=>Pt(),setControlVisible:r=>{const o=r.control,i=!!r.visible,a=r.options;if(a!==void 0&&(a===null||typeof a!="object"||Array.isArray(a)))throw new Error("setControlVisible: options must be an object");if(Rt(o)){const s=O(N(t));return i?a===void 0?s.openControlPanel(o):s.openControlPanel(o,a):s.closeControlPanel(o),i}if(a!==void 0)throw new Error("setControlVisible: options are only supported for measure and minimap");if(se(o))return Mn(o,i),t()?.setBuiltInControlVisible(o,i),window.dispatchEvent(new CustomEvent(Mt,{detail:{control:o,visible:i}})),i;throw new Error(`setControlVisible: unknown control ${JSON.stringify(o)}; expected one of ${[...It,...Tt].join(", ")}`)},zoomToLayer:r=>{const o=R(r),i=S.getState().layers.find(a=>a.id===o);if(!i)throw new Error(`No layer with id "${o}"`);return t()?.fitLayer(i),null},listAlgorithms:()=>de().map(r=>({id:r.id,name:r.name,group:r.group,description:r.description,parameters:r.parameters})),runAlgorithm:async r=>{const o=r.id,i=de().find(p=>p.id===o);if(!i)throw new Error(`Unknown algorithm "${o}"`);const a=[],s=[],l=Te({kind:"algorithm",toolId:i.id,toolName:i.name,engine:"client",parameters:r.params??{}});let m=null;try{const{createDuckDbCapability:p}=await Hr(async()=>{const{createDuckDbCapability:g}=await import("./duckdb-processing-BHwWSUXO.js");return{createDuckDbCapability:g}},__vite__mapDeps([0,1,2,3,4]),import.meta.url),d={layers:S.getState().layers,parameters:r.params??{},log:g=>{g.startsWith("Error:")&&(m=g.slice(6).trim()),a.push(g)},fitBounds:g=>t()?.fitBounds(g),addResultLayer:(g,y)=>{if(!y.features.length){a.push(`No features produced for "${g}"`);return}const f=S.getState().addGeoJsonLayer(g,y);l.addOutputLayer(g),s.push(f);const c=S.getState().layers.find(u=>u.id===f);c&&t()?.fitLayer(c)},duckdb:p(),viewportBounds:()=>t()?.readView()?.bbox??null};await kr(i,d)}catch(p){throw l.finish("error",p instanceof Error?p.message:String(p)),p}return m?l.finish("error",m):l.finish("success"),{logs:a,resultLayerIds:s}},listWhiteboxTools:async()=>(await ce()).map(r=>({id:r.id,name:le(r),category:r.category??r.taxonomy_category??"General",description:r.summary??"",parameters:r.params??[]})),runWhiteboxTool:async r=>{const o=String(r.id??""),i=(await ce()).find(d=>d.id===o);if(!i)throw new Error(`Unknown Whitebox tool "${o}"`);const a=r.params??{},s={...a},l={},m=S.getState().layers;for(const d of i.params??[]){const g=Ie(d);if(!g.endsWith("_in"))continue;const y=a[d.name],f=(Array.isArray(y)?y:[y]).map(h=>typeof h=="string"?m.find(v=>v.id===h):void 0);if(f.every(h=>!h))continue;if(f.some(h=>!h))throw new Error(`Not every layer supplied for "${d.name}" could be resolved`);const c=f.filter(h=>h!==void 0),u=[];for(const h of c){if(!_r(h,d))throw new Error(`Layer "${h.name}" (${h.type}) cannot be used as ${g} for "${d.name}"`);if(g==="vector_in"){const v=P(h);if(!v)throw new Error(`Layer "${h.name}" has no in-memory GeoJSON for "${d.name}"`);u.push({name:h.name,kind:g,geojson:v})}else{const v=await Or(h);if(!v)throw new Error(`Layer "${h.name}" is not fetchable for "${d.name}"`);u.push({name:h.name,kind:g,bytes:v})}}delete s[d.name],l[d.name]=u.length===1?u[0]:u}const p=Te({kind:"whitebox",toolId:i.id,toolName:le(i),engine:"wasm",parameters:a});try{const d=await xr({tool_id:i.id,parameters:s,tool:i,layer_inputs:l,include_pro:!1,tier:"open"});if(d.status!=="succeeded")throw new Error(d.error||d.messages.join(`
+`)||`Whitebox tool ${o} failed`);const g=[],y=[];for(const[f,c]of Object.entries(d.outputs)){const u=`${le(i)} ${f.replace(/_/g," ")}`;if(c&&typeof c=="object"&&c.type==="FeatureCollection"){const h=S.getState().addGeoJsonLayer(u,c);g.push(h),p.addOutputLayer(u)}else if(c instanceof Uint8Array){const h=i.params?.find(L=>L.name===f),v=h?Ie(h):"";if((v==="file_out"||v==="vector_out")&&!zr(c))y.push(`Output "${f}" (${v}, ${c.length} bytes) is a file, not a map layer; run this tool from Processing to download it.`);else{const L=await jn(t,c,u,`${i.id}_${f}.tif`);g.push(L),p.addOutputLayer(u)}}}return p.finish("success"),{logs:[...d.messages,...y],resultLayerIds:g}}catch(d){const g=d instanceof Error?d.message:String(d);throw p.finish("error",g),d}},runModelBuilder:async r=>{const o=er(r.graph);if(!o)throw new Error("runModelBuilder: graph is invalid");const i=Gr(Ee,await ce()),a=new Map(i.map(f=>[f.key,f])),s=(f,c)=>f&&c?a.get(`${f}:${c}`):void 0;for(const f of o.nodes)if(f.kind==="iterate-features"||f.kind==="iterate-rasters"||f.kind==="collect-results")throw new Error(`runModelBuilder: Iteration nodes ("${f.kind}") are not supported via scripting API execution; run this model in Model Builder to execute iterators.`);const l=wr(o,s);if(l.length)throw new Error(l.map(f=>f.message).join(`
+`));const m=vr(o);if(!m)throw new Error("The model contains a loop.");const p=new Map;for(const f of o.edges){const c=p.get(f.to)??[];c.push(f),p.set(f.to,c)}const d="__SKIPPED__",g=new Map,y=[];for(const f of m){const c=p.get(f.id)??[];let u=!1,h=!1,v=c.length>0;for(const w of c){const x=g.get(w.from)?.get(w.fromPort);x===d?h=!0:(x!==void 0&&(u=!0),v=!1)}if(f.kind==="conditional-merge"?u&&(v=!1):h&&(v=!0),v){const w=f.kind==="tool"?s(f.provider,f.toolId):void 0,x=Er(f,w),k=new Map;for(const M of x.outputs)k.set(M.id,d);g.set(f.id,k);continue}if(f.kind==="input"){const w=f.layerId??"";if(!S.getState().layers.some(x=>x.id===w))throw new Error(`No layer with id "${w}"`);g.set(f.id,new Map([["out",w]]));continue}if(f.kind==="output"){const w=p.get(f.id)?.[0],x=w?g.get(w.from)?.get(w.fromPort):void 0;if(x===d)continue;if(!x)throw new Error(`No result reached output "${f.name??f.id}"`);f.name?.trim()&&S.getState().updateLayer(x,{name:f.name}),y.push(x);continue}if(f.kind==="conditional-switch"){const w=p.get(f.id)?.find(A=>A.toPort==="input")??p.get(f.id)?.[0],x=w?g.get(w.from)?.get(w.fromPort):Lr(f);if(!x||x===d){g.set(f.id,new Map([["true",d],["false",d]]));continue}const k=S.getState().layers.find(A=>A.id===x),M=k?.type==="geojson"&&k.geojson;br({inputValue:M?{kind:"vector",geojson:k.geojson}:k?{kind:"raster",bytes:new Uint8Array,name:k.name}:void 0,parameters:f.parameters})?g.set(f.id,new Map([["true",x],["false",d]])):g.set(f.id,new Map([["true",d],["false",x]]));continue}if(f.kind==="conditional-merge"){const w=p.get(f.id)?.find(J=>J.toPort==="true"),x=p.get(f.id)?.find(J=>J.toPort==="false"),k=w?g.get(w.from)?.get(w.fromPort):void 0,M=x?g.get(x.from)?.get(x.fromPort):void 0,A=k&&k!==d?k:M&&M!==d?M:void 0;A?g.set(f.id,new Map([["out",A]])):g.set(f.id,new Map([["out",d]]));continue}const L=s(f.provider,f.toolId);if(!L||!f.provider||!f.toolId)throw new Error(`Unknown Model Builder tool "${f.toolId??""}"`);const T={...f.parameters??{}};for(const w of p.get(f.id)??[]){const x=g.get(w.from)?.get(w.fromPort);if(!x)throw new Error(`No result reached "${L.name}"`);T[w.toPort]=x}const I=(await(f.provider==="whitebox"?n.runWhiteboxTool:n.runAlgorithm)({id:f.toolId,params:T}))?.resultLayerIds;if(!Array.isArray(I)||I.length<L.outputs.length)throw new Error(`"${L.name}" did not produce its expected map outputs.`);g.set(f.id,new Map(L.outputs.map((w,x)=>[w.id,String(I[x])])))}return{outputLayerIds:y}},toImage:async()=>{const r=t();if(!r)throw new Error("The map is not ready yet");return Nr(await r.captureImage())},toLightweightHtml:async r=>{const{layers:o,projectGeneration:i}=S.getState(),a=await ze(o);if(S.getState().projectGeneration!==i)throw new Error("The project changed while the page was being built; export again.");const s=wn(Fr(N(t),{layers:a}),r.identify);return Ct(s,typeof r.title=="string"&&r.title.trim()?r.title:s.name,o)}};return n}export{_o as A,Ae as B,tn as C,mo as D,fo as E,Jr as F,to as I,eo as L,zo as M,uo as N,Co as O,Xr as P,Zr as R,en as S,Oo as T,ze as V,nn as _,Pn as a,on as b,Rt as c,an as d,mt as f,ct as g,lt as h,An as i,Xe as j,Ao as k,Ct as l,ut as m,Fn as n,Rn as o,dt as p,Mt as r,se as s,de as t,kt as u,at as v,Qo as w,rn as x,E as y,Qr as z};
