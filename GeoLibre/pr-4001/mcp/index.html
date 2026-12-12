@@ -4949,7 +4949,8 @@ register, and <code>python/tests/test_mcp_server.py</code> checks that every reg
 tool sends all four hints, that the two lists above match the server, and that
 <code>open_world</code> hints match statically discovered paths to the declared network
 primitives and relay commands (those declarations and exemptions are maintained
-by hand, and a separate check guards against new direct network imports).</p>
+by hand, and a separate denylist test flags direct imports of common network
+client libraries outside the declared transport modules).</p>
 <h2 id="notes-and-limits">Notes and limits<a class="headerlink" href="#notes-and-limits" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><code>set_view</code> with a <code>bbox</code> is approximate.</strong> A saved project stores a center
