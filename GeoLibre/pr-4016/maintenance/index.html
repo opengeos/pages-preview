@@ -3996,15 +3996,22 @@ together.</p>
   fill and line. <code>tests/layer-blend-modes.test.ts</code> counts only the
   <code>*-layer-opacity</code> properties the reference JSON marks as supported in js, so
   it fails once extrusions can composite and the caveat can be lifted.</li>
-<li>
-<p><strong>Print-capture pole visibility</strong> uses public projection/unprojection in
+<li><strong>Print-capture pole visibility</strong> uses public projection/unprojection in
   production. <code>tests/print-visible-poles.test.ts</code> also exercises the installed
   package's private camera modules (<code>src/camera/*</code>: a globe camera view state,
   <code>projectCamera</code>, <code>getCameraMath</code>) with a pitched southern camera that sees
   only the North Pole. Keep this test aligned with the installed engine on
   upgrades. A pole projected inside the viewport can still be occluded;
   capture metadata requires an unprojection round trip and records image pixels
-  so layout crops can exclude the pole correctly.</p>
+  so layout crops can exclude the pole correctly.</li>
+<li>
+<p><strong><code>{quadkey}</code> tile templates</strong> (<code>apps/geolibre-desktop/src/lib/xyz-url.ts</code>)
+  keep the placeholder for each engine to fill in. <code>tests/xyz-quadkey.test.ts</code>
+  checks MapLibre's part against the installed package's private
+  <code>src/tile/tile_id.ts</code>, which the published package ships: it builds a tile
+  URL with <code>CanonicalTileID.url</code>, which MapLibre doesn't export. If a bump moves
+  that file, the test fails at its import. Point the import at the new path, and
+  check that the raster source still builds its tile URLs with that method.</p>
 </li>
 <li>
 <p><strong><code>GLOBE_CONTROL_TOGGLE_SELECTOR</code></strong> (<code>packages/map/src/globe-control-toggle.ts</code>)
