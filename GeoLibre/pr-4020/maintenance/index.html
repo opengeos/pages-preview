@@ -4162,9 +4162,11 @@ reached the server changed. <code>i3sResourceFetch</code>
 (<code>packages/plugins/src/plugins/arcgis-i3s-tiles.ts</code>) encodes it where the loader
 appends it, at the URL's end only, since <code>Tileset3D</code>'s encoded token can start
 with the raw one. After bumping deck.gl or loaders.gl, run
-<code>tests/arcgis-i3s-tiles.test.ts</code>: its scene drift guards fail if the loader
-puts the token anywhere else or stops appending it. If upstream starts
-encoding the token, the rewrite has nothing left to change and can go.</p>
+<code>tests/arcgis-i3s-tiles.test.ts</code>: its scene drift guards have the real loader
+request node pages, a legacy layer's root node and a tile's texture, and fail
+if it puts the token anywhere else on those requests or stops appending it. If
+upstream starts encoding the token, the rewrite has nothing left to change and
+can go.</p>
 <h3 id="deckglgeo-layers-i3s-mesh-layer-replaced"><code>@deck.gl/geo-layers</code> — I3S mesh layer replaced<a class="headerlink" href="#deckglgeo-layers-i3s-mesh-layer-replaced" title="Permanent link">&para;</a></h3>
 <p>deck.gl's <code>Tile3DLayer</code> draws ArcGIS I3S nodes with its own <code>MeshLayer</code>, which
 shades them through luma.gl's PBR material module. From deck.gl 9.4 / luma.gl
