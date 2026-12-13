@@ -4119,28 +4119,46 @@ and records only the differences in one transaction tagged with <code>origin</co
 update touched. <code>createLocalUndoManager</code> gives each participant a
 <code>Y.UndoManager</code> that records only that participant's own transactions, so
 undoing never reverts a collaborator's edit.</p>
-<p>Updates travel as base64 in JSON frames. <code>splitUpdate</code> cuts an update larger
-than <code>MAX_UPDATE_CHUNK_BYTES</code> (512 KiB) into numbered chunks and
-<code>UpdateAssembler</code> rebuilds it on the far side, so a project well beyond the
-snapshot cap syncs without any single WebSocket message nearing a platform
-limit.</p>
+<p>Updates travel either as base64 in JSON frames (<code>crdt-v1</code>) or as raw binary
+WebSocket frames (<code>crdt-bin-v1</code>, defined in <code>packages/collab-core/src/crdt-binary.ts</code>),
+saving ~25% wire bandwidth by avoiding base64 expansion. <code>splitUpdate</code> /
+<code>splitUpdateBytes</code> cut an update larger than <code>MAX_UPDATE_CHUNK_BYTES</code> (512 KiB)
+into numbered chunks and <code>UpdateAssembler</code> rebuilds it on the far side, so a
+project well beyond the snapshot cap syncs without any single WebSocket message
+nearing a platform limit.</p>
 <h3 id="op-level-sync-over-the-relays">Op-level sync over the relays<a class="headerlink" href="#op-level-sync-over-the-relays" title="Permanent link">&para;</a></h3>
-<p>Both relays keep each session's authoritative document in a <code>RelayDoc</code>
-(<code>packages/collab-core/src/crdt-relay.ts</code>, <code>@geolibre/collab-core/crdt-relay</code>):</p>
+<p>Both relays share one runtime-agnostic <code>CollabSessionController</code>
+(<code>packages/collab-core/src/session-controller.ts</code>) and keep each session's
+authoritative document in a <code>RelayDoc</code> (<code>packages/collab-core/src/crdt-relay.ts</code>,
+<code>@geolibre/collab-core/crdt-relay</code>):</p>
 <ol>
-<li>A client that speaks the protocol joins with <code>features: ["crdt-v1"]</code>. The
-   relay answers every join with <code>features: ["crdt-v1"]</code> in <code>welcome</code>, and for
-   such a client leaves <code>welcome.snapshot</code> null.</li>
-<li>The client sends <code>doc-sync { stateVector }</code> (its Yjs state vector, base64,
-   <code>""</code> when empty). The relay replies with the updates the client lacks as
-   <code>doc-update</code> frames, then <code>doc-synced { stateVector, rev }</code> with its own
-   vector, from which the client computes and sends whatever the relay lacks.
-   A reconnecting client keeps its document, so edits made while offline
-   reach the session on the next sync.</li>
-<li>Each local change is one <code>doc-update { update, chunk? }</code>. The relay applies
-   it to its document, stores it, and fans it out to the other op-level
-   clients as <code>doc-update { update, chunk?, origin, rev }</code>.</li>
+<li>A client that speaks op-level sync joins with <code>features: ["crdt-v1"]</code>, or
+   <code>features: ["crdt-v1", "crdt-bin-v1"]</code> to opt into binary Yjs framing. The
+   relay answers with <code>features: ["crdt-v1"]</code> (or <code>["crdt-v1", "crdt-bin-v1"]</code>
+   when binary framing was negotiated) in <code>welcome</code>, and leaves <code>welcome.snapshot</code>
+   null.</li>
+<li>The client sends <code>doc-sync</code> (as a JSON <code>{ type: "doc-sync", stateVector }</code>
+   frame or a <code>crdt-bin-v1</code> binary type <code>3</code> frame carrying the raw state vector).
+   The relay replies with the updates the client lacks followed by <code>doc-synced</code>
+   (matching the request's framing), from which the client computes and sends
+   whatever the relay lacks. A reconnecting client keeps its document, so edits
+   made while offline reach the session on the next sync.</li>
+<li>Each local change is one <code>doc-update</code> (JSON <code>{ update, chunk? }</code> or binary
+   <code>crdt-bin-v1</code> type <code>1</code>). The relay applies it to its document, stores it, and
+   fans it out to each peer in that peer's negotiated format: binary <code>crdt-bin-v1</code>
+   type <code>2</code> frames to binary peers, JSON <code>doc-update</code> frames to JSON CRDT peers,
+   and whole <code>snapshot</code> frames to legacy snapshot peers.</li>
 </ol>
+<p><strong>Binary frame layout (<code>crdt-bin-v1</code>).</strong> Every binary WebSocket frame starts
+with an 8-byte header: 4-byte ASCII magic <code>"GLCB"</code> (<code>0x47 0x4c 0x43 0x42</code>),
+version <code>0x01</code>, frame type (<code>1</code> = client <code>doc-update</code>, <code>2</code> = server
+<code>doc-update</code>, <code>3</code> = client <code>doc-sync</code>, <code>4</code> = server <code>doc-synced</code>), flags bitmask
+(<code>0x01</code> = chunk header present), and a reserved zero byte. Multi-byte integers
+are big-endian; server frames carry <code>rev</code> (<code>u32</code>) and (for <code>doc-update</code>) a
+length-prefixed UTF-8 <code>origin</code> before the optional chunk header and raw Yjs
+payload bytes. All binary frames pass through the same <code>SessionEngine</code> size
+caps, join/negotiation checks, permissions, locked-layer reverts, and protected
+field guards as JSON frames.</p>
 <p>The relay enforces the same rules as for snapshots. An update from a
 participant who cannot edit is refused with <code>error: forbidden</code>. An update from
 a guest that touches a layer the host locked is applied and immediately undone
@@ -4190,7 +4208,7 @@ frames lives in the document's <code>comments</code> field.</p>
 <tr>
 <td><code>join</code></td>
 <td><code>displayName, color, hostToken?, inviteToken?, identityToken?, features?</code></td>
-<td>first frame after connect; the relay assigns the <code>clientId</code> (returned in <code>welcome</code>); <code>features: ["crdt-v1"]</code> opts into op-level sync</td>
+<td>first frame after connect; the relay assigns the <code>clientId</code> (returned in <code>welcome</code>); <code>features: ["crdt-v1", "crdt-bin-v1"]</code> opts into op-level sync and binary Yjs framing</td>
 </tr>
 <tr>
 <td><code>doc-sync</code></td>
