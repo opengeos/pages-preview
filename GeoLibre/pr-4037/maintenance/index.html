@@ -5336,8 +5336,8 @@ have no <code>test_&lt;module&gt;.py</code> or <code>test_&lt;module&gt;_*.py</c
 not a count of untested code.</p>
 <h2 id="lint-warning-ratchet">Lint warning ratchet<a class="headerlink" href="#lint-warning-ratchet" title="Permanent link">&para;</a></h2>
 <p><code>npm run lint</code> runs two sequential passes, each with its own warning ratchet
-in the root <code>package.json</code>: <code>lint:syntax</code> allows 79 ESLint warnings and
-<code>lint:typed</code> allows no floating-promise warnings, so a new one fails lint.
+in the root <code>package.json</code>: both <code>lint:syntax</code> (ESLint) and <code>lint:typed</code>
+(floating-promise checks) are held at 0 warnings, so any new warning fails lint.
 The budgets are kept apart; fixing one kind cannot make room for a new
 warning of the other kind.
 The warnings come from <code>react-hooks/exhaustive-deps</code>,
