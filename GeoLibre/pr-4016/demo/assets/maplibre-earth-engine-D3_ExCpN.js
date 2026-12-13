@@ -1290,7 +1290,9 @@ var I3S_LOADER_OPTIONS = { coordinateSystem: "lnglat-offsets" };
 * The loader asks for the layer document at the URL as given, query included,
 * but builds every later request (node pages, nodes, geometry, textures,
 * attributes) from the URL without its query, and adds a token to those only
-* from `i3s.token`. So a token in the URL is passed on there as well.
+* from `i3s.token`. So a token in the URL is passed on there as well. ArcGIS
+* reads parameter names in any case, so `TOKEN=` counts, as does a
+* percent-encoded key, and the first token with a value is the one passed on.
 *
 * @param url - The scene layer URL the loader is given.
 * @returns The shared options, plus the URL's `token` when it has one.
@@ -1298,7 +1300,7 @@ var I3S_LOADER_OPTIONS = { coordinateSystem: "lnglat-offsets" };
 function i3sLoaderOptions(url) {
 	let token = null;
 	try {
-		token = new URL(url).searchParams.get("token");
+		token = [...new URL(url).searchParams].find(([key, value]) => key.toLowerCase() === "token" && value)?.[1] ?? null;
 	} catch {}
 	return token ? {
 		...I3S_LOADER_OPTIONS,
