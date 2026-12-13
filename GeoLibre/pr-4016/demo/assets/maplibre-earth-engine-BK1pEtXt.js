@@ -1354,6 +1354,7 @@ async function fetchI3sResource(input, init) {
 * the response's `redirected` and `type` too, which a new Response can't take.
 */
 function withoutTokenInUrl(response) {
+	if (response.status === 0) return response;
 	let url;
 	try {
 		url = withoutUrlTokenParams(new URL(response.url));
