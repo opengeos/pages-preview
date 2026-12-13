@@ -4931,11 +4931,11 @@ whichever chapter is there next, and given a layer name while renaming,
   <code>live_remove_layer</code>.</li>
 <li><strong>They can replace or clear stored content:</strong> <code>set_plugin_state</code> (a
   plugin's saved state, such as the point cloud annotator's labels),
-  <code>set_app_parameters</code>, <code>set_quick_filters</code>, <code>set_point_cloud_classes</code>,
-  <code>set_layer_metadata</code> (<code>merge=false</code> replaces the whole block),
-  <code>prelabel_point_cloud</code> (<code>only_unclassified=false</code> relabels points a user
-  classified), and <code>add_model</code>, <code>add_app_parameter</code>, and <code>add_quick_filter</code>
-  (<code>overwrite=true</code> replaces the entry with that id).</li>
+  <code>set_app_parameters</code>, <code>set_quick_filters</code>, <code>set_layer_derivation</code>,
+  <code>set_point_cloud_classes</code>, <code>set_layer_metadata</code> (<code>merge=false</code> replaces the
+  whole block), <code>prelabel_point_cloud</code> (<code>only_unclassified=false</code> relabels
+  points a user classified), and <code>add_model</code>, <code>add_app_parameter</code>, and
+  <code>add_quick_filter</code> (<code>overwrite=true</code> replaces the entry with that id).</li>
 <li><strong>They can overwrite a file:</strong> <code>create_project</code>, <code>convert_dataset</code>,
   <code>export_html</code>, <code>render_project_image</code>, <code>write_labeled_point_cloud</code>, and
   <code>live_to_image</code>. Each replaces an existing file only when called with
