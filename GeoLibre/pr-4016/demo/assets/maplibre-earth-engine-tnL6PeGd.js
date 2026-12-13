@@ -1574,7 +1574,11 @@ async function runEnsureArcgisI3sTilesOverlay(app) {
 	});
 	renderArcgisI3sTilesLayers();
 }
-/** Lazily import the I3SLoader from @loaders.gl/i3s. */
+/**
+* Lazily import the I3SLoader from @loaders.gl/i3s. Exported for the tests, so
+* they load scenes with the overlay's own loader: @loaders.gl/i3s is installed
+* under this package, not at the repo root the tests resolve from.
+*/
 function loadI3sLoader() {
 	i3sLoaderPromise ??= __vitePreload(() => import("./dist-BxV7To94.js").then((m) => m.I3SLoader), __vite__mapDeps([20,6,21,22]), import.meta.url).catch((error) => {
 		i3sLoaderPromise = null;
