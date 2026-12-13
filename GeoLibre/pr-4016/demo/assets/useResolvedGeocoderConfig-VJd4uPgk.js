@@ -1,0 +1,1 @@
+import{o as t}from"./rolldown-runtime-BOZwL7Z0.js";import"./src-B-ZRhCJJ.js";import{t as s}from"./react-DpVz-kin.js";import{nt as a}from"./datum-shift-BMXWfejl.js";import{u as i}from"./project-credentials-CcGlt0lV.js";var m=t(s(),1);function n(e){const r=i(o=>o.values);return(0,m.useMemo)(()=>a(e,o=>r[o]),[e,r])}export{n as t};
