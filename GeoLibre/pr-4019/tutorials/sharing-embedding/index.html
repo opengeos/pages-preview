@@ -1783,6 +1783,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Embed it in a page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-what-the-recipient-sees" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check what the recipient sees
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3609,6 +3626,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Embed it in a page">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#check-what-the-recipient-sees" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Check what the recipient sees
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3704,6 +3738,22 @@
 explore the data but not change it, and <code>maponly</code> when the map is a figure in
 your page rather than something to interact with.</p>
 <p>See the full <a href="../../user-guide/embedding/#url-parameters">parameter table</a>.</p>
+<h3 id="check-what-the-recipient-sees">Check what the recipient sees<a class="headerlink" href="#check-what-the-recipient-sees" title="Permanent link">&para;</a></h3>
+<p>Open the page with the iframe in a private window or a separate browser profile.
+This lets you check the page without your GeoLibre session or locally saved map
+state.
+With <code>layout=viewer</code>, check that the expected layer appears in <strong>Layers</strong> and
+toggle it to confirm that its features draw. A visible basemap can still
+appear when a project data URL fails.</p>
+<p>For a small test, open the <a href="https://web.geolibre.app/?data=https%3A%2F%2Fassets.geolibre.app%2Fdata%2Fplaces.geojson&amp;layout=viewer&amp;loading=true">public places layer in viewer mode</a>.
+The <strong>Layers</strong> panel should show <code>places</code>. If you use <code>maponly</code> for the final
+embed, confirm the same features are visible on the published page. Automated
+checks can add <code>loading=true</code> to the iframe URL and wait for
+<code>data-geolibre-load-state</code> inside the iframe. Check the expected layers or
+features as well. When the URL includes several <code>data</code> parameters, the iframe
+can be <code>ready</code> even if one source failed to load. See
+<a href="../../user-guide/embedding/#waiting-for-a-screenshot">Waiting for a screenshot</a>
+for the ready and error states.</p>
 <h2 id="5-drive-the-map-from-your-page">5. Drive the map from your page<a class="headerlink" href="#5-drive-the-map-from-your-page" title="Permanent link">&para;</a></h2>
 <p>URL parameters configure the embed once, at load. To keep talking to it — fly to
 the record someone just clicked in your own UI, and hear what they do inside the

@@ -7351,7 +7351,10 @@ Declare <code>runtime</code> (<code>"iframe"</code> or <code>"worker"</code>) an
   enforcement), and <code>storage</code> (string key/value quota-bounded scoped storage).</li>
 <li><code>permissions.allowedHosts</code>: exact public hostnames permitted for
   <code>network.fetch</code> (wildcards, paths, and private/loopback/IPv4-mapped IPv6
-  hosts are rejected; IDN hostnames are normalized to Punycode).</li>
+  hosts are rejected, as are local-network names: a single label such as
+  <code>gis-server</code>, or a name under <code>.local</code>, <code>.lan</code>, <code>.home.arpa</code> or another
+  local suffix, with or without a trailing dot; IDN hostnames are normalized
+  to Punycode). <code>isPrivateHostname</code> in <code>@geolibre/core</code> holds the full list.</li>
 <li><code>permissions.maxUiNodes</code>: maximum declarative UI nodes (including <code>select</code>
   options) accepted per <code>ui.render</code> call.</li>
 <li>Lifecycle &amp; integrity: <code>createSandboxedExternalPlugin</code> returns an async
