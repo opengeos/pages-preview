@@ -4972,12 +4972,19 @@ implementation or storage engine. The reference implementation lives in
   Suppress authorization request query strings, callback <code>Location</code> headers,
   and callback request query strings at the web ingress in proxy, WAF, and
   load-balancer logs.
-- <strong>A request-size limit.</strong> The server rejects a body over
-  <code>GEOLIBRE_MAX_REQUEST_BYTES</code> (default six times the project limit plus
-  1 KiB): an oversized declared <code>Content-Length</code> before reading the body, and a
-  chunked or HTTP/2 body as soon as the streamed bytes cross the ceiling.
-  Capping request size at the proxy as well keeps oversized uploads off the
-  application workers entirely.
+- <strong>A request-size limit.</strong> When <code>GEOLIBRE_MAX_REQUEST_BYTES</code> is unset,
+  non-upload routes (including JSON API, auth, and SCIM provisioning endpoints)
+  default to 2 MiB, project uploads (<code>POST /api/projects</code>,
+  <code>PUT /api/projects/{id}/content</code>) allow six times
+  <code>GEOLIBRE_MAX_PROJECT_BYTES</code> plus 1 KiB, thumbnail uploads
+  (<code>PUT /api/projects/{id}/thumbnail</code>, <code>PUT /api/groups/{id}/thumbnail</code>) allow
+  <code>GEOLIBRE_MAX_THUMBNAIL_BYTES</code> plus 1 KiB, and broker proxy <code>POST</code> routes
+  allow at least the broker request body limit. Setting
+  <code>GEOLIBRE_MAX_REQUEST_BYTES</code> overrides all routes globally. An oversized
+  declared <code>Content-Length</code> is refused before reading the body, and a chunked
+  or HTTP/2 body is cut off with <code>413</code> as soon as the streamed bytes cross the
+  ceiling. Capping request size at the proxy as well keeps oversized uploads
+  off the application workers entirely.
 - <strong>The secret encryption key.</strong> Set <code>GEOLIBRE_SECRET_KEYS</code> (comma-separated
   Fernet keys; see <code>backend/geolibre_server_api/README.md</code>) before configuring
   organization single sign-on or upgrading a server that has account TOTP MFA
