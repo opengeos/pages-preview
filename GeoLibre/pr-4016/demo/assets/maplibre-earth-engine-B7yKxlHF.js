@@ -1294,7 +1294,9 @@ var I3S_LOADER_OPTIONS = { coordinateSystem: "lnglat-offsets" };
 * those requests is the layer URL with a path appended, so the token goes only
 * to the layer's own host, whatever the scene's documents name. The token is
 * read as ArcGIS reads one (see `urlTokenParam`): the first with a value, its
-* name in any case or percent-encoding.
+* name in any case or percent-encoding. It is passed on decoded, since
+* Tileset3D encodes it; `i3sResourceFetch` encodes it where the loader adds it
+* as it is.
 *
 * @param url - The scene layer URL the loader is given.
 * @returns The shared options, plus the URL's `token` when it has one.
@@ -1333,17 +1335,33 @@ function i3sDocumentRequestUrl(url) {
 	return parsed.toString();
 }
 /**
-* `fetch` for the I3S loader: layer documents as JSON, everything else as
-* asked, and each response handed back without a token in its URL.
+* `fetch` for one scene layer's I3S loader: layer documents as JSON, a token
+* the loader appends sent encoded, everything else as asked, and each response
+* handed back without a token in its URL.
 *
 * loaders.gl builds a legacy (I3S 1.6) node's geometry, texture and attribute
 * URLs by appending their paths to the URL its document came from, query and
 * all, so with the token there each path landed inside the token's value
 * (`.../nodes/root?token=abc/./geometries/0`). It adds the token to those
 * requests itself, from `i3s.token`.
+*
+* The I3S loader appends `?token=` and the token as they are, unencoded, to
+* the requests it builds (node pages, a legacy layer's root node, textures),
+* while Tileset3D encodes the token it adds to the rest. So a token with a
+* `+`, `&`, `#` or `%` in it reached the server changed from the loader's
+* requests (a `+` read as a space, a `%` as an escape, and an `&` or `#`
+* cutting it short), and those are sent encoded here.
+*
+* @param token - The token the loader has in `i3s.token`, if any.
+* @returns The `fetch` for the loader's `core.fetch`.
 */
-async function fetchI3sResource(input, init) {
-	return withoutTokenInUrl(typeof input === "string" || input instanceof URL ? await fetch(i3sDocumentRequestUrl(input instanceof URL ? input.href : input), init) : await fetch(new Request(i3sDocumentRequestUrl(input.url), input), init));
+function i3sResourceFetch(token) {
+	const appended = token === void 0 ? void 0 : `?token=${token}`;
+	const encoded = token === void 0 ? "" : `?token=${encodeURIComponent(token)}`;
+	const requestUrl = (url) => i3sDocumentRequestUrl(appended !== void 0 && url.endsWith(appended) ? url.slice(0, -appended.length) + encoded : url);
+	return async (input, init) => {
+		return withoutTokenInUrl(typeof input === "string" || input instanceof URL ? await fetch(requestUrl(input instanceof URL ? input.href : input), init) : await fetch(new Request(requestUrl(input.url), input), init));
+	};
 }
 /**
 * The response, or a copy whose `url` has no `token` parameter when it had one,
@@ -1700,7 +1718,9 @@ function buildArcgisI3sTilesDeckLayer(layer, deps = {
 	if (!url) return null;
 	const offset = i3sVerticalOffset(layer, deps.terrain ?? i3sMapHasTerrain());
 	const baseId = sublayer ? `${layer.id}-deck-${sublayer.id}` : `${layer.id}-deck`;
-	return new deckGL.geoLayers.Tile3DLayer({
+	const Tile3DLayer = deckGL.geoLayers.Tile3DLayer;
+	const i3s = i3sLoaderOptions(url);
+	return new Tile3DLayer({
 		id: offset === 0 ? baseId : `${baseId}@${offset}`,
 		data: url,
 		loader,
@@ -1708,9 +1728,9 @@ function buildArcgisI3sTilesDeckLayer(layer, deps = {
 			...THREE_D_TILES_DECK_LOAD_OPTIONS,
 			core: {
 				...THREE_D_TILES_DECK_LOAD_OPTIONS.core,
-				fetch: fetchI3sResource
+				fetch: i3sResourceFetch(i3s.token)
 			},
-			i3s: i3sLoaderOptions(url)
+			i3s
 		},
 		opacity: layer.opacity,
 		pickable: false,
