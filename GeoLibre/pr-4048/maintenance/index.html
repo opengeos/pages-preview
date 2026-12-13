@@ -4416,9 +4416,11 @@ their icons. Re-check all three on a bump (the contract test compares
 <h3 id="maplibre-gl-vector-and-maplibre-gl-raster-drop-zone-hover-colors"><code>maplibre-gl-vector</code> and <code>maplibre-gl-raster</code> — drop-zone hover colors<a class="headerlink" href="#maplibre-gl-vector-and-maplibre-gl-raster-drop-zone-hover-colors" title="Permanent link">&para;</a></h3>
 <p>On hover and drag-over, both packages color the drop zone's label with the
 accent over a 12% tint of that same accent, which misses WCAG AA's 4.5:1 in 8
-of GeoLibre's 10 theme and mode pairs. Two scoped rules in
+of GeoLibre's 10 theme and mode pairs (axe measures 4.36:1 for the default
+blue in light mode; violet in dark mode is about 2.1:1). Two scoped rules in
 <code>apps/geolibre-desktop/src/index.css</code> keep the label in the panel's text color
-(<code>--vc-text</code>, <code>--mlr-text</code>) instead. They select the panel
+(<code>--vc-text</code>, <code>--mlr-text</code>) instead, and the accent border and tint still show
+the state. They select the panel
 (<code>.vector-control-panel</code>, <code>.mlr-control-panel</code>, which GeoLibre also tags with
 <code>geolibre-vector-panel</code> and <code>geolibre-raster-panel</code>), the drop zone
 (<code>.vector-control-dropzone</code>, <code>.mlr-drop-zone</code>) and the <code>dragover</code> class each
