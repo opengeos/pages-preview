@@ -14748,6 +14748,10 @@ For <code>"vector-tool"</code>, layer-valued keys in <code>parameters</code> (<c
 ids (exact ids take precedence). For <code>"sql-query"</code>, <code>upstream_layer_ids</code>
 resolve the same way. For <code>"model-graph"</code>, <code>model_id</code> resolves exact
 model ids first and unique model names second.</p>
+<p>Note: the stored <code>layer["derivation"]</code> preserves raw URLs/tokens so local
+execution remains functional; the returned copy is redacted via
+<code>_redact_config</code>, <code>validate_project</code> flags credentials inside
+<code>derivation</code>, and <code>redact_credentials</code> scrubs them on publish/export.</p>
 
 
     </div>
