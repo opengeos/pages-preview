@@ -4068,8 +4068,7 @@ kepler.gl, and Google Earth, see the <a href="../comparison/">Comparison</a>.</p
 <li>Per-class color and opacity controls for discrete raster classes</li>
 </ul>
 </li>
-<li>NetCDF and HDF grids are first-class raster layers rather than a single grey band</li>
-<li>GPU raster shaders for COGs: spectral indices (NDVI, NDWI, NBR, EVI, SAVI, NDSI, NDBI), custom band math, and hillshade, slope, and aspect computed per tile on WebGPU or WebGL2, with a CPU fallback, on the MapLibre, Cesium, and ArcGIS engines. COGs now default to nearest-neighbor resampling<ul>
+<li>NetCDF and HDF grids are first-class raster layers rather than a single grey band<ul>
 <li>Local grids are colormapped in the browser from the same colormap catalog the Style panel uses, added as image overlays, and fitted to the camera on add, so Zoom to layer has a real extent to fly to</li>
 <li>A hyperspectral cube gains an RGB band combination picked by wavelength</li>
 <li>Identify reads a pixel's value off the map and, for a cube, walks the band axis to chart a spectral signature against wavelength — up to six sampled points, each drawn as a numbered dot in its chart color, compared in a draggable and resizable window over the map and exported as PNG or CSV</li>
@@ -4077,6 +4076,7 @@ kepler.gl, and Google Earth, see the <a href="../comparison/">Comparison</a>.</p
 <li>A <strong>3D image cube</strong> view renders the scene as its six exterior faces with draggable slice cuts, reading windowed and strided so a full EMIT reflectance variable stays within what the browser can hold</li>
 </ul>
 </li>
+<li>GPU raster shaders for COGs: spectral indices (NDVI, NDWI, NBR, EVI, SAVI, NDSI, NDBI), and custom band math computed per tile on WebGPU or WebGL2, with a CPU fallback, on the MapLibre, Cesium, and ArcGIS engines. (the same pipeline also evaluates hillshade, slope, and aspect specs stored in a project). COGs now default to nearest-neighbor resampling</li>
 </ul>
 <h2 id="indoor-maps">Indoor maps<a class="headerlink" href="#indoor-maps" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4315,7 +4315,7 @@ kepler.gl, and Google Earth, see the <a href="../comparison/">Comparison</a>.</p
 <h2 id="projects-and-sharing">Projects and sharing<a class="headerlink" href="#projects-and-sharing" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Project menu to create, open, save, and Save As <code>.geolibre</code> projects, with legacy <code>.geolibre.json</code> support, desktop file association (double-clicking a project in the file manager opens it, using native project events on macOS) and drag-and-drop of a project file onto the map, which switches projects while keeping the unsaved-work prompt and reports a bad file as a project error rather than a failed layer, standalone interactive HTML export that needs no server of your own (it loads the hosted viewer), and a project gallery for browsing and opening shared projects, and public collections of them, with one click</li>
-<li>Several projects open at once: <strong>New window</strong> (<code>Ctrl/Cmd+Shift+N</code> on the desktop), <strong>Open in new window</strong> on recent projects, and project files opened from the OS each get their own workspace window (a browser tab on the web), with titles that track the project name and unsaved state</li>
+<li>Several projects open at once: <strong>New window</strong> (<code>Ctrl/Cmd+Shift+N</code> on the desktop) opens another workspace window, or a browser tab on the web; on the desktop, <strong>Open in new window</strong> on recent projects and project files opened from the OS also get their own window, with titles that track the project name and unsaved state</li>
 <li>Reactive app parameters (number, select, boolean, date range, and area of interest) bound to derived layers built by a vector tool, a SQL query, or a Model Builder graph; a dependency graph recomputes only what a change affects, in authoring and in published <code>layout=viewer</code> apps. See <a href="../project-format/">Project format</a></li>
 <li><strong>Project → Export → Export as lightweight HTML…</strong> writes a page that draws the map with MapLibre GL JS directly, with the app's symbology, labels, popups, legend, filters, and zoom ranges, instead of embedding the whole app</li>
 <li>A browser workspace cache in the Origin Private File System (Settings → Cloud storage) that keeps datasets, tiles, byte ranges of remote PMTiles and COG DEMs, and SAM model weights between visits within a size budget</li>
