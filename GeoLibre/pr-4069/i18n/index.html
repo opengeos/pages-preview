@@ -4140,6 +4140,9 @@ as is. Throw a <code>LocalizedError</code> from <code>@geolibre/plugins</code> i
 <p>It translates itself when constructed, through the translator the host
 registers once with <code>setLocalizedErrorTranslator</code> (in <code>hooks/usePlugins.ts</code>), so
 no display site needs changing. The English stays on <code>error.englishMessage</code>.
+A worker has no translator, so send the error's <code>key</code> and <code>params</code> along with its
+message and build the <code>LocalizedError</code> again on the main thread, as
+<code>lib/netcdf-remote-client.ts</code> does.
 For an error class that also carries server-supplied text, build just the
 GeoLibre-authored part with <code>localizedMessage(key, english, params)</code>. Leave a
 server's own message (an ArcGIS error envelope, a Google OAuth error) as it is.
