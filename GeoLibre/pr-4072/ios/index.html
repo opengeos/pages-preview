@@ -4182,19 +4182,22 @@ globalization step, and fail the link again.</p>
 (<code>app-store-connect</code> for TestFlight/App Store, <code>release-testing</code> for ad-hoc
 registered devices, <code>debugging</code> for development).</p>
 <h3 id="automatic-app-store-connect-upload-and-review-submission">Automatic App Store Connect upload and review submission<a class="headerlink" href="#automatic-app-store-connect-upload-and-review-submission" title="Permanent link">&para;</a></h3>
-<p>After the signed <code>.ipa</code> is attached to the GitHub Release, a separate
-<code>app-store</code> job runs in the <code>mobile-release</code> GitHub environment (restricted to
-<code>main</code> and <code>v*</code> tags):</p>
+<p>After the signed <code>.ipa</code> is attached to the GitHub Release, two sequential jobs
+run in the <code>mobile-release</code> GitHub environment (restricted to <code>main</code> and <code>v*</code>
+tags) so a retry of submission never re-uploads the same <code>.ipa</code>:</p>
 <ol>
-<li>Uploads the <code>.ipa</code> to App Store Connect via <code>xcrun altool --upload-app</code>.</li>
-<li>On published non-prerelease releases (or manual runs with <code>submit_for_review</code>
-   checked), runs <code>.github/scripts/appstore_submit.py</code> (standard-library Python
-   plus <code>openssl</code>, no third-party Action) to wait for build processing to finish,
-   create or update the <code>IOS</code> App Store version for Apple ID <code>6796039674</code> with
-   <code>releaseType: AFTER_APPROVAL</code> (automatic release once App Review passes),
-   attach the build, set the What's New text, and submit it for App Review.
-   Pre-releases and manual runs with only <code>app_store</code> checked stop after the
-   TestFlight upload.</li>
+<li><code>app-store-upload</code> uploads the <code>.ipa</code> to App Store Connect via
+   <code>xcrun altool --upload-app</code>.</li>
+<li><code>app-store-submit</code> runs on published non-prerelease releases (or manual runs
+   with <code>submit_for_review</code> checked and <code>export_method</code> set to
+   <code>app-store-connect</code>; checking <code>submit_for_review</code> also triggers the upload
+   job). It invokes <code>.github/scripts/appstore_submit.py</code> (standard-library
+   Python plus <code>openssl</code>, no third-party Action) to wait for build processing to
+   finish, create or update the <code>IOS</code> App Store version for Apple ID
+   <code>6796039674</code> with <code>releaseType: AFTER_APPROVAL</code> (automatic release once App
+   Review passes), attach the build, set the What's New text, and submit it for
+   App Review. Pre-releases and manual runs with only <code>app_store</code> checked (and
+   <code>export_method: app-store-connect</code>) stop after the TestFlight upload.</li>
 </ol>
 <p>Required secrets in the <code>mobile-release</code> environment (shared with
 <code>mas-store.yml</code>):</p>

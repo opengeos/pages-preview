@@ -3901,17 +3901,19 @@ entitlement, produces the signed <code>.pkg</code>, and uploads it as the
 <code>geolibre-mas-pkg</code> artifact. On a release run it also attaches that <code>.pkg</code> to
 the release, so the exact submitted bytes for a tag remain available after the
 CI artifact's retention window.</p>
-<p>After the <code>.pkg</code> is attached, a separate <code>app-store</code> job runs in the
-<code>mobile-release</code> GitHub environment (restricted to <code>main</code> and <code>v*</code> tags): it
-uploads the <code>.pkg</code> with <code>xcrun altool --upload-app --type macos</code>, and on
-published non-prerelease releases (or manual runs with <code>submit_for_review</code>
-checked) runs <code>.github/scripts/appstore_submit.py</code> for Apple ID <code>6796848769</code>
+<p>After the <code>.pkg</code> is attached, two sequential jobs run in the <code>mobile-release</code>
+GitHub environment (restricted to <code>main</code> and <code>v*</code> tags) so a failed submission
+can be retried without re-uploading the <code>.pkg</code>: <code>app-store-upload</code> uploads the
+<code>.pkg</code> with <code>xcrun altool --upload-app --type macos</code>, and on published
+non-prerelease releases (or manual runs with <code>submit_for_review</code> checked, which
+also triggers the upload job) <code>app-store-submit</code> runs
+<code>.github/scripts/appstore_submit.py</code> for Apple ID <code>6796848769</code>
 (<code>platform: MAC_OS</code>, <code>releaseType: AFTER_APPROVAL</code>) to attach the processed
 build and submit it for Mac App Store review with automatic release after
-approval. It uses the same <code>APP_STORE_CONNECT_API_KEY_ID</code>,
+approval. Both jobs use the same <code>APP_STORE_CONNECT_API_KEY_ID</code>,
 <code>APP_STORE_CONNECT_API_ISSUER_ID</code>, and <code>APP_STORE_CONNECT_API_KEY</code> secrets in
 the <code>mobile-release</code> environment as <code>ios.yml</code>. Manual runs upload only when
-<code>app_store</code> is checked.</p>
+<code>app_store</code> or <code>submit_for_review</code> is checked.</p>
 <p>The job runs on GitHub's <code>xcode-27</code> runner, the same as <code>ios.yml</code>, and selects
 the newest Xcode on it. It fails before building if that Xcode is older than 27,
 and again before packaging if any slice of the app binary was linked against a
