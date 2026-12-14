@@ -4337,7 +4337,7 @@ geoparquet, duckdb-query, deckgl-viz, video, image
 </tr>
 <tr>
 <td><strong>NetCDF / HDF</strong></td>
-<td>两条路：远程走 <strong>kerchunk 引用 JSON + HTTP Range</strong>（云优化 NetCDF）；本地支持 <code>.nc .nc4 .cdf .h5 .hdf5</code>（NetCDF-3 走 netcdfjs，NetCDF-4/HDF5 走 h5wasm）。<strong>HDF4 的 <code>.hdf</code> 明确不支持</strong></td>
+<td>三条路：远程走 <strong>kerchunk 引用 JSON + HTTP Range</strong>（云优化 NetCDF）；直接给出远程文件的 URL（NetCDF-4/HDF5 通过 HTTP Range 按需读取，NetCDF-3 整个下载，上限 256 MB）；本地支持 <code>.nc .nc4 .cdf .h5 .hdf5</code>（NetCDF-3 走 netcdfjs，NetCDF-4/HDF5 走 h5wasm）。<strong>HDF4 的 <code>.hdf</code> 明确不支持</strong></td>
 </tr>
 <tr>
 <td><strong>COG</strong></td>
