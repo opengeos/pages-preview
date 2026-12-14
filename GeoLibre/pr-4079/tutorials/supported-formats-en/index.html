@@ -4336,7 +4336,7 @@ geoparquet, duckdb-query, deckgl-viz, video, image
 </tr>
 <tr>
 <td><strong>NetCDF / HDF</strong></td>
-<td>Two paths: remote via <strong>kerchunk reference JSON + HTTP Range</strong> (cloud-optimized NetCDF); local supports <code>.nc .nc4 .cdf .h5 .hdf5</code> (NetCDF-3 via netcdfjs, NetCDF-4/HDF5 via h5wasm). <strong>HDF4 <code>.hdf</code> is explicitly unsupported</strong></td>
+<td>Three paths: remote via <strong>kerchunk reference JSON + HTTP Range</strong> (cloud-optimized NetCDF); a remote file's own URL (NetCDF-4/HDF5 read through HTTP Range, NetCDF-3 downloaded whole, up to 256 MB); local supports <code>.nc .nc4 .cdf .h5 .hdf5</code> (NetCDF-3 via netcdfjs, NetCDF-4/HDF5 via h5wasm). <strong>HDF4 <code>.hdf</code> is explicitly unsupported</strong></td>
 </tr>
 <tr>
 <td><strong>COG</strong></td>
