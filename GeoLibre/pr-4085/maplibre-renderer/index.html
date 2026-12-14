@@ -3689,7 +3689,8 @@ another CRS:</p>
   labels USGS Astrogeology serves its polar grids under.</li>
 <li><strong>Image and video overlays</strong> are drawn from their corner coordinates. A NetCDF/HDF
   slice is baked for the map it is added to, so add it again after switching
-  CRS.</li>
+  CRS. It lines up in Mercator and simple-cylindrical CRSs, and only roughly in
+  the others, such as the polar grids.</li>
 <li><strong>XYZ, vector tile, MBTiles and Wayback layers</strong> are not drawn, nor is the
   shared basemap, since their tiles are Web Mercator. Plugins that add their own
   tiles or deck.gl overlays are not adapted either; they can read the CRS, and
