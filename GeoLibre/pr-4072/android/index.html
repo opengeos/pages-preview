@@ -4088,13 +4088,17 @@ expires.</p>
 Google Play via <code>.github/scripts/play_upload.py</code> (standard-library Python plus
 <code>openssl</code>, no third-party Action). Published releases roll out on the
 <strong>production</strong> track (<code>completed</code>, going live automatically once Google's
-review passes for published apps; if an app has never been published yet, Play
+review passes for published apps, unless
+<a href="https://support.google.com/googleplay/android-developer/answer/9859654">managed publishing</a>
+is turned on, in which case Google holds the approved release until someone
+publishes it in Play Console; if an app has never been published yet, Play
 refuses <code>completed</code> and the script falls back to a <code>draft</code> release while still
-exiting 0, requiring manual rollout in Play Console). Pre-releases go to
+exiting 0 with a warning, requiring manual rollout in Play Console). Pre-releases go to
 <strong>internal</strong> testing as drafts, and manual runs upload only when the <code>play</code>
 input is checked (defaulting to an <code>internal</code> draft). Release notes come from
-<code>fastlane/metadata/android/en-US/changelogs/&lt;versionCode&gt;.txt</code> when present,
-falling back to the GitHub release URL.</p>
+<code>fastlane/metadata/android/en-US/changelogs/&lt;versionCode&gt;.txt</code> when present
+and non-empty, falling back to the GitHub release URL on releases and to the
+version and commit SHA on manual runs.</p>
 <p>The <code>play</code> job runs in the <code>mobile-release</code> GitHub environment (restricted to
 <code>main</code> and <code>v*</code> tags) and requires one environment secret:</p>
 <ul>
