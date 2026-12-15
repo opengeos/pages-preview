@@ -4740,16 +4740,19 @@ wrong rasters; nothing errors. <code>tests/upstream-contracts.test.ts</code> che
 installed <code>cog-tiler.js</code> for the constant. When it fails, update the copy and
 re-check that a raster just over the new ceiling still stays blank zoomed out.</p>
 <h3 id="epsg-axis-order-packagesmapsrcepsg-north-firstts">EPSG axis order (<code>packages/map/src/epsg-north-first.ts</code>)<a class="headerlink" href="#epsg-axis-order-packagesmapsrcepsg-north-firstts" title="Permanent link">&para;</a></h3>
-<p><code>resolveEpsgProjection</code> reports <code>northFirst</code> (latitude or northing first) for
-WMS 1.3.0 bounding boxes and GML URN positions. <code>geotiff-geokeys-to-proj4</code>
+<p><code>resolveEpsgProjection</code> reports <code>northFirst</code> (a northing or a latitude first)
+for WMS 1.3.0 bounding boxes and GML URN positions. <code>geotiff-geokeys-to-proj4</code>
 carried that as <code>+axis=ne</code> until 2026.12.12 dropped it (#4099), so the order now
 comes from a generated list of north-first EPSG codes.
 <code>scripts/gen-epsg-north-first.mjs</code> builds it from PROJ's database through the
-pinned <code>terrio-crs</code> package: the first axis of each CRS's PROJJSON (a compound
-CRS's horizontal part), with latitude first for the dynamic geographic CRSs
-PROJJSON refuses. Regenerate it when you bump <code>terrio-crs</code>, and
-<code>tests/epsg-north-first.test.ts</code> runs <code>--check</code> so a stale list fails there.
-A <code>+axis=ne</code> in the tables still counts, if upstream restores it.</p>
+pinned <code>terrio-crs</code> package. It reads each CRS's WKT, which keeps EPSG's axis
+order, and takes the first axis of the CRS itself (a compound CRS's horizontal
+part), by name: UPS North's northing comes first but points south. PROJJSON is
+not used, because it writes some polar grids east first and has nothing for
+dynamic CRSs. The script prints any code whose WKT has no axes. Regenerate the
+list when you bump <code>terrio-crs</code>; <code>tests/epsg-north-first.test.ts</code> runs
+<code>--check</code>, so a stale list fails there. A <code>+axis=ne</code> in the tables still counts,
+if upstream restores it.</p>
 <h3 id="datum-shifts-geotiff-geokeys-to-proj4-cog-tiler-wasm-maplibre-gl-raster">Datum shifts (<code>geotiff-geokeys-to-proj4</code>, <code>cog-tiler-wasm</code>, <code>maplibre-gl-raster</code>)<a class="headerlink" href="#datum-shifts-geotiff-geokeys-to-proj4-cog-tiler-wasm-maplibre-gl-raster" title="Permanent link">&para;</a></h3>
 <p>The EPSG tables in <code>geotiff-geokeys-to-proj4</code> leave the datum shift
 (<code>+towgs84</code>) out for many national grids, and epsg.io's PROJJSON (the default
@@ -4779,7 +4782,8 @@ Slovakia, which have different 1 m operations, and a proj4 definition holds one
 shift: it uses Czechia's EPSG:5239, which is within 3 m of Slovakia's EPSG:4836
 at the Slovak points checked (Bratislava, Zilina, Kosice, Humenne; the test
 asserts Kosice).</p>
-<p>One definition is replaced whole, not only shifted: EPSG:31300 (Belge Lambert 72) uses Lambert Conic Conformal (2SP Belgium), which proj4 lacks and the tables
+<p>One definition is replaced whole, not only shifted: EPSG:31300 (Belge Lambert
+72) uses Lambert Conic Conformal (2SP Belgium), which proj4 lacks and the tables
 give as a plain LCC 2SP, about 745 m off. <code>REPLACED</code> in <code>datum-shift.ts</code> gives it
 the parameters of EPSG:31370, the same grid as a plain LCC 2SP. PROJ has the same
 gap (it uses the plain LCC 2SP formulas for that method), so check it against the
