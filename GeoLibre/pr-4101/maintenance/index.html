@@ -3986,7 +3986,7 @@ both. It cannot show that <code>getBytes</code> still copies <code>customHeaders
 first <code>await</code>, which keeps each read in flight on its own headers; read the
 method after a bump.</p>
 <h3 id="maplibre-gl"><code>maplibre-gl</code><a class="headerlink" href="#maplibre-gl" title="Permanent link">&para;</a></h3>
-<p>MapLibre is pinned to an exact version (6.21.0, style spec 27.1.0, both also
+<p>MapLibre is pinned to an exact version (6.22.0, style spec 27.2.0, both also
 in the root <code>overrides</code>). Dependabot does not move the overrides, so a bump PR
 that leaves them behind nests a second <code>maplibre-gl</code> and fails the build with
 <code>... is not assignable to parameter of type 'IControl'</code>; move all of them
@@ -4020,8 +4020,9 @@ together.</p>
   it fails once extrusions can composite and the caveat can be lifted.</li>
 <li><strong>Print-capture pole visibility</strong> uses public projection/unprojection in
   production. <code>tests/print-visible-poles.test.ts</code> also exercises the installed
-  package's private camera modules (<code>src/camera/*</code>: a globe camera view state,
-  <code>projectCamera</code>, <code>getCameraMath</code>) with a pitched southern camera that sees
+  package's private camera modules (a globe camera view state from
+  <code>src/store/camera_view_state.ts</code>, <code>projectCamera</code> and <code>getCameraMath</code> from
+  <code>src/camera/*</code>) with a pitched southern camera that sees
   only the North Pole. Keep this test aligned with the installed engine on
   upgrades. A pole projected inside the viewport can still be occluded;
   capture metadata requires an unprojection round trip and records image pixels
