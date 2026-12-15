@@ -4611,16 +4611,23 @@ it the write silently stops, and only that first fetch loses its gate (the panel
 also jumps the map to the minimum zoom before adding, which covers the common
 case). <code>tests/upstream-contracts.test.ts</code> checks the field and its use; on a
 bump, check whether the Zarr control now forwards <code>minzoom</code> so the write can go.</p>
-<h3 id="carbonplanzarr-layer-private-regionrendererdimensionvalues"><code>@carbonplan/zarr-layer</code> — private <code>regionRenderer.dimensionValues</code><a class="headerlink" href="#carbonplanzarr-layer-private-regionrendererdimensionvalues" title="Permanent link">&para;</a></h3>
-<p>The Zarr Time Slider binding needs the time coordinate values the renderer
-loaded. zarr-layer keeps them in a private cache: on the layer itself up to
-0.12, and on its private <code>regionRenderer</code> (created when the layer loads) from
-0.13 (#4100). <code>readZarrDimensionValues</code> in
-<code>packages/plugins/src/plugins/components/zarr.ts</code> reads both through a
-structural cast, so a move makes Zarr layers silently stop offering a binding.
-<code>tests/zarr-time-axis.test.ts</code> checks the installed package for the
-<code>regionRenderer</code> field and for <code>RegionRenderer</code> building <code>dimensionValues</code>. On a
-bump that fails it, find the new home of the cache and read it there.</p>
+<h3 id="carbonplanzarr-layer-private-coordinate-cache-held-at-0121"><code>@carbonplan/zarr-layer</code> — private coordinate cache, held at 0.12.1<a class="headerlink" href="#carbonplanzarr-layer-private-coordinate-cache-held-at-0121" title="Permanent link">&para;</a></h3>
+<p>The Zarr Time Slider binding needs the time coordinate values. zarr-layer
+keeps the ones it loaded in a private cache: on the layer as <code>dimensionValues</code>
+up to 0.12, filled as the layer loads, and from 0.13 on its private
+<code>regionRenderer</code>, filled only for selectors that name a value (#4100).
+<code>readZarrDimensionValues</code> in <code>packages/plugins/src/plugins/components/zarr.ts</code>
+reads either through a structural cast and, once <code>regionRenderer</code> exists with
+nothing cached, reads the coordinates through the store the renderer opened.
+<code>tests/zarr-time-axis.test.ts</code> checks the installed package still has one of
+the two fields.</p>
+<p>The package is held at 0.12.1 because 0.13 also changed selectors: a bare
+number is now a coordinate value and throws when no coordinate matches, where
+0.12 fell back to reading it as an index. The Time Slider steps a layer with
+<code>{ time: &lt;index&gt; }</code>, and saved projects, samples and the Python API use bare
+numbers too, so on 0.13 stepping the slider blanks the layer. Taking 0.13 means
+choosing what a bare number means and passing <code>{ selected: n, type: "index" }</code>
+where GeoLibre means an index.</p>
 <h3 id="zarr-cesium-packagesmappackagejson-private-internals"><code>zarr-cesium</code> (<code>packages/map/package.json</code>) — private internals<a class="headerlink" href="#zarr-cesium-packagesmappackagejson-private-internals" title="Permanent link">&para;</a></h3>
 <p><code>packages/map/src/cesium-zarr-imagery.ts</code> draws Zarr layers on the globe and
 relies on two things zarr-cesium does not export as API:</p>
@@ -4778,7 +4785,8 @@ Slovakia, which have different 1 m operations, and a proj4 definition holds one
 shift: it uses Czechia's EPSG:5239, which is within 3 m of Slovakia's EPSG:4836
 at the Slovak points checked (Bratislava, Zilina, Kosice, Humenne; the test
 asserts Kosice).</p>
-<p>One definition is replaced whole, not only shifted: EPSG:31300 (Belge Lambert 72) uses Lambert Conic Conformal (2SP Belgium), which proj4 lacks and the tables
+<p>One definition is replaced whole, not only shifted: EPSG:31300 (Belge Lambert
+72) uses Lambert Conic Conformal (2SP Belgium), which proj4 lacks and the tables
 give as a plain LCC 2SP, about 745 m off. <code>REPLACED</code> in <code>datum-shift.ts</code> gives it
 the parameters of EPSG:31370, the same grid as a plain LCC 2SP. PROJ has the same
 gap (it uses the plain LCC 2SP formulas for that method), so check it against the
