@@ -4756,6 +4756,20 @@ conversion). If upstream raises or lowers the ceiling, the notice fires for the
 wrong rasters; nothing errors. <code>tests/upstream-contracts.test.ts</code> checks the
 installed <code>cog-tiler.js</code> for the constant. When it fails, update the copy and
 re-check that a raster just over the new ceiling still stays blank zoomed out.</p>
+<h3 id="epsg-axis-order-packagesmapsrcepsg-north-firstts">EPSG axis order (<code>packages/map/src/epsg-north-first.ts</code>)<a class="headerlink" href="#epsg-axis-order-packagesmapsrcepsg-north-firstts" title="Permanent link">&para;</a></h3>
+<p><code>resolveEpsgProjection</code> reports <code>northFirst</code> (a northing or a latitude first)
+for WMS 1.3.0 bounding boxes and GML URN positions. <code>geotiff-geokeys-to-proj4</code>
+carried that as <code>+axis=ne</code> until 2026.12.12 dropped it (#4099), so the order now
+comes from a generated list of north-first EPSG codes.
+<code>scripts/gen-epsg-north-first.mjs</code> builds it from PROJ's database through the
+pinned <code>terrio-crs</code> package. It reads each CRS's WKT, which keeps EPSG's axis
+order, and takes the first axis of the CRS itself (a compound CRS's horizontal
+part), by name: UPS North's northing comes first but points south. PROJJSON is
+not used, because it writes some polar grids east first and has nothing for
+dynamic CRSs. The script prints any code whose WKT has no axes. Regenerate the
+list when you bump <code>terrio-crs</code>; <code>tests/epsg-north-first.test.ts</code> runs
+<code>--check</code>, so a stale list fails there. A <code>+axis=ne</code> in the tables still counts,
+if upstream restores it.</p>
 <h3 id="datum-shifts-geotiff-geokeys-to-proj4-cog-tiler-wasm-maplibre-gl-raster">Datum shifts (<code>geotiff-geokeys-to-proj4</code>, <code>cog-tiler-wasm</code>, <code>maplibre-gl-raster</code>)<a class="headerlink" href="#datum-shifts-geotiff-geokeys-to-proj4-cog-tiler-wasm-maplibre-gl-raster" title="Permanent link">&para;</a></h3>
 <p>The EPSG tables in <code>geotiff-geokeys-to-proj4</code> leave the datum shift
 (<code>+towgs84</code>) out for many national grids, and epsg.io's PROJJSON (the default
@@ -5140,7 +5154,8 @@ and the document records that version. <code>--source &lt;file&gt;</code> reads 
 <code>crs.json</code>.</p>
 <ul>
 <li><strong>Refresh it</strong> by bumping <code>terrio-crs</code> in the root <code>package.json</code>, running
-  <code>npm install</code> and <code>node scripts/gen-crs-registry.mjs</code>, then committing the
+  <code>npm install</code>, <code>node scripts/gen-crs-registry.mjs</code> and
+  <code>node scripts/gen-epsg-north-first.mjs</code>, then committing the
   JSON. <code>--check</code> exits 1 when the committed JSON differs from a fresh build.</li>
 <li><strong>What it keeps:</strong> active (not deprecated) geographic 2D and projected
   systems of EPSG and ESRI. A system the package does not list is not in the
