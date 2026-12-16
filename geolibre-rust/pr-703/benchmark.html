@@ -127,7 +127,7 @@
         vector_to_binary,
         vector_to_arrow_ipc,
         vector_info,
-      } from "./geolibre_wasm.js?v=2a3a0161438aea36c7c42e125de1d99b17c20b8f";
+      } from "./geolibre_wasm.js?v=94833d75332e1669af5c595576c2e9076130df00";
 
       const $ = (id) => document.getElementById(id);
       const fmtMs = (ms) => (ms >= 1000 ? `${(ms / 1000).toFixed(2)} s` : `${ms.toFixed(1)} ms`);
@@ -142,7 +142,7 @@
         // Offline: still time the IPC bytes, just skip the JS-side parse.
       }
 
-      await init({ module_or_path: "./geolibre_wasm_bg.wasm?v=2a3a0161438aea36c7c42e125de1d99b17c20b8f" });
+      await init({ module_or_path: "./geolibre_wasm_bg.wasm?v=94833d75332e1669af5c595576c2e9076130df00" });
       $("run").disabled = false;
       $("run").textContent = "Run benchmark";
 
