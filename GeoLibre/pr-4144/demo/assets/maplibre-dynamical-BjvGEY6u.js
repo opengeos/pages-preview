@@ -1,1 +1,0 @@
-import{b as m}from"./builtin-plugin-metadata-DcqIjabc.js";import{t as a}from"./maplibre-dynamical-B7AcJ5IJ.js";export{m as DYNAMICAL_PLUGIN_ID,a as default,a as maplibreDynamicalPlugin};
