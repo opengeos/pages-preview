@@ -2880,6 +2880,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selectors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#click-to-value-and-region-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4485,6 +4496,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#selectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selectors
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#click-to-value-and-region-statistics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5177,7 +5199,8 @@
 <span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">setZarrLayerSelector</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span>
 <span class="w">    </span><span class="nx">layerId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">selector</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="c1">// import type { ZarrLayerSelector } from "@geolibre/core";</span>
+<span class="w">    </span><span class="nx">selector</span><span class="o">:</span><span class="w"> </span><span class="kt">ZarrLayerSelector</span>
 <span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="c1">// Click-to-value / region statistics on a Zarr layer (see "Zarr layers").</span>
 <span class="w">  </span><span class="nx">queryZarrLayer</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span>
@@ -6174,7 +6197,7 @@ its own bundle and read them back as raw bytes:</p>
 <p>Do not bundle <code>@carbonplan/zarr-layer</code> in a plugin: a second copy ships a duplicate numcodecs WASM payload, and adding the renderer's layer yourself with <code>getMap().addLayer()</code> produces a MapLibre <strong>custom</strong> layer, which has no paint properties for the Style panel to drive.</p>
 <div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nx">GeoLibreZarrLayerOptions</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">variable</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// array to render (required)</span>
-<span class="w">  </span><span class="nx">selector?</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="c1">// non-spatial dims, e.g. { time: 0 }</span>
+<span class="w">  </span><span class="nx">selector?</span><span class="o">:</span><span class="w"> </span><span class="kt">ZarrLayerSelector</span><span class="p">;</span><span class="w"> </span><span class="c1">// non-spatial dims, see "Selectors" below</span>
 <span class="w">  </span><span class="nx">clim</span><span class="o">?:</span><span class="w"> </span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">];</span>
 <span class="w">  </span><span class="nx">colormap?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span><span class="w"> </span><span class="c1">// named ramp ("viridis") or hex stops</span>
 <span class="w">  </span><span class="nx">opacity?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
@@ -6196,7 +6219,7 @@ its own bundle and read them back as raw bytes:</p>
 <span class="w">  </span><span class="s2">"https://example.no/senorge.zarr"</span><span class="p">,</span>
 <span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">variable</span><span class="o">:</span><span class="w"> </span><span class="s2">"tmax"</span><span class="p">,</span>
-<span class="w">    </span><span class="nx">selector</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">selector</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selected</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"index"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
 <span class="w">    </span><span class="nx">clim</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="o">-</span><span class="mf">30</span><span class="p">,</span><span class="w"> </span><span class="mf">30</span><span class="p">],</span>
 <span class="w">    </span><span class="nx">colormap</span><span class="o">:</span><span class="w"> </span><span class="s2">"viridis"</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">crs</span><span class="o">:</span><span class="w"> </span><span class="s2">"EPSG:32633"</span><span class="p">,</span>
@@ -6206,7 +6229,7 @@ its own bundle and read them back as raw bytes:</p>
 <span class="c1">// Drive a time slider without rebuilding the layer: the renderer keeps the</span>
 <span class="c1">// chunks it already fetched. (`addZarrLayer` is optional, so guard the id.)</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">layerId</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">setZarrLayerSelector</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="kt">12</span><span class="w"> </span><span class="p">});</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">setZarrLayerSelector</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selected</span><span class="o">:</span><span class="w"> </span><span class="kt">12</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"index"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
 <span class="p">}</span>
 </code></pre></div>
 <p><code>addZarrLayer</code> is headless: it does not open the Zarr panel (the user can still open it from <strong>Add Data → Zarr Layer</strong> to tweak colormap and color limits). It resolves with the new layer's id once the layer is registered, and rejects when <code>variable</code> is missing or the store cannot be read. The layer supports visibility, opacity, ordering, and removal from the Layers panel like any other layer.</p>
@@ -6214,11 +6237,17 @@ its own bundle and read them back as raw bytes:</p>
 <div class="highlight"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">addZarrLayer</span><span class="o">?</span><span class="p">.(</span><span class="s2">"Precipitation"</span><span class="p">,</span><span class="w"> </span><span class="s2">"https://example.org/stac/rasters/precip/precip.icechunk/"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nx">variable</span><span class="o">:</span><span class="w"> </span><span class="s2">"precip"</span><span class="p">,</span>
 <span class="w">  </span><span class="nx">icechunk</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">branch</span><span class="o">:</span><span class="w"> </span><span class="s2">"main"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">  </span><span class="nx">selector</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">t</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">selector</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">t</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selected</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"index"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
 <span class="w">  </span><span class="nx">clim</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">500</span><span class="p">],</span>
 <span class="p">});</span>
 </code></pre></div>
-<p><code>selector</code> picks a slice by coordinate <strong>value</strong>, not by index: on a <code>month</code> axis of 1-12, December is <code>{ month: 12 }</code>. The panel's Selector (JSON) field means the same thing, and editing it now re-slices the layers already on the map.</p>
+<h3 id="selectors">Selectors<a class="headerlink" href="#selectors" title="Permanent link">&para;</a></h3>
+<p><code>selector</code> picks one slice of each non-spatial dimension. On a <code>month</code> axis of 1-12, December is either of these:</p>
+<ul>
+<li><code>{ month: { selected: 11, type: "index" } }</code>: by array position. The Time Slider and GeoLibre's own panels write this form.</li>
+<li><code>{ month: { selected: 12, type: "value" } }</code>: by coordinate value. A string such as <code>{ band: "prec" }</code> is shorthand for it. The ArcGIS renderer reads positions only, and the 3D globe matches numbers, plus dates on an axis named <code>time</code>, but draws the first slice for other text. MapLibre reads a number that matches no coordinate as a position, so prefer the index form for numbers.</li>
+</ul>
+<p>Avoid a bare number (<code>{ month: 12 }</code>): MapLibre matches it against the coordinate values first and falls back to a position, while the 3D globe and ArcGIS read it as a position. The panel's Selector (JSON) field takes the same forms, and editing it re-slices the layers already on the map.</p>
 <h3 id="click-to-value-and-region-statistics">Click-to-value and region statistics<a class="headerlink" href="#click-to-value-and-region-statistics" title="Permanent link">&para;</a></h3>
 <p><code>queryZarrLayer</code> reads the layer's values under a GeoJSON geometry: a <code>Point</code> for Identify, a <code>Polygon</code> / <code>MultiPolygon</code> for zonal statistics. It is the read counterpart of <code>setZarrLayerSelector</code>, reaching the same live renderer by layer id.</p>
 <div class="highlight"><pre><span></span><code><span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">GeoLibreZarrQueryGeometry</span><span class="w"> </span><span class="o">=</span>
@@ -6264,7 +6293,9 @@ its own bundle and read them back as raw bytes:</p>
 <span class="p">});</span>
 
 <span class="c1">// Zonal statistics: every pixel inside a polygon, on another time slice.</span>
-<span class="kd">const</span><span class="w"> </span><span class="nx">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">queryZarrLayer</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">,</span><span class="w"> </span><span class="nx">aoi</span><span class="p">.</span><span class="nx">geometry</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="kt">12</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">region</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">queryZarrLayer</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">,</span><span class="w"> </span><span class="nx">aoi</span><span class="p">.</span><span class="nx">geometry</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selected</span><span class="o">:</span><span class="w"> </span><span class="kt">12</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s2">"index"</span><span class="w"> </span><span class="p">},</span>
+<span class="p">});</span>
 </code></pre></div>
 <p>The renderer already holds the store's grid, so it does the reprojection and fill-value masking: pass a WGS84 <code>[lng, lat]</code> straight from a map click rather than opening the store again with your own zarrita point read. Note the returned <code>coordinates</code> are in the store's <strong>source</strong> CRS (Web Mercator meters for EPSG:3857, degrees for EPSG:4326, source units for a custom-proj4 dataset), not WGS84.</p>
 <p>Values come back <strong>empty</strong> rather than as an error for a geometry outside the store's grid, and for a layer whose first chunks have not loaded yet, so a query fired immediately after <code>addZarrLayer</code> resolves can be empty even though the id is live. <code>queryZarrLayer</code> itself resolves to <code>null</code> when no live Zarr layer has that id, and an aborted query <strong>rejects</strong> (an abort error), so guard the call if you cancel on every new click.</p>
