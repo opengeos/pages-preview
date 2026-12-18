@@ -3348,6 +3348,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#coordinate-system-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coordinate system registry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mapbox-gl-js" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3535,6 +3546,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#coordinate-system-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Coordinate system registry
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#mapbox-gl-js" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3566,7 +3588,9 @@
 
 
 <h1 id="third-party-licenses">Third-party licenses<a class="headerlink" href="#third-party-licenses" title="Permanent link">&para;</a></h1>
-<p>GeoLibre is MIT licensed. Two dependencies have terms worth calling out.</p>
+<p>GeoLibre is MIT licensed. The following notices and license texts cover software
+and data redistributed with the app, plus the terms for services it loads at run
+time.</p>
 <h2 id="gdal3js">gdal3.js<a class="headerlink" href="#gdal3js" title="Permanent link">&para;</a></h2>
 <p>The Georeferencer's GeoTIFF/COG export uses an unmodified copy of
 <a href="https://github.com/bugra9/gdal3.js">gdal3.js</a>, licensed under the
@@ -3574,6 +3598,18 @@
 Its JavaScript loader is included in GeoLibre builds; its WebAssembly and data
 files are fetched from jsDelivr when you export. Every build carries the license
 and a link to the exact source version at <code>licenses/gdal3.js/</code>.</p>
+<h2 id="coordinate-system-registry">Coordinate system registry<a class="headerlink" href="#coordinate-system-registry" title="Permanent link">&para;</a></h2>
+<p>The coordinate system explorer's registry is generated from
+<a href="https://www.npmjs.com/package/terrio-crs">terrio-crs</a>. It includes a subset of
+the <a href="https://epsg.org">EPSG Geodetic Parameter Dataset</a>, owned by the
+International Association of Oil and Gas Producers (IOGP) and redistributed
+under the <a href="https://epsg.org/terms-of-use.html">EPSG Dataset Terms of Use</a>. The
+registry is not the EPSG Dataset itself and is not endorsed by IOGP.</p>
+<p>The registry also includes a modified subset of
+<a href="https://github.com/Esri/projection-engine-db-doc">Esri projection-engine-db-doc</a>,
+Copyright (c) Esri, under the Apache License 2.0. Every build carries the
+registry notice, the terrio-crs notice, and the third-party license text at
+<code>licenses/crs-registry/</code>.</p>
 <h2 id="mapbox-gl-js">Mapbox GL JS<a class="headerlink" href="#mapbox-gl-js" title="Permanent link">&para;</a></h2>
 <p>Mapbox GL JS is not included in GeoLibre. When you choose a Mapbox map, your
 browser loads it directly from Mapbox's CDN, and its use is subject to the
