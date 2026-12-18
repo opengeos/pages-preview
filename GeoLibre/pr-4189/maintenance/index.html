@@ -4571,6 +4571,23 @@ prevents the key unconditionally again, app undo stops working whenever
 the editor is open. <code>tests/upstream-contracts.test.ts</code> checks both in the
 published bundle. On a bump, still delete a selected sketch, press Ctrl+Z,
 and confirm it comes back and the app history is untouched.</p>
+<h3 id="maplibre-gl-geo-editor-tool-shortcut-keys"><code>maplibre-gl-geo-editor</code> — tool shortcut keys<a class="headerlink" href="#maplibre-gl-geo-editor-tool-shortcut-keys" title="Permanent link">&para;</a></h3>
+<p>Since 0.13.0 the editor binds a bare key to each tool while its toolbar is
+open, and its <code>document</code> keydown handler calls <code>preventDefault()</code> on a match.
+<code>useGlobalShortcuts</code> skips an event that is already <code>defaultPrevented</code>, so a
+tool key equal to an app bare-letter command shortcut (plain R and U reset the
+camera, as does N; see <code>toolbar-commands.ts</code>) silently stops that command
+while the editor is open. <code>GEO_EDITOR_TOOL_SHORTCUTS</code> in
+<code>packages/plugins/src/plugins/maplibre-geo-editor.ts</code> moves Rectangle and
+Union to Shift+R and Shift+U, and its <code>onShortcutsChange</code> handler puts them
+back after the help panel's "Reset defaults", which reloads upstream defaults
+without the <code>toolShortcuts</code> option. <code>tests/upstream-contracts.test.ts</code> reads
+each mode's <code>defaultShortcut</code> from the published bundle, applies those
+overrides, fails if an enabled tool lands on an app shortcut or is missing
+from the parsed catalog, and checks that a reset is undone. If it fails,
+add an override for that tool. If it cannot find the <code>mode</code> /
+<code>defaultShortcut</code> pairs, find where the bump moved the defaults and update
+the test's pattern.</p>
 <h3 id="geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals"><code>@geoman-io/maplibre-geoman-free</code> (<code>packages/plugins/package.json</code>) — change-mode and shape-marker internals<a class="headerlink" href="#geoman-iomaplibre-geoman-free-packagespluginspackagejson-change-mode-and-shape-marker-internals" title="Permanent link">&para;</a></h3>
 <p>Geoman's change mode removes a vertex on right-click, but only for LineString,
 Polygon and MultiPolygon. <code>installGeomanActionPatches</code> in
