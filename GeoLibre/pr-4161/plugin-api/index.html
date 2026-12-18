@@ -6482,12 +6482,15 @@ These methods are optional on older hosts, so use optional chaining:</p>
 <span class="nx">app</span><span class="p">.</span><span class="nx">openControlPanel</span><span class="o">?</span><span class="p">.(</span><span class="s2">"bookmark"</span><span class="p">);</span>
 </code></pre></div>
 <p>Only <code>minimap</code> and <code>measure</code> accept options. <code>zoomOffset</code> is relative to the
-main map: a more negative value gives a wider overview. It defaults to <code>-4</code>;
-<code>width</code> and <code>height</code> default to <code>250</code> and <code>180</code> pixels and must be positive
-finite numbers. The zoom offset must also be finite. Calling
-<code>openControlPanel("minimap", options)</code> again updates the existing overview,
-retaining omitted options. The options survive basemap changes and reset when
-the Minimap is closed.</p>
+main map: a more negative value gives a wider overview. It defaults to <code>-4</code>
+(clamped to <code>-12..4</code>); <code>width</code> (<code>140..600</code>) and <code>height</code> (<code>100..480</code>) default to
+<code>250</code> and <code>180</code> pixels and must be positive finite numbers. The zoom offset must
+also be finite. <code>minimap</code> also accepts <code>position</code> (<code>top-left</code>, <code>top-right</code>,
+<code>bottom-left</code>, <code>bottom-right</code>), <code>datasetMode</code> (<code>same</code>, <code>custom</code>, <code>basemap</code>),
+<code>layerIds</code> (layer ids rendered in <code>custom</code> mode), and <code>basemapStyleUrl</code> (an
+alternate overview basemap). Calling <code>openControlPanel("minimap", options)</code>
+again updates the existing overview, retaining omitted options. The options
+survive basemap changes and reset when the Minimap is closed.</p>
 <p>Both take <code>collapsed: true</code> to show only the control's on-map button. For
 Measure that also leaves the tool idle, so map clicks do not place points until
 the viewer opens it. Measure also takes <code>distanceUnit</code> (<code>meters</code>, <code>kilometers</code>,

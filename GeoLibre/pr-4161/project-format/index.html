@@ -4008,17 +4008,22 @@ file contents do not change.</p>
 <tr>
 <td><code>mapLayout</code></td>
 <td>object</td>
-<td>Optional multi-map grid (<code>rows</code>, <code>cols</code>, <code>syncView</code>); omitted for a single map</td>
+<td>Optional multi-map grid (<code>rows</code>, <code>cols</code>, <code>syncView</code>, optional <code>syncLayers</code>); omitted for a single map</td>
 </tr>
 <tr>
 <td><code>secondaryMapViews</code></td>
 <td>array</td>
-<td>Optional panes past the primary one, each with its own camera and layer visibility; omitted for a single map</td>
+<td>Optional panes past the primary one, each with its own camera, <code>layerVisibility</code>, and optional <code>layerStyles</code> (<code>opacity</code>, <code>fillColor</code>, <code>strokeColor</code>); omitted for a single map</td>
 </tr>
 <tr>
 <td><code>primaryMapLabel</code></td>
 <td>string</td>
 <td>Optional label for the primary pane of a multi-map grid</td>
+</tr>
+<tr>
+<td><code>overviewMap</code></td>
+<td>object</td>
+<td>Optional on-map overview / minimap config (<code>visible</code>, <code>collapsed</code>, <code>position</code>, <code>width</code>, <code>height</code>, <code>zoomOffset</code>, <code>datasetMode</code>, <code>layerIds</code>, optional <code>basemapStyleUrl</code>); omitted when default</td>
 </tr>
 <tr>
 <td><code>bookmarks</code></td>
