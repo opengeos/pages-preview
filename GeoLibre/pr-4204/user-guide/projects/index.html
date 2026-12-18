@@ -4307,7 +4307,7 @@
 <tr>
 <td>Supported</td>
 <td>OGC API Features, WFS, and ArcGIS Feature Service layers</td>
-<td>Features for the chosen bounding box (or the loaded snapshot when complete) are bundled as offline GeoJSON with remote endpoints stripped.</td>
+<td>ArcGIS Feature Services and OGC API Features query the chosen bounding box (or snapshot loaded features when complete); WFS layers snapshot loaded features or fetch the configured WFS URL and clip features to the chosen bounding box. All are bundled as offline GeoJSON with remote endpoints stripped.</td>
 </tr>
 <tr>
 <td>Supported</td>
@@ -4335,7 +4335,7 @@
 <ul>
 <li><strong>Layer fidelity</strong>: Packaged projects preserve layer names, styles, opacity, visibility, layer groups, popups, filters, attribute forms, joins, and virtual fields.</li>
 <li><strong>No credentials saved</strong>: All credentials, API keys, tokens, passwords, and authentication headers are stripped via GeoLibre's project credential redaction pass before writing the package to local storage.</li>
-<li><strong>Coverage indication</strong>: Opening a packaged project loads all packaged data locally with zero network requests. When you pan or zoom outside the package's stored coverage area (or into tiles that were not cached), GeoLibre displays a non-blocking indicator pill on the map canvas with a <strong>Zoom to area</strong> action to return to the packaged extent.</li>
+<li><strong>Coverage indication</strong>: Opening a packaged project loads its packaged layer data locally without network requests. The basemap is not included in the data package: a saved remote basemap style still requires network access when opened, while switching to a blank basemap avoids basemap network requests. When you pan or zoom outside the package's stored coverage area (or into tiles that were not cached), GeoLibre displays a non-blocking indicator pill on the map canvas with a <strong>Zoom to area</strong> action to return to the packaged extent.</li>
 </ul>
 <h2 id="print">Print<a class="headerlink" href="#print" title="Permanent link">&para;</a></h2>
 <p><img alt="The Print Layout composer, with the page settings on the left and a live preview on the right" src="https://assets.geolibre.app/images/geolibre-print-layout.webp" /></p>
