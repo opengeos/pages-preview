@@ -4401,7 +4401,7 @@ variants can only run on a worker thread.</p>
 </tr>
 <tr>
 <td><code>add_wfs(endpoint, type_name, name=, version=None, output_format=, srs_name=, max_features=, **style)</code></td>
-<td>Add a WFS layer (GetFeature GeoJSON, fetched and inlined). With an omitted or blank <code>version</code>, infer a form-supported version from the endpoint only when decoded <code>SERVICE</code> is absent or WFS; numeric <code>2.0</code>, <code>1.1</code>, and <code>1.0</code> patch variants are canonicalized, and other inferred values default to <code>2.0.0</code>. A nonblank explicit version is stripped and used as-is.</td>
+<td>Add a WFS layer (GetFeature GeoJSON, fetched and inlined). With an omitted or blank <code>version</code>, infer a form-supported version from the endpoint only when decoded <code>SERVICE</code> is absent, blank, or WFS; numeric <code>2.0</code>, <code>1.1</code>, and <code>1.0</code> patch variants are canonicalized, and other inferred values default to <code>2.0.0</code>. A nonblank explicit version is stripped and used as-is.</td>
 </tr>
 <tr>
 <td><code>add_cog(url, name=, bands=, colormap=, rescale=, **style)</code></td>

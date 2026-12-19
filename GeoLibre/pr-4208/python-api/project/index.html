@@ -8350,11 +8350,12 @@ Existing WFS operation parameters (<code>service</code>, <code>request</code>, <
 <code>typeName(s)</code>, <code>outputFormat</code>, <code>srsName</code>, <code>bbox</code>, <code>count</code>,
 <code>maxFeatures</code>, and <code>resultType</code>, in any case) are removed, and only
 values written here are sent. When <code>version</code> is None or blank, the first
-non-empty endpoint <code>VERSION</code> value is considered only if its decoded
-<code>SERVICE</code> is absent or <code>WFS</code>. Numeric <code>2.0</code>, <code>1.1</code>, and <code>1.0</code>
-patch variants map to the corresponding version supported by the desktop
-form; other values fall back to <code>"2.0.0"</code>. A nonblank explicit
-<code>version</code> is stripped and always replaces the endpoint value unchanged.
+non-empty endpoint <code>VERSION</code> value is considered only if the first
+non-empty decoded <code>SERVICE</code> is absent or <code>WFS</code>. Numeric <code>2.0</code>,
+<code>1.1</code>, and <code>1.0</code> patch variants map to the corresponding version
+offered by the desktop form; other values fall back to <code>"2.0.0"</code>. A
+nonblank explicit <code>version</code> is stripped and always replaces the endpoint
+value unchanged.
 Endpoint <code>srsName</code> or <code>count</code> is dropped when <code>srs_name</code> or
 <code>max_features</code> is unset. Other parameters are kept byte for byte, as in
 <code>wms_layer</code>.</p>
@@ -11125,8 +11126,9 @@ becomes a thumbnail).</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If <code>field</code> is blank, or <code>kind</code>/<code>date_format</code>/
-<code>decimals</code> is outside the range the app understands.</p>
+                <p>If <code>field</code> is blank, a boolean option is ambiguous, or
+<code>kind</code>/<code>date_format</code>/<code>decimals</code> is outside the range the app
+understands.</p>
               </div>
             </td>
           </tr>
@@ -11362,8 +11364,9 @@ landscape photo to use the extra height.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If a field entry is not a name or a valid field mapping, or
-a size falls outside the range the app renders.</p>
+                <p>If a field entry is not a name or a valid field mapping, a
+boolean option is ambiguous, or a size falls outside the range the
+app renders.</p>
               </div>
             </td>
           </tr>
