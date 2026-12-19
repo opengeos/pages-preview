@@ -4639,23 +4639,26 @@ it the write silently stops, and only that first fetch loses its gate (the panel
 also jumps the map to the minimum zoom before adding, which covers the common
 case). <code>tests/upstream-contracts.test.ts</code> checks the field and its use; on a
 bump, check whether the Zarr control now forwards <code>minzoom</code> so the write can go.</p>
-<h3 id="carbonplanzarr-layer-private-coordinate-cache-held-at-0121"><code>@carbonplan/zarr-layer</code> — private coordinate cache, held at 0.12.1<a class="headerlink" href="#carbonplanzarr-layer-private-coordinate-cache-held-at-0121" title="Permanent link">&para;</a></h3>
-<p>The Zarr Time Slider binding needs the time coordinate values. zarr-layer
-keeps the ones it loaded in a private cache: on the layer as <code>dimensionValues</code>
-up to 0.12, filled as the layer loads, and from 0.13 on its private
-<code>regionRenderer</code>, filled only for selectors that name a value (#4100).
-<code>readZarrDimensionValues</code> in <code>packages/plugins/src/plugins/components/zarr.ts</code>
-reads either through a structural cast and, once <code>regionRenderer</code> exists with
-nothing cached, reads the coordinates through the store the renderer opened.
-<code>tests/zarr-time-axis.test.ts</code> checks the installed package still has one of
-the two fields.</p>
-<p>The package is held at 0.12.1 because 0.13 also changed selectors: a bare
-number is now a coordinate value and throws when no coordinate matches, where
-0.12 fell back to reading it as an index. GeoLibre now writes
+<h3 id="carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics"><code>@carbonplan/zarr-layer</code>: private coordinate cache and 0.13 selector semantics<a class="headerlink" href="#carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics" title="Permanent link">&para;</a></h3>
+<p>The Zarr Time Slider binding and bare-number selector resolution need the
+store's non-spatial coordinate values. From 0.13, zarr-layer keeps cached
+coordinates on its private <code>regionRenderer.dimensionValues</code> (and fills it only
+for dimensions queried by value) and exposes the opened zarrita store on
+<code>zarrStore.store</code> and the dimension table on <code>regionRenderer.dimIndices</code>
+(#4100, #4108). <code>readZarrDimensionValues</code> in
+<code>packages/plugins/src/plugins/components/zarr.ts</code> reads the renderer cache when
+every non-spatial dimension is present and otherwise reads the missing
+coordinates from <code>zarrStore.store</code> via <code>readNativeZarrDimensions</code>.
+<code>tests/zarr-time-axis.test.ts</code> checks that <code>ZarrLayer</code> still keeps
+<code>regionRenderer</code> and <code>zarrStore</code> and that the published bundle still defines
+<code>dimensionValues</code>, <code>dimIndices</code>, and <code>this.store =</code>.</p>
+<p>Because 0.13 reads a bare number in a selector as a coordinate value and throws
+<code>SelectorResolutionError</code> when nothing matches, GeoLibre writes
 <code>{ selected: n, type: "index" }</code> (<code>zarrIndexSelector</code> in <code>@geolibre/core</code>)
-wherever it means an index, but projects saved before that, and numbers typed
-in the Zarr panel's Selector (JSON) box, are still bare. Taking 0.13 means
-resolving those first, or such a layer draws nothing (#4108).</p>
+wherever it means an index, and <code>resolveZarrSelector</code> resolves bare numbers from
+older saved projects, programmatic callers, and the Zarr panel's Selector (JSON)
+box (matching a coordinate value first, otherwise rewriting an in-range integer
+to explicit index form).</p>
 <h3 id="zarr-cesium-packagesmappackagejson-private-internals"><code>zarr-cesium</code> (<code>packages/map/package.json</code>) — private internals<a class="headerlink" href="#zarr-cesium-packagesmappackagejson-private-internals" title="Permanent link">&para;</a></h3>
 <p><code>packages/map/src/cesium-zarr-imagery.ts</code> draws Zarr layers on the globe and
 relies on two things zarr-cesium does not export as API:</p>
