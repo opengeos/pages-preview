@@ -4078,8 +4078,9 @@ not specify a usable section; this documentation does not remove them.</p>
   whole; fields are not merged. An omitted, empty (<code>{}</code>), or invalid interface
   leaves the legacy profile eligible.</li>
 <li><code>plugins.registryUrl</code> sets the plugin registry. <code>allowed</code>, <code>blocked</code> and
-  <code>sideload</code> gate external plugin loads and installs; <code>defaultActive</code> seeds
-  activation in fresh projects.</li>
+  <code>sideload</code> gate external plugin loads and installs; <code>disabledBuiltins</code> turns
+  built-in plugins off so they stay inactive and are not loaded on startup;
+  <code>defaultActive</code> seeds activation in fresh projects.</li>
 <li><code>services</code>, <code>sharing</code>, <code>geolens</code>, <code>osm</code> and <code>branding.appName</code> override the
   matching <code>GEOLIBRE_*</code> deployment settings. <code>sharing.embedOrigins: []</code> turns
   the embed API off.</li>
@@ -4117,6 +4118,7 @@ before overrides can repair an invalid input file.</p>
 <span class="w">    </span><span class="nt">"registryUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://plugins.example.com/registry.json"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"allowed"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"acme-tools"</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"blocked"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"bad-plugin"</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"disabledBuiltins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"maplibre-atmosphere-effects"</span><span class="p">,</span><span class="w"> </span><span class="s2">"maplibre-deckgl-viz"</span><span class="p">],</span>
 <span class="w">    </span><span class="nt">"sideload"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"defaultActive"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"acme-tools"</span><span class="p">]</span>
 <span class="w">  </span><span class="p">},</span>
@@ -4228,6 +4230,11 @@ means "not specified": the next source in the precedence chain applies.</p>
 <td><code>blocked</code></td>
 <td>string[]</td>
 <td>External plugin ids never loaded.</td>
+</tr>
+<tr>
+<td><code>disabledBuiltins</code></td>
+<td>string[]</td>
+<td>Built-in plugin ids disabled by policy (inactive on startup and project restore, prevented from activating or loading lazily).</td>
 </tr>
 <tr>
 <td><code>sideload</code></td>
@@ -4405,7 +4412,20 @@ mean opposite things. Omitted means "no restriction from this file"; <code>[]</c
 <p>The evaluator checks sideload permission first, then <code>blocked</code>, then <code>allowed</code>.
 Bundled drop-ins under <code>public/plugins/</code> are exempt from <code>allowed</code> and
 <code>sideload</code>, but still honor <code>blocked</code>. Built-in plugins are not external plugins
-and are not governed by these load restrictions.</p>
+and are not governed by <code>allowed</code>, <code>blocked</code>, or <code>sideload</code>; use
+<code>disabledBuiltins</code> to turn built-in plugins off.</p>
+<p><code>disabledBuiltins</code> disables built-in plugins by id (for example
+<code>maplibre-atmosphere-effects</code> or <code>maplibre-deckgl-viz</code>). Unlike
+<code>interface.hiddenPlugins</code> — which only hides menu toggles while leaving
+<code>activeByDefault</code> built-ins running — a built-in plugin listed in
+<code>disabledBuiltins</code> is not activated in a fresh project, is skipped during
+project restore (preserving any saved project entries for compatible
+deployments), cannot be activated from menus, deep links (<code>?plugin=</code>), URL
+parameter handlers, or the AI assistant, and never triggers its lazy module
+import. Non-built-in ids listed in <code>disabledBuiltins</code> are ignored. Note that
+disabling <code>maplibre-layer-control</code> hides the on-map layer control widget across
+engines while leaving the Layers sidebar intact, and does not remove the shared
+map-controller bundle bytes.</p>
 <p>For URL plugins, GeoLibre must fetch <code>plugin.json</code> to learn the id. A denied id
 never has its entry or stylesheet fetched or its code imported. Denials appear
 as external plugin load issues.</p>
