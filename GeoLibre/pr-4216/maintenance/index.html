@@ -4639,7 +4639,7 @@ it the write silently stops, and only that first fetch loses its gate (the panel
 also jumps the map to the minimum zoom before adding, which covers the common
 case). <code>tests/upstream-contracts.test.ts</code> checks the field and its use; on a
 bump, check whether the Zarr control now forwards <code>minzoom</code> so the write can go.</p>
-<h3 id="carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics"><code>@carbonplan/zarr-layer</code> — private coordinate cache and 0.13 selector semantics<a class="headerlink" href="#carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics" title="Permanent link">&para;</a></h3>
+<h3 id="carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics"><code>@carbonplan/zarr-layer</code>: private coordinate cache and 0.13 selector semantics<a class="headerlink" href="#carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics" title="Permanent link">&para;</a></h3>
 <p>The Zarr Time Slider binding and bare-number selector resolution need the
 store's non-spatial coordinate values. From 0.13, zarr-layer keeps cached
 coordinates on its private <code>regionRenderer.dimensionValues</code> (and fills it only
@@ -4830,7 +4830,8 @@ Slovakia, which have different 1 m operations, and a proj4 definition holds one
 shift: it uses Czechia's EPSG:5239, which is within 3 m of Slovakia's EPSG:4836
 at the Slovak points checked (Bratislava, Zilina, Kosice, Humenne; the test
 asserts Kosice).</p>
-<p>One definition is replaced whole, not only shifted: EPSG:31300 (Belge Lambert 72) uses Lambert Conic Conformal (2SP Belgium), which proj4 lacks and the tables
+<p>One definition is replaced whole, not only shifted: EPSG:31300 (Belge Lambert
+72) uses Lambert Conic Conformal (2SP Belgium), which proj4 lacks and the tables
 give as a plain LCC 2SP, about 745 m off. <code>REPLACED</code> in <code>datum-shift.ts</code> gives it
 the parameters of EPSG:31370, the same grid as a plain LCC 2SP. PROJ has the same
 gap (it uses the plain LCC 2SP formulas for that method), so check it against the
