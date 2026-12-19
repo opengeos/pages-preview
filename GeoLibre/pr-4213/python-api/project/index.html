@@ -8335,7 +8335,7 @@ WGS84. WMTS capabilities carry it as <code>ows:WGS84BoundingBox</code>
 
 
 <a href="#geolibre.project.services.wfs_getfeature_url" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">wfs_getfeature_url</span><span class="p">(</span><span class="n">endpoint</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">type_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'2.0.0'</span><span class="p">,</span> <span class="n">output_format</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'application/json'</span><span class="p">,</span> <span class="n">srs_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'EPSG:4326'</span><span class="p">,</span> <span class="n">max_features</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">wfs_getfeature_url</span><span class="p">(</span><span class="n">endpoint</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">type_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">output_format</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'application/json'</span><span class="p">,</span> <span class="n">srs_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'EPSG:4326'</span><span class="p">,</span> <span class="n">max_features</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="str">str</span></span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
@@ -8343,14 +8343,22 @@ WGS84. WMTS capabilities carry it as <code>ows:WGS84BoundingBox</code>
         <p>Build a WFS GetFeature URL like the desktop app.</p>
 <p>Mirrors <code>createWfsGetFeatureUrl</code> plus the app's
 <code>stripOgcOperationParams(..., "WFS")</code> step in
-<code>apps/geolibre-desktop/src/components/layout/add-data/apply-service.ts</code>.
+<code>apps/geolibre-desktop/src/components/layout/add-data/apply-service.ts</code>,
+except that the app ignores a pasted endpoint <code>VERSION</code> and uses its form
+value (default <code>"2.0.0"</code>), while this Python helper can infer it.
 Existing WFS operation parameters (<code>service</code>, <code>request</code>, <code>version</code>,
 <code>typeName(s)</code>, <code>outputFormat</code>, <code>srsName</code>, <code>bbox</code>, <code>count</code>,
 <code>maxFeatures</code>, and <code>resultType</code>, in any case) are removed, and only
-values written here are sent. Thus an endpoint <code>VERSION</code> is replaced by
-<code>version</code> (pass <code>version="1.1.0"</code> for a 1.x-only server), while endpoint
-<code>srsName</code> or <code>count</code> is dropped when <code>srs_name</code> or <code>max_features</code> is
-unset. Other parameters are kept byte for byte, as in <code>wms_layer</code>.</p>
+values written here are sent. When <code>version</code> is None or blank, the first
+non-empty endpoint <code>VERSION</code> value is considered only if the first
+non-empty decoded <code>SERVICE</code> is absent or <code>WFS</code>. Numeric <code>2.0</code>,
+<code>1.1</code>, and <code>1.0</code> patch variants map to the corresponding version
+offered by the desktop form; other values fall back to <code>"2.0.0"</code>. A
+nonblank explicit <code>version</code> is stripped and always replaces the endpoint
+value unchanged.
+Endpoint <code>srsName</code> or <code>count</code> is dropped when <code>srs_name</code> or
+<code>max_features</code> is unset. Other parameters are kept byte for byte, as in
+<code>wms_layer</code>.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -8401,15 +8409,17 @@ unset. Other parameters are kept byte for byte, as in <code>wms_layer</code>.</p
                 <code>version</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>WFS protocol version (e.g. <code>"2.0.0"</code> or <code>"1.1.0"</code>).</p>
+                <p>Explicit WFS protocol version (e.g. <code>"2.0.0"</code> or
+<code>"1.1.0"</code>). None or a blank string infers a supported version
+from a WFS endpoint, then defaults to <code>"2.0.0"</code>.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;2.0.0&#39;</code>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
@@ -8499,17 +8509,20 @@ unset. Other parameters are kept byte for byte, as in <code>wms_layer</code>.</p
 
 
 <a href="#geolibre.project.services.wfs_layer" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="doc-signature highlight"><pre><span></span><code><span class="nf">wfs_layer</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">type_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'2.0.0'</span><span class="p">,</span> <span class="n">output_format</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'application/json'</span><span class="p">,</span> <span class="n">srs_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s1">'EPSG:4326'</span><span class="p">,</span> <span class="n">max_features</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span>
+<div class="doc-signature highlight"><pre><span></span><code><span class="nf">wfs_layer</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">endpoint</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n">type_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">version</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">output_format</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">=</span> <span class="s1">'application/json'</span><span class="p">,</span> <span class="n">srs_name</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s1">'EPSG:4326'</span><span class="p">,</span> <span class="n">max_features</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">style</span><span class="p">:</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n"><span title="dict">dict</span></span><span class="p">[</span><span class="n"><span title="str">str</span></span><span class="p">,</span> <span class="n"><span title="typing.Any">Any</span></span><span class="p">]</span>
 </code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Build a WFS layer, mirroring <code>buildWfsGeoJsonLayer</code> in the Add Data dialog.</p>
+        <p>Build a WFS layer based on <code>buildWfsGeoJsonLayer</code> in the Add Data dialog.</p>
 <p>Without <code>data</code> the layer is a reference only: the app fetches the
 GetFeature URL when the project opens (<code>useLayerRefresh</code>'s bootstrap for a
 <code>wfs-getfeature</code> layer with no inlined features), which is also how it
 saves an unedited WFS layer. Pass <code>data</code> to inline a response you already
 fetched.</p>
+<p>Unlike the desktop form, which ignores a pasted endpoint <code>VERSION</code> and
+keeps its selected version (default <code>"2.0.0"</code>), the Python builder can
+infer a supported WFS version when <code>version</code> is omitted or blank.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -8576,15 +8589,17 @@ fetched.</p>
                 <code>version</code>
             </td>
             <td>
-                  <code><span title="str">str</span></code>
+                  <code><span title="str">str</span> | None</code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>WFS protocol version (e.g. <code>"2.0.0"</code> or <code>"1.1.0"</code>).</p>
+                <p>Explicit WFS protocol version (e.g. <code>"2.0.0"</code> or
+<code>"1.1.0"</code>). None or a blank string infers a supported version
+from a WFS endpoint, then defaults to <code>"2.0.0"</code>.</p>
               </div>
             </td>
             <td>
-                  <code>&#39;2.0.0&#39;</code>
+                  <code>None</code>
             </td>
           </tr>
           <tr class="doc-section-item">
