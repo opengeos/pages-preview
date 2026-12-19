@@ -4129,6 +4129,13 @@ style's own layer object, <code>style.getOwnLayer(id)</code>, an internal, becau
 or blur resets only GeoLibre's own value. Without <code>getOwnLayer</code> nothing is
 owned and dashes on plugin layers stop resetting to solid, silently;
 <code>tests/upstream-contracts.test.ts</code> checks both halves in the bundle.</p>
+<p><code>MapboxEngine.readTerrainElevation</code> (<code>packages/map/src/mapbox-engine.ts</code>) falls
+back to the private <code>map.transform._centerAltitude</code> field when querying the
+current camera center with terrain enabled and <code>queryTerrainElevation</code> returns
+<code>null</code> (no DEM tile loaded yet). If a Mapbox bump renames or removes
+<code>_centerAltitude</code>, the guard falls through cleanly to <code>null</code> (which the status
+readout editor surfaces as temporarily unavailable terrain elevation) and
+<code>tests/mapbox-engine.test.ts</code> covers both paths.</p>
 <h3 id="deckglmapbox-and-deckglmaplibre"><code>@deck.gl/mapbox</code> and <code>@deck.gl/maplibre</code><a class="headerlink" href="#deckglmapbox-and-deckglmaplibre" title="Permanent link">&para;</a></h3>
 <p><code>bridgeArcgisDeckControl</code> (<code>packages/plugins/src/plugins/arcgis-deck/control-adapter.ts</code>)
 reads each overlay's private <code>_props</code> field so ArcGIS can transfer its initial

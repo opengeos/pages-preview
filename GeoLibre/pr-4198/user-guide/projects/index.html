@@ -851,6 +851,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#offline-data-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Offline data packages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Offline data packages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supported-and-unsupported-source-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supported and unsupported source types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-fidelity-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Privacy, fidelity, and coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#print" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3967,6 +4017,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#offline-data-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Offline data packages
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Offline data packages">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Workflow
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supported-and-unsupported-source-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Supported and unsupported source types
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#privacy-fidelity-and-coverage" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Privacy, fidelity, and coverage
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#print" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4172,6 +4272,71 @@
 <p><strong>Project → Collaborate...</strong> starts or joins a live session in which several people edit the same project at once, with presence cursors, chat, and per-participant permissions. The feature is off unless the build configures a relay URL — see <a href="../../collaboration/">Collaboration</a>.</p>
 <h2 id="offline-basemap">Offline basemap<a class="headerlink" href="#offline-basemap" title="Permanent link">&para;</a></h2>
 <p><strong>Project → Offline Basemap...</strong> pre-caches the current map view's basemap tiles so the map still draws when the device is offline. See <a href="../troubleshooting/">Troubleshooting</a> if tiles are missing after a download.</p>
+<h2 id="offline-data-packages">Offline data packages<a class="headerlink" href="#offline-data-packages" title="Permanent link">&para;</a></h2>
+<p><strong>Project → Offline data package…</strong> packages selected, supported project data layers and a user-defined coverage area into managed local storage (IndexedDB) so the project can be opened and viewed without a network connection. Basemap tile downloads remain handled by <strong>Project → Offline Basemap…</strong>.</p>
+<h3 id="workflow">Workflow<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open <strong>Project → Offline data package…</strong> (or search for <strong>Offline data package</strong> in the command palette).</li>
+<li>Select which supported project layers to include. Any unsupported layers in the project are listed explicitly with the reason they cannot be packaged rather than silently skipped.</li>
+<li>Define the coverage area by drawing a box on the map (<strong>Draw area</strong>), using the current viewport (<strong>Use view</strong>), using the combined extent of selected layers (<strong>Layers extent</strong>), or entering West, South, East, and North coordinates.</li>
+<li>When raster or vector tile layers are selected, choose the tile zoom range (<strong>Min zoom</strong> and <strong>Max zoom</strong>).</li>
+<li>Review the <strong>Pre-download summary</strong>, which reports the selected layer count, coverage area in km², zoom range, and estimated package size (broken down by vector/data bytes and tile bytes).</li>
+<li>Click <strong>Create offline package</strong>. Progress is shown live and can be cancelled at any time. Any per-layer fetch or partial tile failures are reported when packaging finishes.</li>
+<li>Switch to the <strong>Saved</strong> tab to open a saved package offline or delete it to reclaim local storage.</li>
+</ol>
+<h3 id="supported-and-unsupported-source-types">Supported and unsupported source types<a class="headerlink" href="#supported-and-unsupported-source-types" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Source types</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supported</td>
+<td>Inline vector / GeoJSON layers (including loaded local vector files, CSV/delimited text, GPX, SQL query results, and GeoArrow-backed vector layers)</td>
+<td>Features intersecting the chosen bounding box are bundled directly into the package (geometry-less attribute tables are kept intact).</td>
+</tr>
+<tr>
+<td>Supported</td>
+<td>Remote GeoJSON URL layers</td>
+<td>Fetched, filtered to the chosen bounding box, and bundled as self-contained offline GeoJSON.</td>
+</tr>
+<tr>
+<td>Supported</td>
+<td>OGC API Features, WFS, and ArcGIS Feature Service layers</td>
+<td>ArcGIS Feature Services and OGC API Features query the chosen bounding box (or snapshot loaded features when complete); WFS layers snapshot loaded features or fetch the configured WFS URL and clip features to the chosen bounding box. All are bundled as offline GeoJSON with remote endpoints stripped.</td>
+</tr>
+<tr>
+<td>Supported</td>
+<td>XYZ, WMS, WMTS, and raster tile layers</td>
+<td>Tiles covering the bounding box and clamped zoom range are downloaded into managed local storage and served offline through the <code>geolibre-offline-pkg://</code> protocol.</td>
+</tr>
+<tr>
+<td>Supported</td>
+<td>Vector tile layers (<code>vector-tiles</code>)</td>
+<td>TileJSON metadata (when used) and MVT tiles covering the bounding box and clamped zoom range are downloaded into managed local storage and served offline.</td>
+</tr>
+<tr>
+<td>Supported</td>
+<td>Georeferenced image overlays (<code>image</code>)</td>
+<td>Inline <code>data:</code> images are preserved; remote HTTP(S) images are fetched and embedded as data URLs.</td>
+</tr>
+<tr>
+<td>Unsupported (reported)</td>
+<td>Live streaming layers (<code>streaming</code>), 3D Tiles / LiDAR / Gaussian Splats, Cloud Optimized GeoTIFF (<code>cog</code>) and Zarr (<code>zarr</code>), video overlays (<code>video</code>), PMTiles / MBTiles archives, dynamic DuckDB / deck.gl overlays, streamed FlatGeobuf / GeoParquet without loaded features, basemap control layers, plugin-managed external layers, and layers with <code>export: false</code> permissions</td>
+<td>Listed explicitly under unsupported layers with the reason rather than silently dropped.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="privacy-fidelity-and-coverage">Privacy, fidelity, and coverage<a class="headerlink" href="#privacy-fidelity-and-coverage" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Layer fidelity</strong>: Packaged projects preserve layer names, styles, opacity, visibility, layer groups, popups, filters, attribute forms, joins, and virtual fields.</li>
+<li><strong>No credentials saved</strong>: All credentials, API keys, tokens, passwords, and authentication headers are stripped via GeoLibre's project credential redaction pass before writing the package to local storage.</li>
+<li><strong>Coverage indication</strong>: Opening a packaged project loads its packaged layer data locally without network requests. The basemap is not included in the data package: a saved remote basemap style still requires network access when opened, while switching to a blank basemap avoids basemap network requests. When you pan or zoom outside the package's stored coverage area (or into tiles that were not cached), GeoLibre displays a non-blocking indicator pill on the map canvas with a <strong>Zoom to area</strong> action to return to the packaged extent.</li>
+</ul>
 <h2 id="print">Print<a class="headerlink" href="#print" title="Permanent link">&para;</a></h2>
 <p><img alt="The Print Layout composer, with the page settings on the left and a live preview on the right" src="https://assets.geolibre.app/images/geolibre-print-layout.webp" /></p>
 <p><strong>Project → Print Layout...</strong> opens the layout composer, which exports the current map to PNG, PDF, or SVG. It carries an editable title and footer, an info (title) block with project metadata, a user-editable legend, an explicit map-scale input, page-size controls, a custom print extent, attribute-table and chart blocks, Atlas / map series generation (one page per feature, or a uniform series along a line), SVG export for editing in a vector editor, and Copy to Clipboard. See <a href="../print-layout/">Print Layout</a> for the full guide.</p>
