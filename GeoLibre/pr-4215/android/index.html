@@ -4269,8 +4269,10 @@ command twice, panning the map between invocations:</p>
 <div class="highlight"><pre><span></span><code>adb<span class="w"> </span>shell<span class="w"> </span>am<span class="w"> </span>start<span class="w"> </span>-a<span class="w"> </span>android.intent.action.VIEW<span class="w"> </span>-d<span class="w"> </span><span class="s1">'geo:0,0?q=40.7128,-74.006&amp;z=12'</span><span class="w"> </span>org.geolibre.app
 </code></pre></div>
 <p>Web links can open the same location with
-<code>https://geolibre.app/?lat=40.7128&amp;lon=-74.006&amp;zoom=12</code> or the compact form
-<code>https://geolibre.app/?12/40.7128/-74.006</code>. A coordinate-only launch takes
+<code>https://geolibre.app/?lat=40.7128&amp;lon=-74.006&amp;zoom=12</code>, the compact form
+<code>https://geolibre.app/?12/40.7128/-74.006</code>, or an Open Location Code (Plus Code)
+via <code>https://geolibre.app/?olc=849VCWC8%2BR9</code> (with optional <code>lat</code>/<code>lon</code>
+reference coordinates for short codes and optional <code>zoom</code>). A coordinate-only launch takes
 precedence over saved startup settings and skips onboarding. An explicit
 project or data link retains its existing camera/loading behavior when combined
 with coordinate parameters.</p>
