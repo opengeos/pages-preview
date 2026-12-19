@@ -4153,7 +4153,12 @@ single sign-on layer.</p>
 <tr>
 <td><code>VITE_GEOCODER_PROVIDER</code></td>
 <td><code>nominatim</code></td>
-<td>Provider id: <code>nominatim</code>, <code>cartociudad</code>, <code>pelias</code>, <code>arcgis</code>, <code>arcgis-locator</code>, <code>mapbox</code>, <code>mapricot</code>, or <code>google</code>.</td>
+<td>Provider id: <code>nominatim</code>, <code>cartociudad</code>, <code>pelias</code>, <code>arcgis</code>, <code>arcgis-locator</code>, <code>mapbox</code>, <code>mapricot</code>, <code>google</code>, or <code>none</code> (offline).</td>
+</tr>
+<tr>
+<td><code>VITE_GEOCODER_LOCAL_ONLY</code></td>
+<td>unset</td>
+<td>Set to <code>1</code> to restrict geocoder requests to same-origin relative paths or loopback HTTP(S) origins, with redirects disabled.</td>
 </tr>
 <tr>
 <td><code>VITE_GEOCODER_API_KEY</code></td>
