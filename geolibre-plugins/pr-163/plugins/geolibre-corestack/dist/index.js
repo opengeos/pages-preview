@@ -18,9 +18,9 @@ function Le(t) {
     const o = t.charCodeAt(n);
     let s = !1;
     for (let r = 0; r < Lt.length; r += 1) {
-      const i = Lt[r];
-      if (o >= i && o <= i + 9) {
-        e += String(o - i), s = !0;
+      const a = Lt[r];
+      if (o >= a && o <= a + 9) {
+        e += String(o - a), s = !0;
         break;
       }
     }
@@ -28,18 +28,18 @@ function Le(t) {
   }
   return e;
 }
-const Re = "23456789CFGHJMPQRVWX", ne = "+", J = 8, $e = "0", _ = 20, R = 90, q = 180, B = 10, pe = 15, Mt = pe - B, Ee = 5, oe = 4, Rt = _ ** 3, Se = Rt * Ee ** Mt, ke = Rt * oe ** Mt, ce = new Map(
-  Array.from(Re).map((t, e) => [t, e])
+const Me = "23456789CFGHJMPQRVWX", ne = "+", J = 8, $e = "0", _ = 20, M = 90, q = 180, B = 10, pe = 15, Rt = pe - B, ke = 5, oe = 4, Mt = _ ** 3, Se = Mt * ke ** Rt, Ee = Mt * oe ** Rt, ce = new Map(
+  Array.from(Me).map((t, e) => [t, e])
 );
 function $t(t) {
-  return Math.min(R, Math.max(-R, t));
+  return Math.min(M, Math.max(-M, t));
 }
 function Ft(t) {
   const e = ((t + q) % 360 + 360) % 360 - q;
   return Object.is(e, -0) ? 0 : e;
 }
 function Qt(t) {
-  return t <= B ? _ ** Math.floor(t / -2 + 2) : _ ** -3 / Ee ** (t - B);
+  return t <= B ? _ ** Math.floor(t / -2 + 2) : _ ** -3 / ke ** (t - B);
 }
 function Ot(t) {
   if (typeof t != "string" || t.length <= 1) return !1;
@@ -67,7 +67,7 @@ function ft(t) {
 function ht(t) {
   if (!Ot(t) || ft(t)) return !1;
   const e = t.toUpperCase();
-  return !((ce.get(e[0]) ?? 0) * _ >= R * 2 || e.length > 1 && (ce.get(e[1]) ?? 0) * _ >= q * 2);
+  return !((ce.get(e[0]) ?? 0) * _ >= M * 2 || e.length > 1 && (ce.get(e[1]) ?? 0) * _ >= q * 2);
 }
 function dt(t, e, n = 10) {
   if (!Number.isFinite(t) || !Number.isFinite(e))
@@ -77,24 +77,24 @@ function dt(t, e, n = 10) {
   const o = Math.min(n, pe);
   let s = $t(t);
   const r = Ft(e);
-  s === R && (s -= Qt(o));
-  let i = Math.floor(
-    Math.round((s + R) * Se * 1e6) / 1e6
+  s === M && (s -= Qt(o));
+  let a = Math.floor(
+    Math.round((s + M) * Se * 1e6) / 1e6
   ), c = Math.floor(
-    Math.round((r + q) * ke * 1e6) / 1e6
+    Math.round((r + q) * Ee * 1e6) / 1e6
   );
-  const l = R * 2 * Se;
-  i >= l && (i = l - 1), i < 0 && (i = 0);
-  const a = q * 2 * ke;
-  c = (c % a + a) % a;
+  const i = M * 2 * Se;
+  a >= i && (a = i - 1), a < 0 && (a = 0);
+  const l = q * 2 * Ee;
+  c = (c % l + l) % l;
   const f = new Array(pe);
   for (let u = pe - 1; u >= B; u -= 1) {
-    const g = i % Ee, h = c % oe;
-    f[u] = Re[g * oe + h], i = Math.floor(i / Ee), c = Math.floor(c / oe);
+    const g = a % ke, h = c % oe;
+    f[u] = Me[g * oe + h], a = Math.floor(a / ke), c = Math.floor(c / oe);
   }
   for (let u = B - 2; u >= 0; u -= 2) {
-    const g = i % _, h = c % _;
-    f[u] = Re[g], f[u + 1] = Re[h], i = Math.floor(i / _), c = Math.floor(c / _);
+    const g = a % _, h = c % _;
+    f[u] = Me[g], f[u + 1] = Me[h], a = Math.floor(a / _), c = Math.floor(c / _);
   }
   return o < J ? f.slice(0, o).join("").padEnd(J, $e) + ne : f.slice(0, J).join("") + ne + f.slice(J, o).join("");
 }
@@ -102,47 +102,47 @@ function ut(t) {
   if (!ht(t))
     throw new Error(`Invalid full OLC: ${t}`);
   const e = t.toUpperCase(), n = e.replace(/[+0]/g, ""), o = n.length;
-  let s = _ * Se, r = _ * ke, i = 0, c = 0;
-  const l = Math.min(o, B);
-  for (let h = 0; h < l; h += 2)
-    h > 0 && (s /= _, r /= _), i += (ce.get(n[h]) ?? 0) * s, c += (ce.get(n[h + 1]) ?? 0) * r;
+  let s = _ * Se, r = _ * Ee, a = 0, c = 0;
+  const i = Math.min(o, B);
+  for (let h = 0; h < i; h += 2)
+    h > 0 && (s /= _, r /= _), a += (ce.get(n[h]) ?? 0) * s, c += (ce.get(n[h + 1]) ?? 0) * r;
   for (let h = B; h < o; h += 1) {
-    s /= Ee, r /= oe;
+    s /= ke, r /= oe;
     const C = ce.get(n[h]) ?? 0;
-    i += Math.floor(C / oe) * s, c += C % oe * r;
+    a += Math.floor(C / oe) * s, c += C % oe * r;
   }
-  const a = -R + i / Se, f = -R + (i + s) / Se, u = -q + c / ke, g = -q + (c + r) / ke;
+  const l = -M + a / Se, f = -M + (a + s) / Se, u = -q + c / Ee, g = -q + (c + r) / Ee;
   return {
     code: e,
-    latitudeLo: a,
+    latitudeLo: l,
     longitudeLo: u,
     latitudeHi: f,
     longitudeHi: g,
-    latitudeCenter: Math.min(a + (f - a) / 2, R),
+    latitudeCenter: Math.min(l + (f - l) / 2, M),
     longitudeCenter: Math.min(u + (g - u) / 2, q),
     codeLength: o,
-    bbox: [u, a, g, f]
+    bbox: [u, l, g, f]
   };
 }
 function en(t, e, n) {
   if (ht(t)) return t.toUpperCase();
   if (!ft(t)) throw new Error(`Invalid short OLC: ${t}`);
-  const o = $t(e), s = Ft(n), r = t.toUpperCase(), i = J - r.indexOf(ne), c = _ ** (2 - i / 2), l = c / 2, a = dt(o, s, B), f = ut(a.slice(0, i) + r);
+  const o = $t(e), s = Ft(n), r = t.toUpperCase(), a = J - r.indexOf(ne), c = _ ** (2 - a / 2), i = c / 2, l = dt(o, s, B), f = ut(l.slice(0, a) + r);
   let u = f.latitudeCenter, g = f.longitudeCenter;
-  return o + l < u && u - c >= -R ? u -= c : o - l > u && u + c <= R && (u += c), s + l < g ? g -= c : s - l > g && (g += c), dt(u, g, f.codeLength);
+  return o + i < u && u - c >= -M ? u -= c : o - i > u && u + c <= M && (u += c), s + i < g ? g -= c : s - i > g && (g += c), dt(u, g, f.codeLength);
 }
 const P = {
   minLat: 2.5,
   maxLat: 38.5,
   minLon: 63.5,
   maxLon: 99.5
-}, Ht = [
+}, Dt = [
   ["F", "C", "9", "8"],
   ["J", "3", "2", "7"],
   ["K", "4", "5", "6"],
   ["L", "M", "P", "T"]
 ], Ut = new Map(
-  Ht.flatMap((t, e) => t.map((n, o) => [n, [e, o]]))
+  Dt.flatMap((t, e) => t.map((n, o) => [n, [e, o]]))
 );
 function Oe(t) {
   if (typeof t != "string") return null;
@@ -154,7 +154,7 @@ function Oe(t) {
     if (!Ut.has(n[o])) return null;
   return n;
 }
-function Dt(t) {
+function Ht(t) {
   const e = Oe(t);
   if (!e) throw new Error(`Invalid DIGIPIN: ${t}`);
   return e.length <= 3 ? e : e.length <= 7 ? `${e.slice(0, 3)}-${e.slice(3)}` : `${e.slice(0, 3)}-${e.slice(3, 7)}-${e.slice(7)}`;
@@ -162,26 +162,26 @@ function Dt(t) {
 function tn(t, e, n = 10) {
   if (!Number.isFinite(t) || !Number.isFinite(e) || t < P.minLat || t > P.maxLat || e < P.minLon || e > P.maxLon)
     return null;
-  let o = P.minLat, s = P.maxLat, r = P.minLon, i = P.maxLon, c = "";
-  for (let l = 1; l <= n; l += 1) {
-    const a = (s - o) / 4, f = (i - r) / 4;
-    let u = 3, g = s, h = s - a;
+  let o = P.minLat, s = P.maxLat, r = P.minLon, a = P.maxLon, c = "";
+  for (let i = 1; i <= n; i += 1) {
+    const l = (s - o) / 4, f = (a - r) / 4;
+    let u = 3, g = s, h = s - l;
     for (let N = 0; N < 4; N += 1) {
       if (t >= h && t <= g) {
         u = N;
         break;
       }
-      g = h, h = g - a;
+      g = h, h = g - l;
     }
-    let C = 3, E = r, I = r + f;
+    let C = 3, k = r, I = r + f;
     for (let N = 0; N < 4; N += 1) {
-      if (e >= E && e <= I) {
+      if (e >= k && e <= I) {
         C = N;
         break;
       }
-      E = I, I = E + f;
+      k = I, I = k + f;
     }
-    c += Ht[u][C], o = h, s = g, r = E, i = I;
+    c += Dt[u][C], o = h, s = g, r = k, a = I;
   }
   return c;
 }
@@ -189,15 +189,15 @@ function It(t) {
   const e = Oe(t);
   if (!e) throw new Error(`Invalid DIGIPIN: ${t}`);
   let n = P.minLat, o = P.maxLat, s = P.minLon, r = P.maxLon;
-  for (let i = 0; i < e.length; i += 1) {
-    const [c, l] = Ut.get(e[i]), a = (o - n) / 4, f = (r - s) / 4, u = o - c * a;
-    n = u - a, o = u;
-    const g = s + l * f;
+  for (let a = 0; a < e.length; a += 1) {
+    const [c, i] = Ut.get(e[a]), l = (o - n) / 4, f = (r - s) / 4, u = o - c * l;
+    n = u - l, o = u;
+    const g = s + i * f;
     r = g + f, s = g;
   }
   return {
     code: e,
-    displayCode: Dt(e),
+    displayCode: Ht(e),
     level: e.length,
     lat: (n + o) / 2,
     lon: (s + r) / 2,
@@ -206,26 +206,26 @@ function It(t) {
 }
 const nn = /^([+-]?\d+(?:\.\d+)?)\s*°(?:\s*(\d+(?:\.\d+)?)\s*['′’])?(?:\s*(\d+(?:\.\d+)?)\s*(?:"|″|”|''))?\s*([NSEW])?$/i;
 function xt(t) {
-  var l;
+  var i;
   const e = nn.exec(t.trim());
   if (!e) return null;
   const n = Number(e[1]), o = e[2] !== void 0 ? Number(e[2]) : 0, s = e[3] !== void 0 ? Number(e[3]) : 0;
   if (!Number.isFinite(n) || !Number.isFinite(o) || !Number.isFinite(s) || o < 0 || o >= 60 || s < 0 || s >= 60) return null;
-  let i = (n < 0 ? -1 : 1) * (Math.abs(n) + o / 60 + s / 3600);
-  const c = (l = e[4]) == null ? void 0 : l.toUpperCase();
-  return (c === "S" || c === "W") && (i = -Math.abs(i)), { value: i, hemi: c };
+  let a = (n < 0 ? -1 : 1) * (Math.abs(n) + o / 60 + s / 3600);
+  const c = (i = e[4]) == null ? void 0 : i.toUpperCase();
+  return (c === "S" || c === "W") && (a = -Math.abs(a)), { value: a, hemi: c };
 }
 function on(t) {
-  var s, r, i;
+  var s, r, a;
   const e = Le(t).trim();
   if (!e) return null;
   if (e.includes("°")) {
-    const c = e.includes(",") ? e.split(",").map((l) => l.trim()) : ((s = e.match(/[+-]?\d+(?:\.\d+)?\s*°[^NSEW°]*[NSEW]?/gi)) == null ? void 0 : s.map((l) => l.trim())) ?? null;
+    const c = e.includes(",") ? e.split(",").map((i) => i.trim()) : ((s = e.match(/[+-]?\d+(?:\.\d+)?\s*°[^NSEW°]*[NSEW]?/gi)) == null ? void 0 : s.map((i) => i.trim())) ?? null;
     if (c && c.length === 2) {
-      const l = xt(c[0]), a = xt(c[1]);
-      if (l && a) {
-        let f = l.value, u = a.value;
-        if ((l.hemi === "E" || l.hemi === "W") && (a.hemi === "N" || a.hemi === "S") && (f = a.value, u = l.value), Math.abs(f) <= 90 && Math.abs(u) <= 180)
+      const i = xt(c[0]), l = xt(c[1]);
+      if (i && l) {
+        let f = i.value, u = l.value;
+        if ((i.hemi === "E" || i.hemi === "W") && (l.hemi === "N" || l.hemi === "S") && (f = l.value, u = i.value), Math.abs(f) <= 90 && Math.abs(u) <= 180)
           return { lat: f, lon: u };
       }
     }
@@ -233,13 +233,13 @@ function on(t) {
   const o = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*([NS])?\s*(?:,|;|\s+)\s*([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*([EW])?$/i.exec(e);
   if (o) {
     const c = /[,;.]|[NSEW+-]/i.test(e);
-    let l = Number(o[1]), a = Number(o[3]);
-    if (((r = o[2]) == null ? void 0 : r.toUpperCase()) === "S" && (l = -Math.abs(l)), ((i = o[4]) == null ? void 0 : i.toUpperCase()) === "W" && (a = -Math.abs(a)), !Number.isFinite(l) || !Number.isFinite(a) || Math.abs(l) > 90 || Math.abs(a) > 180 || !c && /^0\d+$/.test(o[3])) return null;
-    const u = !o[2] && !o[4] && l >= P.minLon && l <= P.maxLon && a >= P.minLat && a <= P.maxLat;
+    let i = Number(o[1]), l = Number(o[3]);
+    if (((r = o[2]) == null ? void 0 : r.toUpperCase()) === "S" && (i = -Math.abs(i)), ((a = o[4]) == null ? void 0 : a.toUpperCase()) === "W" && (l = -Math.abs(l)), !Number.isFinite(i) || !Number.isFinite(l) || Math.abs(i) > 90 || Math.abs(l) > 180 || !c && /^0\d+$/.test(o[3])) return null;
+    const u = !o[2] && !o[4] && i >= P.minLon && i <= P.maxLon && l >= P.minLat && l <= P.maxLat;
     return {
-      lat: l,
-      lon: a,
-      ...u ? { alternateIndiaSwap: { lat: a, lon: l } } : {}
+      lat: i,
+      lon: l,
+      ...u ? { alternateIndiaSwap: { lat: l, lon: i } } : {}
     };
   }
   return null;
@@ -258,7 +258,7 @@ const Nn = [
   "PLAN",
   "PT"
 ];
-function He(t) {
+function De(t) {
   const [e, n, o, s] = t;
   return {
     type: "Polygon",
@@ -273,9 +273,9 @@ function He(t) {
     ]
   };
 }
-function D(t, e, n, o) {
-  const s = dt(e, n, 10), r = tn(e, n, 10), i = r ? Dt(r) : null, c = o != null && String(o).trim() !== "" ? String(o).trim().replace(/[\s@]+/g, "_") : void 0, l = c ? `CS-${t}:${c}` : `CS-${t}`;
-  return { olc: s, digipin: i, csHandle: `${l}@${s}` };
+function H(t, e, n, o) {
+  const s = dt(e, n, 10), r = tn(e, n, 10), a = r ? Ht(r) : null, c = o != null && String(o).trim() !== "" ? String(o).trim().replace(/[\s@]+/g, "_") : void 0, i = c ? `CS-${t}:${c}` : `CS-${t}`;
+  return { olc: s, digipin: a, csHandle: `${i}@${s}` };
 }
 function sn(t, e) {
   if (/^\s*digipin\s*:/i.test(t)) return !0;
@@ -283,83 +283,83 @@ function sn(t, e) {
   return e.length === 10 ? o || n : n && e.length >= 4 && o;
 }
 const rn = /^CS-(STATE|DIST|TEH|GP|BASIN|SUBBASIN|MWS|VIL|WB|ZOI|PLAN|PT)(?::([^@\s]+))?@(.+)$/i;
-function De(t, e) {
+function He(t, e) {
   var c;
   if (typeof t != "string") return null;
   const n = Le(t).trim();
   if (!n) return null;
   const o = rn.exec(n);
   if (o) {
-    const l = o[1].toUpperCase(), a = ((c = o[2]) == null ? void 0 : c.trim()) || void 0, f = o[3].trim(), u = De(f, e) ?? (Oe(f) ? Nt(It(f)) : null);
+    const i = o[1].toUpperCase(), l = ((c = o[2]) == null ? void 0 : c.trim()) || void 0, f = o[3].trim(), u = He(f, e) ?? (Oe(f) ? Nt(It(f)) : null);
     if (!u) return null;
-    const g = D(l, u.lat, u.lon, a);
+    const g = H(i, u.lat, u.lon, l);
     return {
       ...u,
       kind: "cs-handle",
       code: g.csHandle,
-      label: `${a ? `CS-${l}:${a}` : `CS-${l}`} (${u.label})`,
-      entityType: l,
-      entityId: a,
+      label: `${l ? `CS-${i}:${l}` : `CS-${i}`} (${u.label})`,
+      entityType: i,
+      entityId: l,
       csHandle: g.csHandle
     };
   }
   const s = n.replace(/^olc\s*:\s*/i, "").trim();
   if (s && !/\s/.test(s)) {
     if (ht(s)) {
-      const l = ut(s), a = D("PT", l.latitudeCenter, l.longitudeCenter);
+      const i = ut(s), l = H("PT", i.latitudeCenter, i.longitudeCenter);
       return {
         kind: "olc",
+        code: i.code,
+        label: `Plus Code ${i.code}`,
+        lat: i.latitudeCenter,
+        lon: i.longitudeCenter,
+        bbox: i.bbox,
+        geometry: De(i.bbox),
+        olc: i.code,
+        digipin: l.digipin,
+        csHandle: `CS-PT@${i.code}`
+      };
+    }
+    if (ft(s) && e && Number.isFinite(e[0]) && Number.isFinite(e[1])) {
+      const i = en(s, e[1], e[0]), l = ut(i), f = H("PT", l.latitudeCenter, l.longitudeCenter);
+      return {
+        kind: "olc-short",
         code: l.code,
         label: `Plus Code ${l.code}`,
         lat: l.latitudeCenter,
         lon: l.longitudeCenter,
         bbox: l.bbox,
-        geometry: He(l.bbox),
+        geometry: De(l.bbox),
         olc: l.code,
-        digipin: a.digipin,
+        digipin: f.digipin,
         csHandle: `CS-PT@${l.code}`
       };
     }
-    if (ft(s) && e && Number.isFinite(e[0]) && Number.isFinite(e[1])) {
-      const l = en(s, e[1], e[0]), a = ut(l), f = D("PT", a.latitudeCenter, a.longitudeCenter);
+  }
+  if (!/^digipin\s*:/i.test(n)) {
+    const i = on(n);
+    if (i) {
+      const l = H("PT", i.lat, i.lon);
       return {
-        kind: "olc-short",
-        code: a.code,
-        label: `Plus Code ${a.code}`,
-        lat: a.latitudeCenter,
-        lon: a.longitudeCenter,
-        bbox: a.bbox,
-        geometry: He(a.bbox),
-        olc: a.code,
-        digipin: f.digipin,
-        csHandle: `CS-PT@${a.code}`
+        kind: "coords",
+        code: `${i.lat.toFixed(6)}, ${i.lon.toFixed(6)}`,
+        label: `${i.lat.toFixed(5)}°, ${i.lon.toFixed(5)}°`,
+        lat: i.lat,
+        lon: i.lon,
+        bbox: [i.lon, i.lat, i.lon, i.lat],
+        geometry: { type: "Point", coordinates: [i.lon, i.lat] },
+        olc: l.olc,
+        digipin: l.digipin,
+        csHandle: l.csHandle,
+        ...i.alternateIndiaSwap ? { alternateIndiaSwap: i.alternateIndiaSwap } : {}
       };
     }
   }
-  const r = Oe(n);
-  if (r && sn(n, r))
-    return Nt(It(r));
-  const i = on(n);
-  if (i) {
-    const l = D("PT", i.lat, i.lon);
-    return {
-      kind: "coords",
-      code: `${i.lat.toFixed(6)}, ${i.lon.toFixed(6)}`,
-      label: `${i.lat.toFixed(5)}°, ${i.lon.toFixed(5)}°`,
-      lat: i.lat,
-      lon: i.lon,
-      bbox: [i.lon, i.lat, i.lon, i.lat],
-      geometry: { type: "Point", coordinates: [i.lon, i.lat] },
-      olc: l.olc,
-      digipin: l.digipin,
-      csHandle: l.csHandle,
-      ...i.alternateIndiaSwap ? { alternateIndiaSwap: i.alternateIndiaSwap } : {}
-    };
-  }
-  return null;
+  const a = Oe(n);
+  return a && sn(n, a) ? Nt(It(a)) : null;
 }
 function Nt(t) {
-  const e = D("PT", t.lat, t.lon);
+  const e = H("PT", t.lat, t.lon);
   return {
     kind: "digipin",
     code: t.displayCode,
@@ -367,7 +367,7 @@ function Nt(t) {
     lat: t.lat,
     lon: t.lon,
     bbox: t.bbox,
-    geometry: He(t.bbox),
+    geometry: De(t.bbox),
     olc: e.olc,
     digipin: t.displayCode,
     csHandle: e.csHandle
@@ -390,8 +390,8 @@ function ln(t, e) {
   }
   let o = 0;
   for (let s = 0; s < e.length - 1; s += 1) {
-    const r = e.slice(s, s + 2), i = n.get(r) ?? 0;
-    i > 0 && (o += 1, n.set(r, i - 1));
+    const r = e.slice(s, s + 2), a = n.get(r) ?? 0;
+    a > 0 && (o += 1, n.set(r, a - 1));
   }
   return 2 * o / (t.length - 1 + (e.length - 1));
 }
@@ -402,19 +402,19 @@ function an(t, e) {
   if (s === r) return 1;
   if (r.startsWith(s)) return 0.92;
   if (r.includes(s)) return 0.84;
-  let i = 0;
+  let a = 0;
   for (const c of n) {
-    let l = 0;
-    for (const a of o) {
-      if (a === c) {
-        l = 1;
+    let i = 0;
+    for (const l of o) {
+      if (l === c) {
+        i = 1;
         break;
       }
-      a.startsWith(c) ? l = Math.max(l, 0.88) : a.includes(c) ? l = Math.max(l, 0.75) : l = Math.max(l, ln(c, a) * 0.8);
+      l.startsWith(c) ? i = Math.max(i, 0.88) : l.includes(c) ? i = Math.max(i, 0.75) : i = Math.max(i, ln(c, l) * 0.8);
     }
-    i += l;
+    a += i;
   }
-  return i / n.length;
+  return a / n.length;
 }
 function dn(t) {
   return t == null ? null : typeof t == "string" ? t.trim() || null : typeof t == "number" ? Number.isFinite(t) ? String(t) : null : typeof t == "bigint" ? t.toString() : null;
@@ -423,16 +423,16 @@ function Bt(t) {
   if (!t || typeof t != "object") return null;
   const e = t;
   let n = 1 / 0, o = 1 / 0, s = -1 / 0, r = -1 / 0;
-  const i = (c) => {
+  const a = (c) => {
     if (Array.isArray(c)) {
       if (c.length >= 2 && typeof c[0] == "number" && typeof c[1] == "number" && Number.isFinite(c[0]) && Number.isFinite(c[1])) {
         n = Math.min(n, c[0]), s = Math.max(s, c[0]), o = Math.min(o, c[1]), r = Math.max(r, c[1]);
         return;
       }
-      for (const l of c) i(l);
+      for (const i of c) a(i);
     }
   };
-  return i(e.coordinates), !Number.isFinite(n) || !Number.isFinite(o) ? null : {
+  return a(e.coordinates), !Number.isFinite(n) || !Number.isFinite(o) ? null : {
     bbox: [n, o, s, r],
     center: [(n + s) / 2, (o + r) / 2]
   };
@@ -445,45 +445,45 @@ function un(t, e) {
   return t[0] <= e[2] && t[2] >= e[0] && t[1] <= e[3] && t[3] >= e[1];
 }
 function mn(t, e, n, o = 10) {
-  var c, l;
+  var c, i;
   const s = e.trim();
   if (s.length < 2) return [];
-  const r = ((c = t.listLayers) == null ? void 0 : c.call(t)) ?? [], i = [];
-  for (const a of r) {
-    if (!a.visible) continue;
-    const f = ((l = t.getLayerFeatures) == null ? void 0 : l.call(t, a.id)) ?? [];
+  const r = ((c = t.listLayers) == null ? void 0 : c.call(t)) ?? [], a = [];
+  for (const l of r) {
+    if (!l.visible) continue;
+    const f = ((i = t.getLayerFeatures) == null ? void 0 : i.call(t, l.id)) ?? [];
     for (const u of f) {
       const g = u.properties;
       if (!g || typeof g != "object") continue;
-      let h = "", C = "", E = 0;
+      let h = "", C = "", k = 0;
       for (const [Be, Ie] of Object.entries(g)) {
         const w = dn(Ie);
         if (!w) continue;
-        const A = an(s, w);
-        A > E && (E = A, h = Be, C = w);
+        const T = an(s, w);
+        T > k && (k = T, h = Be, C = w);
       }
-      if (E < 0.55) continue;
+      if (k < 0.55) continue;
       const I = Bt(u.geometry);
       if (!I) continue;
-      const [N, T] = I.center, M = Gt(a.name, g), v = g.mws_uid ?? g.uid ?? g.id ?? u.id, $ = D(M, T, N, v), G = !!(n && un(I.bbox, n)), le = I.bbox[2] > I.bbox[0] && I.bbox[3] > I.bbox[1];
-      i.push({
-        layerId: a.id,
-        layerName: a.name,
+      const [N, A] = I.center, R = Gt(l.name, g), v = g.mws_uid ?? g.uid ?? g.id ?? u.id, $ = H(R, A, N, v), G = !!(n && un(I.bbox, n)), le = I.bbox[2] > I.bbox[0] && I.bbox[3] > I.bbox[1];
+      a.push({
+        layerId: l.id,
+        layerName: l.name,
         field: h,
         value: C,
-        score: E + (G ? 0.15 : 0),
-        lat: T,
+        score: k + (G ? 0.15 : 0),
+        lat: A,
         lon: N,
         bbox: I.bbox,
         inView: G,
         olc: $.olc,
         digipin: $.digipin,
         csHandle: $.csHandle,
-        geometry: le ? He(I.bbox) : { type: "Point", coordinates: [N, T] }
+        geometry: le ? De(I.bbox) : { type: "Point", coordinates: [N, A] }
       });
     }
   }
-  return i.sort((a, f) => f.score - a.score), i.slice(0, o);
+  return a.sort((l, f) => f.score - l.score), a.slice(0, o);
 }
 function Wt(t, e) {
   let n = 0;
@@ -491,11 +491,11 @@ function Wt(t, e) {
     fc: { type: "FeatureCollection", features: e.map((s) => {
       const r = Bt(s.geometry);
       if (!r) return s;
-      const [i, c] = r.center, l = s.properties && typeof s.properties == "object" ? s.properties : {}, a = Gt(t, l), f = l.mws_uid ?? l.uid ?? l.id ?? s.id, u = D(a, c, i, f);
+      const [a, c] = r.center, i = s.properties && typeof s.properties == "object" ? s.properties : {}, l = Gt(t, i), f = i.mws_uid ?? i.uid ?? i.id ?? s.id, u = H(l, c, a, f);
       return n += 1, {
         ...s,
         properties: {
-          ...l,
+          ...i,
           olc: u.olc,
           ...u.digipin ? { digipin: u.digipin } : {},
           cs_handle: u.csHandle
@@ -545,17 +545,17 @@ function zt(t, e) {
   }
 }
 function fn(t, e) {
-  var s, r, i, c;
+  var s, r, a, c;
   const n = (r = (s = t.credentials) == null ? void 0 : s.get(Ce)) == null ? void 0 : r.trim();
   if (!n) return {};
-  const o = ((c = (i = t.credentials) == null ? void 0 : i.get(Fe)) == null ? void 0 : c.trim()) || null;
+  const o = ((c = (a = t.credentials) == null ? void 0 : a.get(Fe)) == null ? void 0 : c.trim()) || null;
   return zt(e, o) ? { "X-API-Key": n } : {};
 }
 const hn = 5 * 1024 * 1024;
 function _t(t) {
   if (!Array.isArray(t) || t.length !== 4) return null;
   const e = t.map(Number);
-  if (e.some((i) => !Number.isFinite(i))) return null;
+  if (e.some((a) => !Number.isFinite(a))) return null;
   const [n, o, s, r] = e;
   return Math.abs(n) > 180 || Math.abs(s) > 180 || Math.abs(o) > 90 || Math.abs(r) > 90 ? null : [n, o, s, r];
 }
@@ -565,17 +565,17 @@ function yn(t) {
 }
 function bn(t) {
   if (!t || typeof t != "object") return null;
-  const e = t, n = e.properties && typeof e.properties == "object" ? e.properties : e, o = _t(e.bbox) ?? _t(n.bbox), s = Array.isArray(e.center) ? e.center : Array.isArray(n.center) ? n.center : null, r = Number(e.lat ?? e.latitude ?? n.lat ?? (s ? s[1] : o ? (o[1] + o[3]) / 2 : NaN)), i = Number(e.lon ?? e.lng ?? e.longitude ?? n.lon ?? (s ? s[0] : o ? (o[0] + o[2]) / 2 : NaN));
-  if (!Number.isFinite(r) || !Number.isFinite(i) || Math.abs(r) > 90 || Math.abs(i) > 180)
+  const e = t, n = e.properties && typeof e.properties == "object" ? e.properties : e, o = _t(e.bbox) ?? _t(n.bbox), s = Array.isArray(e.center) ? e.center : Array.isArray(n.center) ? n.center : null, r = Number(e.lat ?? e.latitude ?? n.lat ?? (s ? s[1] : o ? (o[1] + o[3]) / 2 : NaN)), a = Number(e.lon ?? e.lng ?? e.longitude ?? n.lon ?? (s ? s[0] : o ? (o[0] + o[2]) / 2 : NaN));
+  if (!Number.isFinite(r) || !Number.isFinite(a) || Math.abs(r) > 90 || Math.abs(a) > 180)
     return null;
-  const c = o ?? [i, r, i, r], l = String(e.entity_type ?? e.entityType ?? n.entity_type ?? "place"), a = e.entity_id ?? e.entityId ?? n.mws_uid ?? n.uid ?? e.id ?? void 0, f = String(
-    e.display_name ?? e.displayName ?? e.name ?? n.name ?? `${r.toFixed(4)}, ${i.toFixed(4)}`
-  ), u = [n.tehsil_name ?? e.tehsil, n.district_name ?? e.district, n.state_name ?? e.state].filter((v) => typeof v == "string" && v.trim()).map(String), g = u.length ? `${l} · ${u.join(", ")}` : l, h = D(
-    yn(l),
+  const c = o ?? [a, r, a, r], i = String(e.entity_type ?? e.entityType ?? n.entity_type ?? "place"), l = e.entity_id ?? e.entityId ?? n.mws_uid ?? n.uid ?? e.id ?? void 0, f = String(
+    e.display_name ?? e.displayName ?? e.name ?? n.name ?? `${r.toFixed(4)}, ${a.toFixed(4)}`
+  ), u = [n.tehsil_name ?? e.tehsil, n.district_name ?? e.district, n.state_name ?? e.state].filter((v) => typeof v == "string" && v.trim()).map(String), g = u.length ? `${i} · ${u.join(", ")}` : i, h = H(
+    yn(i),
     r,
-    i,
-    a
-  ), C = e.location_codes && typeof e.location_codes == "object" ? e.location_codes : {}, E = typeof C.olc == "string" && C.olc ? C.olc : h.olc, I = typeof C.digipin == "string" && C.digipin ? C.digipin : h.digipin, N = typeof C.core_stack_code == "string" && C.core_stack_code ? C.core_stack_code : h.csHandle, M = c[2] > c[0] && c[3] > c[1] ? {
+    a,
+    l
+  ), C = e.location_codes && typeof e.location_codes == "object" ? e.location_codes : {}, k = typeof C.olc == "string" && C.olc ? C.olc : h.olc, I = typeof C.digipin == "string" && C.digipin ? C.digipin : h.digipin, N = typeof C.core_stack_code == "string" && C.core_stack_code ? C.core_stack_code : h.csHandle, R = c[2] > c[0] && c[3] > c[1] ? {
     type: "Polygon",
     coordinates: [
       [
@@ -586,52 +586,52 @@ function bn(t) {
         [c[0], c[1]]
       ]
     ]
-  } : { type: "Point", coordinates: [i, r] };
+  } : { type: "Point", coordinates: [a, r] };
   return {
     displayName: f,
     subtitle: g,
-    entityType: l,
-    entityId: a !== void 0 ? String(a) : void 0,
+    entityType: i,
+    entityId: l !== void 0 ? String(l) : void 0,
     lat: r,
-    lon: i,
+    lon: a,
     bbox: c,
     inView: !!(e.in_view ?? e.inView ?? !1),
-    olc: E,
+    olc: k,
     digipin: I,
     csHandle: N,
-    geometry: M
+    geometry: R
   };
 }
 async function Kt(t, e, n, o) {
-  var l;
+  var i;
   const s = e.apiBaseUrl.replace(/\/+$/, ""), r = new URL(`${s}/api/v2/search/`);
   if (r.searchParams.set("q", n), r.searchParams.set("limit", String(o.limit ?? 8)), r.searchParams.set("search_scope", o.scope), r.searchParams.set("soft_scope", "true"), o.viewBounds) {
-    const [a, f, u, g] = o.viewBounds;
-    r.searchParams.set("view_bbox", `${a.toFixed(6)},${f.toFixed(6)},${u.toFixed(6)},${g.toFixed(6)}`), r.searchParams.set("bias_lat", ((f + g) / 2).toFixed(6)), r.searchParams.set("bias_lon", ((a + u) / 2).toFixed(6));
+    const [l, f, u, g] = o.viewBounds;
+    r.searchParams.set("view_bbox", `${l.toFixed(6)},${f.toFixed(6)},${u.toFixed(6)},${g.toFixed(6)}`), r.searchParams.set("bias_lat", ((f + g) / 2).toFixed(6)), r.searchParams.set("bias_lon", ((l + u) / 2).toFixed(6));
   }
   typeof o.zoom == "number" && Number.isFinite(o.zoom) && r.searchParams.set("zoom", o.zoom.toFixed(2));
-  const i = {
+  const a = {
     Accept: "application/json",
     ...fn(t, r.toString())
   }, c = o.fetchImpl ?? t.nativeFetch ?? globalThis.fetch;
   try {
-    const a = await c(r.toString(), {
+    const l = await c(r.toString(), {
       method: "GET",
-      headers: i,
+      headers: a,
       signal: o.signal,
       redirect: "error"
     });
-    if (!a.ok)
-      return { hits: [], error: `CoRE Stack API returned HTTP ${a.status}` };
-    const f = await a.text();
+    if (!l.ok)
+      return { hits: [], error: `CoRE Stack API returned HTTP ${l.status}` };
+    const f = await l.text();
     if (f.length > hn)
       return { hits: [], error: "Response exceeded 5 MB safety limit" };
     const u = JSON.parse(f), g = u.data && typeof u.data == "object" ? u.data : u;
-    return { hits: ([g.results, g.items, g.hits, g.features].find(Array.isArray) ?? []).map(bn).filter((E) => E !== null) };
-  } catch (a) {
-    return (l = o.signal) != null && l.aborted ? { hits: [] } : {
+    return { hits: ([g.results, g.items, g.hits, g.features].find(Array.isArray) ?? []).map(bn).filter((k) => k !== null) };
+  } catch (l) {
+    return (i = o.signal) != null && i.aborted ? { hits: [] } : {
       hits: [],
-      error: a instanceof Error ? a.message : "Could not reach CoRE Stack API"
+      error: l instanceof Error ? l.message : "Could not reach CoRE Stack API"
     };
   }
 }
@@ -689,7 +689,7 @@ function jt(t) {
   var e, n, o, s;
   return t ? ((e = t.getMap) == null ? void 0 : e.call(t)) ?? ((n = t.getMapboxMap) == null ? void 0 : n.call(t)) ?? ((o = t.getArcgisControlMap) == null ? void 0 : o.call(t)) ?? ((s = t.getCesiumControlMap) == null ? void 0 : s.call(t)) ?? null : null;
 }
-const z = "geolibre-corestack-highlight-source", rt = "geolibre-corestack-highlight-fill", ct = "geolibre-corestack-highlight-line", lt = "geolibre-corestack-highlight-point", Tt = { type: "FeatureCollection", features: [] };
+const z = "geolibre-corestack-highlight-source", rt = "geolibre-corestack-highlight-fill", ct = "geolibre-corestack-highlight-line", lt = "geolibre-corestack-highlight-point", At = { type: "FeatureCollection", features: [] };
 class pn {
   constructor(e) {
     F(this, "app");
@@ -703,9 +703,9 @@ class pn {
       this.syncHighlight();
     });
     F(this, "onClick", (e) => {
-      var r, i;
-      if (!this.clickInspectEnabled || !(e != null && e.lngLat) || (i = (r = this.app).getActiveMapTool) != null && i.call(r)) return;
-      const { lng: n, lat: o } = e.lngLat, s = D("PT", o, n);
+      var r, a;
+      if (!this.clickInspectEnabled || !(e != null && e.lngLat) || (a = (r = this.app).getActiveMapTool) != null && a.call(r)) return;
+      const { lng: n, lat: o } = e.lngLat, s = H("PT", o, n);
       this.inspected = { lat: o, lon: n, ...s }, this.activeGeometry = { type: "Point", coordinates: [n, o] }, this.syncHighlight(), this.notify();
     });
     this.app = e;
@@ -746,38 +746,38 @@ class pn {
     e !== this.map && (this.detachFromMap(), this.map = e, this.map && ((o = (n = this.map).on) == null || o.call(n, "style.load", this.onStyleLoad), (r = (s = this.map).on) == null || r.call(s, "click", this.onClick), this.syncHighlight()));
   }
   detachFromMap() {
-    var e, n, o, s, r, i, c, l, a, f, u, g;
+    var e, n, o, s, r, a, c, i, l, f, u, g;
     if (this.map) {
       (n = (e = this.map).off) == null || n.call(e, "style.load", this.onStyleLoad), (s = (o = this.map).off) == null || s.call(o, "click", this.onClick);
       for (const h of [lt, ct, rt])
         try {
-          (i = (r = this.map).getLayer) != null && i.call(r, h) && ((l = (c = this.map).removeLayer) == null || l.call(c, h));
+          (a = (r = this.map).getLayer) != null && a.call(r, h) && ((i = (c = this.map).removeLayer) == null || i.call(c, h));
         } catch {
         }
       try {
-        (f = (a = this.map).getSource) != null && f.call(a, z) && ((g = (u = this.map).removeSource) == null || g.call(u, z));
+        (f = (l = this.map).getSource) != null && f.call(l, z) && ((g = (u = this.map).removeSource) == null || g.call(u, z));
       } catch {
       }
       this.map = null;
     }
   }
   ensureLayers(e) {
-    var n, o, s, r, i, c, l, a;
+    var n, o, s, r, a, c, i, l;
     if (e.isStyleLoaded && !e.isStyleLoaded()) return !1;
     try {
-      return (n = e.getSource) != null && n.call(e, z) || (o = e.addSource) == null || o.call(e, z, { type: "geojson", data: Tt }), (s = e.getLayer) != null && s.call(e, rt) || (r = e.addLayer) == null || r.call(e, {
+      return (n = e.getSource) != null && n.call(e, z) || (o = e.addSource) == null || o.call(e, z, { type: "geojson", data: At }), (s = e.getLayer) != null && s.call(e, rt) || (r = e.addLayer) == null || r.call(e, {
         id: rt,
         type: "fill",
         source: z,
         filter: ["==", ["geometry-type"], "Polygon"],
         paint: { "fill-color": "#2563eb", "fill-opacity": 0.16 }
-      }), (i = e.getLayer) != null && i.call(e, ct) || (c = e.addLayer) == null || c.call(e, {
+      }), (a = e.getLayer) != null && a.call(e, ct) || (c = e.addLayer) == null || c.call(e, {
         id: ct,
         type: "line",
         source: z,
         filter: ["==", ["geometry-type"], "Polygon"],
         paint: { "line-color": "#2563eb", "line-width": 2.5 }
-      }), (l = e.getLayer) != null && l.call(e, lt) || (a = e.addLayer) == null || a.call(e, {
+      }), (i = e.getLayer) != null && i.call(e, lt) || (l = e.addLayer) == null || l.call(e, {
         id: lt,
         type: "circle",
         source: z,
@@ -801,7 +801,7 @@ class pn {
     const n = this.activeGeometry ? {
       type: "FeatureCollection",
       features: [{ type: "Feature", properties: {}, geometry: this.activeGeometry }]
-    } : Tt;
+    } : At;
     (r = (s = (o = e.getSource) == null ? void 0 : o.call(e, z)) == null ? void 0 : s.setData) == null || r.call(s, n);
   }
 }
@@ -818,19 +818,19 @@ function Sn(t) {
   const e = new URL(window.location.href);
   return e.searchParams.set("cs_code", t), e.searchParams.set("plugin", "geolibre-corestack"), e.toString();
 }
-function kn(t, e, n, o, s = "search", r = "") {
-  var Te, St, kt;
-  const i = document.createElement("div");
-  i.className = "gl-corestack-panel";
-  let c = s, l = o.getSettings().defaultScope, a = null, f = null, u = [], g = [], h = "";
+function En(t, e, n, o, s = "search", r = "") {
+  var Ae, St, Et;
+  const a = document.createElement("div");
+  a.className = "gl-corestack-panel";
+  let c = s, i = o.getSettings().defaultScope, l = null, f = null, u = [], g = [], h = "";
   const C = document.createElement("div");
   C.className = "gl-corestack-tabs";
-  const E = [
+  const k = [
     { id: "search", label: "Search & Codes" },
     { id: "layers", label: "Watersheds & Layers" },
     { id: "settings", label: "API & Keys" }
   ], I = /* @__PURE__ */ new Map();
-  for (const d of E) {
+  for (const d of k) {
     const m = document.createElement("button");
     m.type = "button", m.className = "gl-corestack-tab", m.textContent = d.label, m.onclick = () => {
       c = d.id, Ct();
@@ -838,16 +838,16 @@ function kn(t, e, n, o, s = "search", r = "") {
   }
   const N = document.createElement("div");
   N.className = "gl-corestack-body";
-  const T = document.createElement("div");
-  T.className = "gl-corestack-pane";
-  const M = document.createElement("form");
-  M.className = "gl-corestack-row";
+  const A = document.createElement("div");
+  A.className = "gl-corestack-pane";
+  const R = document.createElement("form");
+  R.className = "gl-corestack-row";
   const v = document.createElement("input");
   v.type = "text", v.className = "gl-corestack-input", v.placeholder = "Village, MWS, PIN, Plus Code, DIGIPIN, or CS-MWS:…", v.value = r;
   const $ = document.createElement("button");
   $.type = "submit", $.className = "gl-corestack-btn gl-corestack-btn-primary", $.textContent = "Search";
   const G = document.createElement("button");
-  G.type = "button", G.className = "gl-corestack-btn", G.textContent = "Clear", M.append(v, $, G);
+  G.type = "button", G.className = "gl-corestack-btn", G.textContent = "Clear", R.append(v, $, G);
   const le = document.createElement("div");
   le.className = "gl-corestack-scopes";
   const Be = [
@@ -859,13 +859,13 @@ function kn(t, e, n, o, s = "search", r = "") {
   for (const d of Be) {
     const m = document.createElement("button");
     m.type = "button", m.className = "gl-corestack-pill", m.textContent = d.label, m.onclick = () => {
-      l = d.id, o.updateSettings({ defaultScope: d.id }), bt(), v.value.trim().length >= 2 && _e(v.value.trim());
+      i = d.id, o.updateSettings({ defaultScope: d.id }), bt(), v.value.trim().length >= 2 && _e(v.value.trim());
     }, Ie.set(d.id, m), le.appendChild(m);
   }
   const w = document.createElement("div");
   w.className = "gl-corestack-status";
-  const A = document.createElement("div");
-  A.className = "gl-corestack-results", T.append(M, le, w, A);
+  const T = document.createElement("div");
+  T.className = "gl-corestack-results", A.append(R, le, w, T);
   const xe = document.createElement("div");
   xe.className = "gl-corestack-pane";
   const Ge = document.createElement("section");
@@ -909,8 +909,8 @@ function kn(t, e, n, o, s = "search", r = "") {
     y.className = "gl-corestack-wms-info";
     const p = document.createElement("strong");
     p.textContent = d.name.replace(/^CoRE Stack — /, "");
-    const k = document.createElement("span");
-    k.textContent = `${d.category} · ${d.description}`, y.append(p, k);
+    const E = document.createElement("span");
+    E.textContent = `${d.category} · ${d.description}`, y.append(p, E);
     const S = document.createElement("button");
     S.type = "button", S.className = "gl-corestack-btn", S.textContent = "Add", S.onclick = () => {
       var V, Q;
@@ -953,8 +953,8 @@ function kn(t, e, n, o, s = "search", r = "") {
   fe.className = "gl-corestack-status", Ze.append(
     Qe,
     et,
-    At("Gazetteer API Base URL", O),
-    At("GeoServer WMS URL", Y),
+    Tt("Gazetteer API Base URL", O),
+    Tt("GeoServer WMS URL", Y),
     ge,
     fe
   );
@@ -964,10 +964,10 @@ function kn(t, e, n, o, s = "search", r = "") {
   nt.className = "gl-corestack-heading", nt.textContent = "Device-Stored API Key (Optional)";
   const ot = document.createElement("p");
   ot.className = "gl-corestack-hint";
-  const Jt = ((St = (Te = e.credentials) == null ? void 0 : Te.location) == null ? void 0 : St.call(Te)) === "keychain" ? "OS Keychain" : "device browser storage";
+  const Jt = ((St = (Ae = e.credentials) == null ? void 0 : Ae.location) == null ? void 0 : St.call(Ae)) === "keychain" ? "OS Keychain" : "device browser storage";
   ot.textContent = `Stored in ${Jt} (never saved in project files). Sent only to official CoRE Stack origins or an origin you explicitly approve below.`;
-  const H = document.createElement("input");
-  H.type = "password", H.className = "gl-corestack-input", H.placeholder = (kt = e.credentials) != null && kt.get(Ce) ? "•••••••• (saved on device)" : "Paste X-API-Key (optional)…";
+  const D = document.createElement("input");
+  D.type = "password", D.className = "gl-corestack-input", D.placeholder = (Et = e.credentials) != null && Et.get(Ce) ? "•••••••• (saved on device)" : "Paste X-API-Key (optional)…";
   const st = document.createElement("div");
   st.className = "gl-corestack-actions";
   const he = document.createElement("button");
@@ -977,14 +977,14 @@ function kn(t, e, n, o, s = "search", r = "") {
   const W = document.createElement("button");
   W.type = "button", W.className = "gl-corestack-btn", W.textContent = "Trust Current Custom Host", st.append(he, ye, W);
   const ie = document.createElement("div");
-  ie.className = "gl-corestack-status", tt.append(nt, ot, H, st, ie), Pe.append(Ze, tt), N.append(T, xe, Pe), i.append(C, N), t.appendChild(i);
+  ie.className = "gl-corestack-status", tt.append(nt, ot, D, st, ie), Pe.append(Ze, tt), N.append(A, xe, Pe), a.append(C, N), t.appendChild(a);
   function bt() {
     for (const [d, m] of Ie)
-      m.classList.toggle("is-active", d === l);
+      m.classList.toggle("is-active", d === i);
   }
   function qt() {
     var m;
-    se.innerHTML = "";
+    se.replaceChildren();
     const d = ((m = e.listLayers) == null ? void 0 : m.call(e)) ?? [];
     if (d.length === 0) {
       const y = document.createElement("option");
@@ -998,9 +998,9 @@ function kn(t, e, n, o, s = "search", r = "") {
     }
   }
   function Z() {
-    var p, k;
+    var p, E;
     const d = o.getSettings().apiBaseUrl, m = ((p = e.credentials) == null ? void 0 : p.get(Fe)) || null;
-    if (!!!((k = e.credentials) != null && k.get(Ce))) {
+    if (!!!((E = e.credentials) != null && E.get(Ce))) {
       ie.textContent = "No API key saved (public search works without a key where enabled).", W.style.display = "none";
       return;
     }
@@ -1009,11 +1009,11 @@ function kn(t, e, n, o, s = "search", r = "") {
   function Ct() {
     for (const [d, m] of I)
       m.classList.toggle("is-active", d === c);
-    T.style.display = c === "search" ? "flex" : "none", xe.style.display = c === "layers" ? "flex" : "none", Pe.style.display = c === "settings" ? "flex" : "none", c === "layers" && qt(), c === "settings" && (O.value = o.getSettings().apiBaseUrl, Y.value = o.getSettings().geoserverWmsUrl, Z());
+    A.style.display = c === "search" ? "flex" : "none", xe.style.display = c === "layers" ? "flex" : "none", Pe.style.display = c === "settings" ? "flex" : "none", c === "layers" && qt(), c === "settings" && (O.value = o.getSettings().apiBaseUrl, Y.value = o.getSettings().geoserverWmsUrl, Z());
   }
   function pt() {
     const d = n.getInspectedPoint();
-    if (de.innerHTML = "", !d) {
+    if (de.replaceChildren(), !d) {
       de.textContent = "Enable click inspector above and click anywhere on the map.";
       return;
     }
@@ -1026,21 +1026,21 @@ function kn(t, e, n, o, s = "search", r = "") {
       ...d.digipin ? [["DIGIPIN", d.digipin]] : [],
       ["CS Handle", d.csHandle]
     ];
-    for (const [k, S] of p) {
+    for (const [E, S] of p) {
       const b = document.createElement("button");
-      b.type = "button", b.className = "gl-corestack-chip", b.textContent = `${k}: ${S}`, b.onclick = () => void at(S), y.appendChild(b);
+      b.type = "button", b.className = "gl-corestack-chip", b.textContent = `${E}: ${S}`, b.onclick = () => void at(S), y.appendChild(b);
     }
     de.append(m, y);
   }
   function it(d, m, y) {
     const p = document.createElement("div");
     p.className = "gl-corestack-actions";
-    const k = [
+    const E = [
       ["OLC", d],
       ...m ? [["DIGIPIN", m]] : [],
       ["Copy CS-*", y]
     ];
-    for (const [b, L] of k) {
+    for (const [b, L] of E) {
       const x = document.createElement("button");
       x.type = "button", x.className = "gl-corestack-chip", x.textContent = b === "Copy CS-*" ? L : `${b}: ${L}`, x.onclick = (V) => {
         V.stopPropagation(), at(L).then((Q) => {
@@ -1058,15 +1058,15 @@ function kn(t, e, n, o, s = "search", r = "") {
     }, p.appendChild(S), p;
   }
   function we() {
-    if (A.innerHTML = "", f) {
+    if (T.replaceChildren(), f) {
       const d = f, m = document.createElement("div");
       m.className = "gl-corestack-hit gl-corestack-hit-code";
       const y = document.createElement("div");
       y.className = "gl-corestack-hit-head";
       const p = document.createElement("strong");
       p.textContent = d.label;
-      const k = document.createElement("span");
-      k.className = "gl-corestack-badge", k.textContent = d.kind.toUpperCase(), y.append(p, k);
+      const E = document.createElement("span");
+      E.className = "gl-corestack-badge", E.textContent = d.kind.toUpperCase(), y.append(p, E);
       const S = document.createElement("div");
       S.className = "gl-corestack-sub", S.textContent = `${d.lat.toFixed(6)}, ${d.lon.toFixed(6)}`;
       const b = document.createElement("button");
@@ -1079,11 +1079,11 @@ function kn(t, e, n, o, s = "search", r = "") {
           v.value = `${L.lat}, ${L.lon}`, _e(v.value);
         }, m.appendChild(x);
       }
-      A.appendChild(m);
+      T.appendChild(m);
     }
     if (u.length > 0) {
       const d = document.createElement("div");
-      d.className = "gl-corestack-group-label", d.textContent = `Loaded Map Layers (${u.length})`, A.appendChild(d);
+      d.className = "gl-corestack-group-label", d.textContent = `Loaded Map Layers (${u.length})`, T.appendChild(d);
       for (const m of u) {
         const y = document.createElement("div");
         y.className = "gl-corestack-hit", y.onclick = () => {
@@ -1092,18 +1092,18 @@ function kn(t, e, n, o, s = "search", r = "") {
         };
         const p = document.createElement("div");
         p.className = "gl-corestack-hit-head";
-        const k = document.createElement("strong");
-        if (k.textContent = m.value, p.appendChild(k), m.inView) {
+        const E = document.createElement("strong");
+        if (E.textContent = m.value, p.appendChild(E), m.inView) {
           const b = document.createElement("span");
           b.className = "gl-corestack-badge", b.textContent = "IN VIEW", p.appendChild(b);
         }
         const S = document.createElement("div");
-        S.className = "gl-corestack-sub", S.textContent = `${m.layerName} · ${m.field}`, y.append(p, S, it(m.olc, m.digipin, m.csHandle)), A.appendChild(y);
+        S.className = "gl-corestack-sub", S.textContent = `${m.layerName} · ${m.field}`, y.append(p, S, it(m.olc, m.digipin, m.csHandle)), T.appendChild(y);
       }
     }
     if (g.length > 0) {
       const d = document.createElement("div");
-      d.className = "gl-corestack-group-label", d.textContent = `CoRE Stack Gazetteer (${g.length})`, A.appendChild(d);
+      d.className = "gl-corestack-group-label", d.textContent = `CoRE Stack Gazetteer (${g.length})`, T.appendChild(d);
       for (const m of g) {
         const y = document.createElement("div");
         y.className = "gl-corestack-hit", y.onclick = () => {
@@ -1112,36 +1112,36 @@ function kn(t, e, n, o, s = "search", r = "") {
         };
         const p = document.createElement("div");
         p.className = "gl-corestack-hit-head";
-        const k = document.createElement("strong");
-        if (k.textContent = m.displayName, p.appendChild(k), m.inView) {
+        const E = document.createElement("strong");
+        if (E.textContent = m.displayName, p.appendChild(E), m.inView) {
           const b = document.createElement("span");
           b.className = "gl-corestack-badge", b.textContent = "IN VIEW", p.appendChild(b);
         }
         const S = document.createElement("div");
-        S.className = "gl-corestack-sub", S.textContent = m.subtitle, y.append(p, S, it(m.olc, m.digipin, m.csHandle)), A.appendChild(y);
+        S.className = "gl-corestack-sub", S.textContent = m.subtitle, y.append(p, S, it(m.olc, m.digipin, m.csHandle)), T.appendChild(y);
       }
     }
     if (!f && u.length === 0 && g.length === 0 && h) {
       const d = document.createElement("p");
-      d.className = "gl-corestack-hint", d.textContent = h, A.appendChild(d);
+      d.className = "gl-corestack-hint", d.textContent = h, T.appendChild(d);
     }
   }
   async function _e(d) {
-    var Q, Et;
-    a == null || a.abort();
+    var Q, kt;
+    l == null || l.abort();
     const m = d.trim();
     if (!m) return;
     const y = ((Q = e.getViewBounds) == null ? void 0 : Q.call(e)) ?? null, p = y ? [(y[0] + y[2]) / 2, (y[1] + y[3]) / 2] : null;
-    if (f = De(m, p), u = mn(e, m, y, 8), g = [], h = "", f) {
+    if (f = He(m, p), u = mn(e, m, y, 8), g = [], h = "", f) {
       w.textContent = `Resolved locally: ${f.label}`, n.highlightAndFocus(f.geometry, f.bbox), we();
       return;
     }
-    const k = cn(m);
-    w.textContent = k ? `Searching CoRE Stack gazetteer for PIN ${k}…` : `Searching CoRE Stack gazetteer (${l})…`, we();
+    const E = cn(m);
+    w.textContent = E ? `Searching CoRE Stack gazetteer for PIN ${E}…` : `Searching CoRE Stack gazetteer (${i})…`, we();
     const S = new AbortController();
-    a = S;
-    const b = jt(e), L = (Et = b == null ? void 0 : b.getZoom) == null ? void 0 : Et.call(b), { hits: x, error: V } = await Kt(e, o.getSettings(), k ?? m, {
-      scope: l,
+    l = S;
+    const b = jt(e), L = (kt = b == null ? void 0 : b.getZoom) == null ? void 0 : kt.call(b), { hits: x, error: V } = await Kt(e, o.getSettings(), E ?? m, {
+      scope: i,
       viewBounds: y,
       zoom: L,
       limit: 8,
@@ -1149,11 +1149,11 @@ function kn(t, e, n, o, s = "search", r = "") {
     });
     S.signal.aborted || (g = x, V ? (h = u.length > 0 ? `Showing ${u.length} local layer match(es). Remote gazetteer unavailable (${V}).` : `Remote gazetteer unavailable (${V}). Offline Plus Codes, DIGIPIN, CS-* handles, and loaded layers still work.`, w.textContent = h) : x.length === 0 ? (h = "No gazetteer results found for this query.", w.textContent = u.length ? `${u.length} loaded-layer match(es).` : h) : w.textContent = `Found ${x.length} gazetteer result(s).`, we());
   }
-  M.onsubmit = (d) => {
+  R.onsubmit = (d) => {
     d.preventDefault(), _e(v.value);
   }, G.onclick = () => {
     var d;
-    a == null || a.abort(), v.value = "", f = null, u = [], g = [], h = "", w.textContent = "", n.clearHighlight(), (d = e.setUrlParameters) == null || d.call(e, new URLSearchParams()), we();
+    l == null || l.abort(), v.value = "", f = null, u = [], g = [], h = "", w.textContent = "", n.clearHighlight(), (d = e.setUrlParameters) == null || d.call(e, new URLSearchParams()), we();
   }, X.onclick = () => {
     var b;
     const d = se.value;
@@ -1161,11 +1161,11 @@ function kn(t, e, n, o, s = "search", r = "") {
       Ne.textContent = "Select a loaded vector layer to enrich.";
       return;
     }
-    const m = (((b = e.listLayers) == null ? void 0 : b.call(e)) ?? []).find((L) => L.id === d), y = e.getLayerFeatures(d), { fc: p, enrichedCount: k } = Wt(
+    const m = (((b = e.listLayers) == null ? void 0 : b.call(e)) ?? []).find((L) => L.id === d), y = e.getLayerFeatures(d), { fc: p, enrichedCount: E } = Wt(
       (m == null ? void 0 : m.name) ?? d,
       y
     ), S = e.updateGeoJsonLayer(d, p);
-    Ne.textContent = S ? `Enriched ${k} feature(s) in "${(m == null ? void 0 : m.name) ?? d}" with olc, digipin, and cs_handle.` : "Could not update layer (it may be read-only or currently in GeoEditor).";
+    Ne.textContent = S ? `Enriched ${E} feature(s) in "${(m == null ? void 0 : m.name) ?? d}" with olc, digipin, and cs_handle.` : "Could not update layer (it may be read-only or currently in GeoEditor).";
   }, ue.onclick = () => {
     O.value = Ue, o.updateSettings({ apiBaseUrl: Ue }), fe.textContent = "Switched to official CoRE Stack API.", Z();
   }, me.onclick = () => {
@@ -1179,11 +1179,11 @@ function kn(t, e, n, o, s = "search", r = "") {
     o.updateSettings(d), O.value = d.apiBaseUrl, Y.value = d.geoserverWmsUrl, fe.textContent = "Saved endpoint URLs.", Z();
   }, he.onclick = () => {
     var m;
-    const d = H.value.trim();
-    d && ((m = e.credentials) == null || m.set(Ce, d), H.value = "", H.placeholder = "•••••••• (saved on device)", Z());
+    const d = D.value.trim();
+    d && ((m = e.credentials) == null || m.set(Ce, d), D.value = "", D.placeholder = "•••••••• (saved on device)", Z());
   }, ye.onclick = () => {
     var d, m;
-    (d = e.credentials) == null || d.set(Ce, ""), (m = e.credentials) == null || m.set(Fe, ""), H.value = "", H.placeholder = "Paste X-API-Key (optional)…", Z();
+    (d = e.credentials) == null || d.set(Ce, ""), (m = e.credentials) == null || m.set(Fe, ""), D.value = "", D.placeholder = "Paste X-API-Key (optional)…", Z();
   }, W.onclick = () => {
     var d;
     try {
@@ -1195,18 +1195,18 @@ function kn(t, e, n, o, s = "search", r = "") {
   }, bt(), Ct(), pt();
   const Xt = n.subscribe(pt);
   return r.trim() && _e(r.trim()), () => {
-    a == null || a.abort(), Xt(), i.remove();
+    l == null || l.abort(), Xt(), a.remove();
   };
 }
-function At(t, e) {
+function Tt(t, e) {
   const n = document.createElement("label");
   n.className = "gl-corestack-field";
   const o = document.createElement("span");
   return o.textContent = t, n.append(o, e), n;
 }
 const te = "geolibre-corestack", j = "geolibre-corestack-panel";
-let re = { ...mt }, U = null, K = null, Ae = "top-right", ee = [], be = "search", Me = "";
-function En(t) {
+let re = { ...mt }, U = null, K = null, Te = "top-right", ee = [], be = "search", Re = "";
+function kn(t) {
   let e = null;
   return {
     onAdd() {
@@ -1223,7 +1223,7 @@ function En(t) {
   };
 }
 function Ln(t, e) {
-  var c, l, a, f;
+  var c, i, l, f;
   const n = [], o = (c = t.registerAssistantToolSpec) == null ? void 0 : c.call(
     t,
     {
@@ -1238,8 +1238,8 @@ function Ln(t, e) {
         required: ["code"]
       },
       execute: (u) => {
-        var E;
-        const g = (E = t.getViewBounds) == null ? void 0 : E.call(t), h = g ? [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2] : null, C = De(String(u.code ?? ""), h);
+        var k;
+        const g = (k = t.getViewBounds) == null ? void 0 : k.call(t), h = g ? [(g[0] + g[2]) / 2, (g[1] + g[3]) / 2] : null, C = He(String(u.code ?? ""), h);
         if (!C)
           throw new Error(`Could not resolve spatial code: ${String(u.code ?? "")}`);
         return u.focus !== !1 && e.highlightAndFocus(C.geometry, C.bbox), {
@@ -1256,7 +1256,7 @@ function Ln(t, e) {
     te
   );
   o && n.push(o);
-  const s = (l = t.registerAssistantToolSpec) == null ? void 0 : l.call(
+  const s = (i = t.registerAssistantToolSpec) == null ? void 0 : i.call(
     t,
     {
       name: "corestack_search_india",
@@ -1271,8 +1271,8 @@ function Ln(t, e) {
         required: ["query"]
       },
       execute: async (u) => {
-        var E;
-        const g = ["auto", "view", "nearby", "india"].includes(String(u.scope)) ? String(u.scope) : "auto", h = ((E = t.getViewBounds) == null ? void 0 : E.call(t)) ?? null;
+        var k;
+        const g = ["auto", "view", "nearby", "india"].includes(String(u.scope)) ? String(u.scope) : "auto", h = ((k = t.getViewBounds) == null ? void 0 : k.call(t)) ?? null;
         return await Kt(t, re, String(u.query ?? ""), {
           scope: g,
           viewBounds: h,
@@ -1283,7 +1283,7 @@ function Ln(t, e) {
     te
   );
   s && n.push(s);
-  const r = (a = t.registerAssistantToolSpec) == null ? void 0 : a.call(
+  const r = (l = t.registerAssistantToolSpec) == null ? void 0 : l.call(
     t,
     {
       name: "corestack_enrich_layer_codes",
@@ -1296,23 +1296,23 @@ function Ln(t, e) {
         required: ["layerId"]
       },
       execute: (u) => {
-        var T, M, v;
-        const g = String(u.layerId ?? ""), h = (((T = t.listLayers) == null ? void 0 : T.call(t)) ?? []).find(($) => $.id === g), C = ((M = t.getLayerFeatures) == null ? void 0 : M.call(t, g)) ?? [], { fc: E, enrichedCount: I } = Wt(
+        var A, R, v;
+        const g = String(u.layerId ?? ""), h = (((A = t.listLayers) == null ? void 0 : A.call(t)) ?? []).find(($) => $.id === g), C = ((R = t.getLayerFeatures) == null ? void 0 : R.call(t, g)) ?? [], { fc: k, enrichedCount: I } = Wt(
           (h == null ? void 0 : h.name) ?? g,
           C
-        ), N = ((v = t.updateGeoJsonLayer) == null ? void 0 : v.call(t, g, E)) ?? !1;
+        ), N = ((v = t.updateGeoJsonLayer) == null ? void 0 : v.call(t, g, k)) ?? !1;
         return { layerId: g, updated: N, enrichedCount: I };
       }
     },
     te
   );
   r && n.push(r);
-  const i = (f = t.registerAssistantGuidance) == null ? void 0 : f.call(
+  const a = (f = t.registerAssistantGuidance) == null ? void 0 : f.call(
     t,
     "When the user works with CoRE Stack watersheds (MWS), Indian villages/tehsils/PINs, DIGIPINs, or CS-* entity handles, prefer the corestack_resolve_location_code, corestack_search_india, and corestack_enrich_layer_codes tools.",
     te
   );
-  return i && n.push(i), n;
+  return a && n.push(a), n;
 }
 function In(t) {
   const e = t.replace(/^\s+/, "");
@@ -1324,33 +1324,33 @@ function In(t) {
 const vn = {
   id: te,
   name: "CoRE Stack Watersheds & Gazetteer",
-  version: "0.1.0",
+  version: "0.1.1",
   engines: ["maplibre", "mapbox", "cesium", "arcgis"],
   urlParameterNames: ["cs_code", "cs_query"],
   activate(t) {
     var o, s, r;
     if (U = new pn(t), U.mount(), ee = [], t.registerRightPanel) {
-      const i = t.registerRightPanel({
+      const a = t.registerRightPanel({
         id: j,
         title: "CoRE Stack",
         defaultWidth: 360,
-        render: (c) => kn(
+        render: (c) => En(
           c,
           t,
           U,
           {
             getSettings: () => ({ ...re }),
-            updateSettings: (l) => {
-              re = gt({ ...re, ...l });
+            updateSettings: (i) => {
+              re = gt({ ...re, ...i });
             }
           },
           be,
-          Me
+          Re
         )
       });
-      ee.push(i), (o = t.openRightPanel) == null || o.call(t, j);
+      ee.push(a), (o = t.openRightPanel) == null || o.call(t, j);
     } else
-      K = En(t), t.addMapControl(K, Ae);
+      K = kn(t), t.addMapControl(K, Te);
     const e = (s = t.registerMenuContribution) == null ? void 0 : s.call(t, {
       id: `${te}-controls`,
       menu: "controls",
@@ -1359,8 +1359,8 @@ const vn = {
           id: "open-search",
           label: "CoRE Stack Gazetteer & Codes…",
           onSelect: () => {
-            var i;
-            be = "search", (i = t.openRightPanel) == null || i.call(t, j);
+            var a;
+            be = "search", (a = t.openRightPanel) == null || a.call(t, j);
           }
         }
       ]
@@ -1374,8 +1374,8 @@ const vn = {
           id: "open-layers",
           label: "CoRE Stack Watersheds & Layers…",
           onSelect: () => {
-            var i;
-            be = "layers", (i = t.openRightPanel) == null || i.call(t, j);
+            var a;
+            be = "layers", (a = t.openRightPanel) == null || a.call(t, j);
           }
         }
       ]
@@ -1383,23 +1383,23 @@ const vn = {
     n && ee.push(n), ee.push(...Ln(t, U));
   },
   handleUrlParameters(t, e) {
-    var r, i, c, l;
+    var r, a, c, i;
     const n = e.get("cs_code"), o = n ? In(n) : "", s = (r = e.get("cs_query")) == null ? void 0 : r.trim();
     if (o && U) {
-      const a = (i = t.getViewBounds) == null ? void 0 : i.call(t), f = a ? [(a[0] + a[2]) / 2, (a[1] + a[3]) / 2] : null, u = De(o, f);
-      u && U.highlightAndFocus(u.geometry, u.bbox), Me = o, be = "search", (c = t.openRightPanel) == null || c.call(t, j);
-    } else s && (Me = s, be = "search", (l = t.openRightPanel) == null || l.call(t, j));
+      const l = (a = t.getViewBounds) == null ? void 0 : a.call(t), f = l ? [(l[0] + l[2]) / 2, (l[1] + l[3]) / 2] : null, u = He(o, f);
+      u && U.highlightAndFocus(u.geometry, u.bbox), Re = o, be = "search", (c = t.openRightPanel) == null || c.call(t, j);
+    } else s && (Re = s, be = "search", (i = t.openRightPanel) == null || i.call(t, j));
   },
   deactivate(t) {
     var e;
     for (const n of ee) n();
-    ee = [], (e = t.closeRightPanel) == null || e.call(t, j), K && (t.removeMapControl(K), K = null), U && (U.unmount(), U = null), Me = "";
+    ee = [], (e = t.closeRightPanel) == null || e.call(t, j), K && (t.removeMapControl(K), K = null), U && (U.unmount(), U = null), Re = "";
   },
   getMapControlPosition() {
-    return Ae;
+    return Te;
   },
   setMapControlPosition(t, e) {
-    Ae = e, K && (t.removeMapControl(K), t.addMapControl(K, Ae));
+    Te = e, K && (t.removeMapControl(K), t.addMapControl(K, Te));
   },
   getProjectState() {
     return { ...re };
@@ -1418,9 +1418,9 @@ export {
   Vt as DEFAULT_CORESTACK_WMS_URL,
   P as DIGIPIN_BOUNDS,
   Pt as LOCAL_CORESTACK_API_URL,
-  Re as OLC_ALPHABET,
+  Me as OLC_ALPHABET,
   fn as buildAuthHeadersForUrl,
-  D as buildCoreStackHandle,
+  H as buildCoreStackHandle,
   zt as canAttachSavedApiKey,
   It as decodeDigipin,
   ut as decodeOlc,
@@ -1428,7 +1428,7 @@ export {
   tn as encodeDigipin,
   dt as encodeOlc,
   Wt as enrichFeatureCollectionWithLocationCodes,
-  Dt as formatDigipinDisplay,
+  Ht as formatDigipinDisplay,
   Bt as geometryBoundsAndCenter,
   ht as isFullOlc,
   ft as isShortOlc,
@@ -1441,7 +1441,7 @@ export {
   on as parseCoordinate,
   vn as plugin,
   en as recoverNearestOlc,
-  De as resolveLocationCode,
+  He as resolveLocationCode,
   dn as safePropertyValueToString,
   an as scoreFuzzyText,
   Kt as searchCoreStackGazetteer,
