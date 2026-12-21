@@ -5555,7 +5555,9 @@ It also fails when the first view grows past its budget. The first view is the
 boot set plus <code>App</code>'s static import graph: <code>main.tsx</code> imports <code>App</code>
 dynamically, so it is not modulepreloaded, but nothing renders until it has
 loaded. The check is <code>bootBundleBudgetPlugin</code> in
-<code>apps/geolibre-desktop/vite-chunking.ts</code>.</p>
+<code>apps/geolibre-desktop/vite-chunking.ts</code>. The first view does not count CSS or
+the Clerk or Auth0 gate chunk, which <code>main.tsx</code> also loads before the first
+render when a deployment configures one.</p>
 <table>
 <thead>
 <tr>
@@ -5588,9 +5590,10 @@ loaded. The check is <code>bootBundleBudgetPlugin</code> in
 </tbody>
 </table>
 <p>The first-view budgets are the measured size rounded up to the next quarter
-MiB, so they act as a ratchet with 2-4% headroom. The Tauri, embed, store and
-no-CDN builds measured the same or smaller. When a change makes the first view
-smaller, lower them in the same PR.</p>
+MiB, so they act as a tight ratchet: about 1% raw and 2% gzip headroom on the
+report's figures when set. The Tauri, embed, store and no-CDN builds measured
+the same or smaller. When a change makes the first view smaller, lower them in
+the same PR.</p>
 <p>Gzip is the closer proxy for what a browser downloads; raw is what it parses.
 Most regressions trip both, because they come from a chunk-grouping change
 that drags a whole lazy package (Cesium, DuckDB, a <code>maplibre-gl-*</code> plugin) onto
