@@ -4110,9 +4110,12 @@ writer wins on that one value. A layer's <code>geojson</code> FeatureCollection 
 feature by feature (<code>meta</code>, <code>features</code> keyed by a generated key, and an <code>order</code>
 array), so concurrent edits to different features of one layer merge too, and
 editing one feature of a large layer sends a few hundred bytes rather than the
-layer. Each feature is one value, though: two people editing the same feature
-at once (even different attributes of it) resolve to one of the two edits. A
-delete wins over a concurrent edit of the deleted layer or feature.</p>
+layer. Each feature is one value, though, so two people editing the same
+feature at once (even different attributes of it) is a conflict. The document
+records each feature's revisions, so a concurrent edit to the same feature, or
+an edit racing a delete of that feature, is kept as a conflict rather than
+applied: both versions are preserved with their authors, the shared feature is
+neither replaced nor deleted, and a participant chooses which version wins.</p>
 <p><code>ProjectDoc.write(project, origin)</code> diffs a whole project against the document
 and records only the differences in one transaction tagged with <code>origin</code>;
 <code>read()</code> rebuilds the project and reuses the previous object for every layer no
@@ -4696,9 +4699,11 @@ environment. Until that env var is set, the feature stays dark.</p>
 <h2 id="limitations-v2">Limitations / v2<a class="headerlink" href="#limitations-v2" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Conflict granularity</strong>: concurrent edits merge per property and per
-  feature. Two people changing the <em>same</em> property (or the same feature) at
-  once still resolve to one of the two values, and arrays other than a
-  layer's features (layer groups, bookmarks, widgets) are single values.</li>
+  feature. Two people changing the <em>same</em> property at once still resolve to
+  one of the two values, and arrays other than a layer's features (layer
+  groups, bookmarks, widgets) are single values. Concurrent edits to the same
+  feature are held for a participant to resolve instead (op-level sessions
+  only; the snapshot fallback keeps last-write-wins).</li>
 <li><strong>Payload size</strong>: op-level sessions are bounded by <code>COLLAB_MAX_DOC_BYTES</code>
   (32 MiB by default) rather than the 10 MB frame cap. Clients on the
   snapshot fallback are still bound by <code>COLLAB_MAX_SNAPSHOT_BYTES</code> and stop
