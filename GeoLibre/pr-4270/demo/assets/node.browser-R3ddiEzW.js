@@ -1,0 +1,1 @@
+import{a as n}from"./error-CoW6jJbw.js";function r(e){return new Proxy({},{get(i,t){if(typeof t!="symbol")throw new n(`\`${e}.${t}\` is not available in this environment; it needs a Node.js-compatible runtime`)}})}var a=r("path");export{a as path};
