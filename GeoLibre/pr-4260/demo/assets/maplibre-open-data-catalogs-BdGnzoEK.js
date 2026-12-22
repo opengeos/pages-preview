@@ -1,0 +1,1 @@
+import{f as a,it as r}from"./builtin-plugin-metadata-DRs22XE8.js";import{n as t,r as i,t as o}from"./maplibre-open-data-catalogs-Cxi5GTy3.js";export{a as CKAN_PLUGIN_ID,r as SOCRATA_PLUGIN_ID,o as maplibreCkanPlugin,t as maplibreSocrataPlugin,i as setOpenDataCatalogLabels};

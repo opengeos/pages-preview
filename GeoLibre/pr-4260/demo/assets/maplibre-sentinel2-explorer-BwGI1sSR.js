@@ -1,0 +1,1 @@
+import{rt as t}from"./builtin-plugin-metadata-DRs22XE8.js";import{t as r}from"./maplibre-sentinel2-explorer-QMNgGFDm.js";export{t as SENTINEL2_EXPLORER_PLUGIN_ID,r as default,r as maplibreSentinel2ExplorerPlugin};
