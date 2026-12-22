@@ -2824,6 +2824,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#layer-capabilities-popups-and-the-layer-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Layer capabilities, popups, and the Layer Library
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#authenticated-tile-requests" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4512,6 +4523,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#layer-capabilities-popups-and-the-layer-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Layer capabilities, popups, and the Layer Library
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#authenticated-tile-requests" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5321,6 +5343,16 @@
 <span class="w">    </span><span class="nx">urlPrefix</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span>
 <span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">setLayerCapabilities</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="nx">layerId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">capabilities</span><span class="o">:</span><span class="w"> </span><span class="kt">Partial</span><span class="o">&lt;</span><span class="nx">LayerCapabilityFlags</span><span class="o">&gt;</span>
+<span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">setLayerPopup</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">layerId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">popup</span><span class="o">:</span><span class="w"> </span><span class="kt">LayerPopupConfig</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">listLayerLibrary</span><span class="o">?:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">GeoLibreLayerLibraryItem</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">addLayerFromLibrary</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="nx">entryId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">options?</span><span class="o">:</span><span class="w"> </span><span class="kt">GeoLibreAddLayerFromLibraryOptions</span>
+<span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">addWmsLayer</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="kt">GeoLibreWmsLayerOptions</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">addWfsLayer</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">options</span><span class="o">:</span><span class="w"> </span><span class="kt">GeoLibreWfsLayerOptions</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="c1">// Native client-side COG (reads the GeoTIFF directly; band/rescale/colormap/</span>
@@ -6263,12 +6295,17 @@ nothing (see <a href="#supporting-the-mapbox-renderer">Supporting the Mapbox ren
 <span class="w">  </span><span class="nx">beforeLayerId?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// insert beneath this layer</span>
 <span class="w">  </span><span class="nx">metadata?</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">unknown</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="c1">// provenance merged into layer.metadata</span>
 <span class="w">  </span><span class="nx">headers?</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span><span class="w"> </span><span class="c1">// sent with the archive's range requests; see below</span>
+<span class="w">  </span><span class="nx">attribution?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// shown in the map's attribution control</span>
 <span class="p">}</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">layerId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">addPMTilesLayer</span><span class="o">?</span><span class="p">.(</span>
 <span class="w">  </span><span class="s2">"Project boundary"</span><span class="p">,</span>
 <span class="w">  </span><span class="s2">"https://tiles.example.org/boundaries/site-42.pmtiles"</span><span class="p">,</span>
-<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nx">sourceLayers</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"boundary"</span><span class="p">],</span><span class="w"> </span><span class="nx">style</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fillColor</span><span class="o">:</span><span class="w"> </span><span class="s2">"#0f766e"</span><span class="p">,</span><span class="w"> </span><span class="nx">fillOpacity</span><span class="o">:</span><span class="w"> </span><span class="kt">0.2</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">sourceLayers</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"boundary"</span><span class="p">],</span>
+<span class="w">    </span><span class="nx">style</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fillColor</span><span class="o">:</span><span class="w"> </span><span class="s2">"#0f766e"</span><span class="p">,</span><span class="w"> </span><span class="nx">fillOpacity</span><span class="o">:</span><span class="w"> </span><span class="kt">0.2</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nx">attribution</span><span class="o">:</span><span class="w"> </span><span class="s2">"Example Conservation Agency"</span><span class="p">,</span>
+<span class="w">  </span><span class="p">},</span>
 <span class="p">);</span>
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">layerId</span><span class="p">)</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">fitLayer</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">);</span>
 </code></pre></div>
@@ -6276,6 +6313,36 @@ nothing (see <a href="#supporting-the-mapbox-renderer">Supporting the Mapbox ren
 <p>For vector archives, <code>sourceLayers</code> defaults to all <code>vector_layers</code> in the archive metadata. Explicit names must match those metadata entries exactly, including spaces. If the metadata lists no source layers, supply the names explicitly. Omitting them in that case rejects the call. Omit <code>sourceLayers</code> for raster archives. If two names generate the same style-layer ID, such as <code>a/b</code> and <code>a_2Fb</code>, add them in separate calls.</p>
 <p>GeoLibre merges <code>style</code> over its defaults after discarding unknown fields and incorrectly typed values. Out-of-range fill opacity and negative circle radii use the defaults. The outline takes <code>fillColor</code> unless <code>strokeColor</code> is set. Use this option to style the layer as it is added. <code>importLayerStyle</code> supports other layer formats.</p>
 <p>The call also rejects a blank or non-string <code>name</code>, an unreadable archive, invalid options, or a project switch while it reads the archive. The layer's <code>metadata.sourceKind</code> is <code>"pmtiles-url"</code>. GeoLibre removes the same render-routing keys as <code>addVectorTileLayer</code>, plus <code>controlArchiveId</code>, from <code>options.metadata</code>. The ArcGIS renderer supports MVT vector archives. An MLT archive can be added to the project for use in a renderer that supports it.</p>
+<h3 id="layer-capabilities-popups-and-the-layer-library">Layer capabilities, popups, and the Layer Library<a class="headerlink" href="#layer-capabilities-popups-and-the-layer-library" title="Permanent link">&para;</a></h3>
+<p>Plugins can finish configuring any layer they add with <code>setLayerCapabilities</code> and <code>setLayerPopup</code>, and can list or add entries from the deployment and user Layer Libraries with <code>listLayerLibrary</code> and <code>addLayerFromLibrary</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Limit UI actions offered for a licensed layer (saved with the project).</span>
+<span class="c1">// Each call replaces the flags set before, so pass every flag you want to keep;</span>
+<span class="c1">// an unset flag goes back to the source's default. Only boolean flags are accepted</span>
+<span class="c1">// (never a server saved-view reference). Capabilities limit what the UI offers;</span>
+<span class="c1">// they are not access control.</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">setLayerCapabilities</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">export</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">});</span>
+
+<span class="c1">// Configure (or pass null to clear) the layer's Identify popup.</span>
+<span class="nx">app</span><span class="p">.</span><span class="nx">setLayerPopup</span><span class="o">?</span><span class="p">.(</span><span class="nx">layerId</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">titleField</span><span class="o">:</span><span class="w"> </span><span class="s2">"name"</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">fields</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">field</span><span class="o">:</span><span class="w"> </span><span class="s2">"designation"</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s2">"Designation"</span><span class="w"> </span><span class="p">}],</span>
+<span class="p">});</span>
+
+<span class="c1">// List deployment entries first, then user ("My Data") entries, and add one.</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">listLayerLibrary</span><span class="o">?</span><span class="p">.())</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[];</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">items</span><span class="p">.</span><span class="nx">find</span><span class="p">((</span><span class="nx">item</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">origin</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">"deployment"</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">entry</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">addedId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">addLayerFromLibrary</span><span class="o">?</span><span class="p">.(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">beforeLayerId</span><span class="o">:</span><span class="w"> </span><span class="kt">layerId</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Authorization</span><span class="o">:</span><span class="w"> </span><span class="sb">`Bearer </span><span class="si">${</span><span class="nx">accessToken</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>setLayerCapabilities</code> and <code>setLayerPopup</code> both return <code>false</code> when no layer matches <code>layerId</code>, and throw on invalid argument types.</li>
+<li><code>listLayerLibrary</code> resolves once the deployment policy's Layer Library bundle (if configured) has finished loading or failed, returning deep copies so mutating an item does not alter store state.</li>
+<li><code>addLayerFromLibrary</code> runs the same add and plugin-restore path as the Browser panel, returning the new layer's live ID. It rejects on an unknown <code>entryId</code>, invalid headers, <code>headers</code> on an entry with no tile, archive or Zarr URL to send them to or one that isn't <code>https://</code> (tiles and archives may also use <code>http://</code> on a loopback host), or an entry whose features live only in a local file. As in the Browser panel, a layer whose data can't be read is still added: it stays in the Layers panel without drawing, and the console says why.</li>
+</ul>
 <h3 id="authenticated-tile-requests">Authenticated tile requests<a class="headerlink" href="#authenticated-tile-requests" title="Permanent link">&para;</a></h3>
 <p>A tile service that needs the signed-in user (an <code>Authorization</code> header, an API key header) can't take credentials in the tile URL without leaking them into the saved project. Pass <code>headers</code> to <code>addVectorTileLayer</code> or <code>addPMTilesLayer</code>, or call <code>setLayerRequestHeaders</code> for any tile layer (from <code>addVectorTileLayer</code>, <code>addPMTilesLayer</code>, <code>addTileLayer</code>, <code>addWmtsLayer</code> or Add Data), and GeoLibre adds them to the requests whose URL starts with the layer's tile template up to its first <code>{</code>, or with its TileJSON URL. MapLibre, Cesium and ArcGIS send the headers with PMTiles range requests through GeoLibre's shared reader. Archives that GeoLibre signs for S3 use their signed URLs. When layers share an archive URL, the most recently set layer headers apply to its shared range requests.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">layerId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">addVectorTileLayer</span><span class="o">?</span><span class="p">.(</span><span class="s2">"Sites"</span><span class="p">,</span><span class="w"> </span><span class="nx">tilesUrl</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
@@ -7086,7 +7153,7 @@ a <code>plugins</code> array, of entries:</p>
 <p>Externally loaded plugins (registry installs, zips, manifest URLs, and bundled drop-ins) are listed together in a <strong>Plugins → Installed</strong> submenu at the bottom of the Plugins menu, sorted alphabetically by display name, rather than mixed into the built-in entries. The submenu appears only when at least one external plugin is loaded and ends with a <strong>Manage Plugins…</strong> shortcut. A plugin that also registers its own top-level menu (see <a href="#toolbar-menus">Toolbar menus</a>) keeps its Installed entry too.</p>
 <p>Uninstalling prompts for confirmation, then unregisters the plugin at runtime (deactivating any active map control) so the Plugins menu updates without a reload. When a registry entry advertises a newer <code>version</code> than the loaded plugin, the marketplace shows an Update action that re-fetches the manifest URL and re-registers the published version in place; the new version is fetched and validated before the old one is removed, so a failed update leaves the installed plugin intact.</p>
 <h3 id="api-versioning-and-deprecation-policy">API versioning and deprecation policy<a class="headerlink" href="#api-versioning-and-deprecation-policy" title="Permanent link">&para;</a></h3>
-<p>GeoLibre versions its plugin API contract independently from the GeoLibre application version. The host exports the canonical SemVer constant <code>PLUGIN_API_VERSION</code> (currently <code>"1.0.0"</code>) from <code>@geolibre/plugins</code> and <code>@geolibre/plugins/runtime</code>, and exposes it to plugins at runtime via <code>app.getPluginApiVersion?.()</code>.</p>
+<p>GeoLibre versions its plugin API contract independently from the GeoLibre application version. The host exports the canonical SemVer constant <code>PLUGIN_API_VERSION</code> (currently <code>"1.1.0"</code>) from <code>@geolibre/plugins</code> and <code>@geolibre/plugins/runtime</code>, and exposes it to plugins at runtime via <code>app.getPluginApiVersion?.()</code>.</p>
 <h4 id="why-plugin-api-versioning-is-separate-from-mingeolibreversion">Why plugin API versioning is separate from <code>minGeoLibreVersion</code><a class="headerlink" href="#why-plugin-api-versioning-is-separate-from-mingeolibreversion" title="Permanent link">&para;</a></h4>
 <ul>
 <li><code>minGeoLibreVersion</code> sets a minimum GeoLibre application release (for example when a plugin relies on an app-level renderer improvement or bug fix).</li>

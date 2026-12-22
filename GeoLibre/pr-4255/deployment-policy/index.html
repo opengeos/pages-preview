@@ -2908,6 +2908,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-only-deployment-layer-library-layerlibrary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read-only deployment Layer Library (<code>layerLibrary</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#group-specific-deployment-policies" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3954,6 +3965,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#read-only-deployment-layer-library-layerlibrary" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Read-only deployment Layer Library (<code>layerLibrary</code>)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#group-specific-deployment-policies" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4526,6 +4548,23 @@ tile server, in mainland China or elsewhere, the same way it can name any other
 data source.</p>
 <p>Like the rest of the policy this is client-side: it stops GeoLibre from
 requesting those tiles, not a modified client.</p>
+<h2 id="read-only-deployment-layer-library-layerlibrary">Read-only deployment Layer Library (<code>layerLibrary</code>)<a class="headerlink" href="#read-only-deployment-layer-library-layerlibrary" title="Permanent link">&para;</a></h2>
+<p>A deployment can publish a curated set of preconfigured layers (PMTiles, Zarr, vector/raster tiles, GeoJSON URLs, and other Layer Library entries) by pointing <code>layerLibrary.url</code> at a standard <code>geolibre-layer-library</code> JSON bundle (the same format exported by <strong>Browser -&gt; My Data</strong>):</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"layerLibrary"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/layers/library.json"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><code>url</code> may be absolute (<code>https://...</code>) or relative to the app (such as <code>/layers/library.json</code>). <code>GEOLIBRE_LAYER_LIBRARY_URL</code> sets the same field on Docker, and <code>VITE_GEOLIBRE_LAYER_LIBRARY_URL</code> sets it at build time. The variable on Docker and the field in a group policy accept <code>https://</code> URLs, <code>http://</code> on loopback hosts, and app-relative URLs. A bundle on another host must allow the app's origin with CORS. A relative URL reads a file served with the web app, so use an absolute URL for the desktop app.</li>
+<li>A vector PMTiles entry must list its layers in <code>source.sourceLayers</code>, and a Zarr entry must name its <code>source.variable</code>. GeoLibre fills in the other rendering metadata when an entry leaves it out.</li>
+<li>GeoLibre fetches the bundle separately after startup so a slow or unreachable bundle never delays initial rendering. If loading or parsing fails, the Browser panel's <strong>Shared layers</strong> section reports the failure and logs details to the console while the rest of the app continues working.</li>
+<li>Entries appear in the read-only <strong>Shared layers</strong> section of the Browser panel next to <strong>My Data</strong> (without Rename, Delete, or Export actions), are kept separate from IndexedDB persistence, and have their IDs prefixed with <code>deployment:</code> so user imports cannot overwrite them.</li>
+<li>Each entry may include a <code>capabilities</code> object of boolean UI flags (for example <code>{ "export": false }</code>), which is copied onto layers added from the entry. Capabilities only limit what the UI offers; they are not access control.</li>
+<li>Plugins can inspect and add entries through <code>app.listLayerLibrary?.()</code> and <code>app.addLayerFromLibrary?.(entryId, options)</code>.</li>
+</ul>
 <h2 id="group-specific-deployment-policies">Group-specific deployment policies<a class="headerlink" href="#group-specific-deployment-policies" title="Permanent link">&para;</a></h2>
 <p>Organizations running a compatible projects server can assign complete
 <code>deployment.json</code> (version 1) policies to GeoLibre groups with an explicit
@@ -4544,8 +4583,8 @@ integer priority (see <a href="../server-api/#group-deployment-policies">Project
   with the startup policy) across capabilities, interface profile (hidden menus,
   items, and data-source types), external plugin controls (<code>allowed</code>, <code>blocked</code>,
   <code>sideload</code>, <code>registryUrl</code>, <code>bundled</code>, <code>defaultActive</code>), curated service
-  catalogs, regional basemaps, branding, and endpoints. Because each group
-  policy is complete:</li>
+  catalogs, the shared Layer Library (<code>layerLibrary</code>), regional basemaps,
+  branding, and endpoints. Because each group policy is complete:</li>
 <li>an explicit <code>capabilities</code> list replaces the startup list (allowing a
     signed-in group such as Analysts to receive wider capabilities than a
     locked-down pre-sign-in policy), while omitting <code>capabilities</code> retains any
@@ -4706,6 +4745,10 @@ require rebuilding the image.</p>
 <tr>
 <td><code>GEOLIBRE_BUILTIN_SERVICES=off</code></td>
 <td><code>services.builtins: false</code></td>
+</tr>
+<tr>
+<td><code>GEOLIBRE_LAYER_LIBRARY_URL</code></td>
+<td><code>layerLibrary.url</code></td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_DISABLE_REGIONAL_BASEMAPS</code></td>
