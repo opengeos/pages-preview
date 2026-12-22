@@ -4649,6 +4649,16 @@ it the write silently stops, and only that first fetch loses its gate (the panel
 also jumps the map to the minimum zoom before adding, which covers the common
 case). <code>tests/upstream-contracts.test.ts</code> checks the field and its use; on a
 bump, check whether the Zarr control now forwards <code>minzoom</code> so the write can go.</p>
+<h3 id="carbonplanzarr-layer-private-lifecycle-fields"><code>@carbonplan/zarr-layer</code>: private lifecycle fields<a class="headerlink" href="#carbonplanzarr-layer-private-lifecycle-fields" title="Permanent link">&para;</a></h3>
+<p>A basemap change drops the Zarr custom layer from MapLibre's style without
+calling its <code>onRemove</code>, so <code>reattachZarrLayer</code> in
+<code>packages/plugins/src/plugins/components/zarr.ts</code> adds the live <code>ZarrLayer</code> back
+and suppresses <code>onAdd</code> for that one call. It reads the layer's private <code>map</code>,
+<code>initPromise</code> and <code>isRemoved</code> fields and calls its private <code>invalidate()</code>. If
+upstream renames <code>map</code> or <code>initPromise</code>, <code>onAdd</code> runs a second time and leaks
+WebGL resources and map listeners. <code>tests/upstream-contracts.test.ts</code> checks the
+fields; on a bump, also change the basemap with a Zarr layer on the map and
+check that it stays drawn.</p>
 <h3 id="carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics"><code>@carbonplan/zarr-layer</code>: private coordinate cache and 0.13 selector semantics<a class="headerlink" href="#carbonplanzarr-layer-private-coordinate-cache-and-013-selector-semantics" title="Permanent link">&para;</a></h3>
 <p>The Zarr Time Slider binding and bare-number selector resolution need the
 store's non-spatial coordinate values. From 0.13, zarr-layer keeps cached
