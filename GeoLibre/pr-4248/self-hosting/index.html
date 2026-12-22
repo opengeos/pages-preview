@@ -4240,6 +4240,11 @@ generated final policy; build-only grants do not configure its guards.</p>
 <td>Managed identity authentication is disabled, because it signs in as the container's own Azure identity for every caller sharing the sidecar. Set to <code>1</code> only when the sidecar is single-tenant and its identity should back database access. <code>GEOLIBRE_MSSQL_DESKTOP_AUTH=1</code>, which also enables Windows and interactive Entra sign-in, implies this opt-in, so never set it on a shared sidecar.</td>
 </tr>
 <tr>
+<td><code>GEOLIBRE_LAYER_LIBRARY_URL</code></td>
+<td>unset, or a URL</td>
+<td>Layer Library bundle offered read-only as <strong>Shared layers</strong> in the Browser panel: an <code>https://</code> URL (or <code>http://</code> on a loopback host), or one relative to the app such as <code>/layers/library.json</code>. Sets <code>layerLibrary.url</code> in the generated policy, overriding the policy file. See <a href="../deployment-policy/#read-only-deployment-layer-library-layerlibrary">Deployment Policy: Read-only deployment Layer Library</a>.</td>
+</tr>
+<tr>
 <td><code>GEOLIBRE_DISABLE_REGIONAL_BASEMAPS</code></td>
 <td>unset, or <code>1</code>/<code>true</code> to disable them</td>
 <td>Disables the regional basemaps (Amap and Tencent), whose tiles are served from mainland China: the basemap dialogs hide them and a project that names one opens on the default basemap with a notice instead of a prompt. <code>1</code> or <code>true</code> (any case) sets <code>basemaps.regional: false</code> in the generated policy; <code>0</code> or <code>false</code> sets <code>true</code>, overriding the policy file. Any other nonblank value fails the boot. <code>VITE_GEOLIBRE_DISABLE_REGIONAL_BASEMAPS</code> is the equivalent build arg. See <a href="../deployment-policy/#regional-basemaps">Deployment Policy: Regional basemaps</a>.</td>
