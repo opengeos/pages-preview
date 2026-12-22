@@ -1,0 +1,1 @@
+import{tt as e}from"./builtin-plugin-metadata-DRs22XE8.js";import{a as t,i as s,n as a,r as o,t as m}from"./maplibre-samgeo-1Z3YPs89.js";export{m as SAMGEO_API_DOCS_URL,e as SAMGEO_PLUGIN_ID,a as default,a as maplibreSamGeoPlugin,o as reprojectSamGeoResult,s as sanitizeSamGeoState,t as setSamGeoLabels};

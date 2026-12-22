@@ -1,1 +1,0 @@
-import{ct as a}from"./builtin-plugin-metadata-DRs22XE8.js";import{a as e,i as o,n as t,o as i,r,t as p}from"./maplibre-swipe-DLiDDp8t.js";export{a as SWIPE_PLUGIN_ID,p as cancelPendingStyleLoadRebuild,t as getSwipeControlOptions,r as getSwipeRasterLoadState,o as maplibreSwipePlugin,e as rebuildOnStyleLoad,i as swipeComparisonMapFactory};

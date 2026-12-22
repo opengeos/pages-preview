@@ -1,0 +1,1 @@
+import{U as t}from"./builtin-plugin-metadata-DRs22XE8.js";import{n as r,t as a}from"./maplibre-ocean-data-platform-CwCFdNWR.js";export{t as OCEAN_DATA_PLATFORM_PLUGIN_ID,a as default,a as maplibreOceanDataPlatformPlugin,r as setOceanDataPlatformFileSaver};

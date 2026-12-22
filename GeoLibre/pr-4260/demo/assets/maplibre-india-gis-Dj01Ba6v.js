@@ -1,1 +1,0 @@
-import{R as I}from"./builtin-plugin-metadata-DRs22XE8.js";import{n as a,r as s,t as i}from"./maplibre-india-gis-DhCN7b9o.js";export{i as DEFAULT_INDIA_GIS_LABELS,I as INDIA_GIS_PLUGIN_ID,a as default,a as maplibreIndiaGisPlugin,s as setIndiaGisLabels};

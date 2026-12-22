@@ -1,0 +1,1 @@
+import{gt as L}from"./builtin-plugin-metadata-DRs22XE8.js";import{n as s,r as a,t as _}from"./maplibre-us-local-gis-PGrzi77V.js";export{_ as DEFAULT_US_LOCAL_GIS_LABELS,L as US_LOCAL_GIS_PLUGIN_ID,s as default,s as maplibreUsLocalGisPlugin,a as setUsLocalGisLabels};
