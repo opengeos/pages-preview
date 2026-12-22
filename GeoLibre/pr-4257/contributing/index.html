@@ -4064,6 +4064,11 @@ are listed below.</p>
 <td>TypeScript compile (<code>tsc -b</code>) and Vite build</td>
 </tr>
 <tr>
+<td>Worker checks</td>
+<td><code>npm run test:worker</code></td>
+<td>Type checks all five workers (<code>viewer</code>, <code>collab</code>, <code>collab-node</code>, <code>tiles</code>, <code>ai-proxy</code>) and runs the <code>collab-node</code> tests</td>
+</tr>
+<tr>
 <td>Frontend tests</td>
 <td><code>npm run test:frontend:coverage</code></td>
 <td>Unit tests under <code>tests/</code>, gated on a <a href="../maintenance/#coverage-floors">coverage floor</a></td>
@@ -4072,11 +4077,6 @@ are listed below.</p>
 <td>Untested modules</td>
 <td><code>npm run check:untested-modules</code></td>
 <td>Source files over 500 lines that no test loads, held by a <a href="../maintenance/#untested-module-ratchet">baseline ratchet</a></td>
-</tr>
-<tr>
-<td>Worker checks</td>
-<td><code>npm run test:worker</code></td>
-<td>Type checks all five workers (<code>viewer</code>, <code>collab</code>, <code>collab-node</code>, <code>tiles</code>, <code>ai-proxy</code>) and runs the <code>collab-node</code> tests</td>
 </tr>
 <tr>
 <td>Test type check</td>
@@ -4101,15 +4101,18 @@ are listed below.</p>
 </tbody>
 </table>
 <p>The middle of the table is grouped into two scripts, which you can also run on
-their own: <code>npm run ci:frontend</code> (i18n check through worker checks; Node only)
+their own: <code>npm run ci:frontend</code> (i18n check through untested modules; Node only)
 and <code>npm run ci:backend</code> (backend and Docker tests; needs Python and the npm CLI
-to run the script, but no <code>npm install</code>). CI runs lint, <code>ci:frontend</code>,
-<code>ci:backend</code> and <code>check:rust</code> as separate, parallel jobs in
-<code>.github/workflows/ci.yml</code> rather than one after another, with
-<code>check:shared-deps</code> and <code>typecheck:tests</code> running next to lint in the "Lint and
-type check" job, so if
-you add a step to <code>npm run ci</code>, add it to one of those groups and CI picks it
-up.</p>
+to run the script, but no <code>npm install</code>). The steps of <code>ci:frontend</code> before the
+frontend tests have a script of their own too, <code>npm run ci:build</code>.</p>
+<p>CI runs lint, <code>ci:build</code>, the frontend tests, <code>ci:backend</code> and <code>check:rust</code> as
+separate, parallel jobs in <code>.github/workflows/ci.yml</code> rather than one after
+another, with <code>check:shared-deps</code> and <code>typecheck:tests</code> running next to lint in
+the "Lint and type check" job. So if you add a step to <code>npm run ci</code>, add it to
+<code>ci:build</code> or <code>ci:backend</code> and CI picks it up. The frontend tests are split over
+three jobs, and the "Frontend coverage" job then applies the coverage floors and
+the untested modules check to their combined coverage. To run one job's share of
+the tests, use <code>npm run test:frontend:coverage -- --shard=1/3</code>.</p>
 <p>The Rust CI job additionally runs <code>cargo test --lib</code>, builds the desktop binary
 with <code>tauri/custom-protocol</code>, and checks that it stays alive at launch. After
 <code>npm run build</code>, reproduce these checks locally with:</p>
@@ -4121,9 +4124,9 @@ scripts/desktop-launch-smoke.sh<span class="w"> </span>apps/geolibre-desktop/src
 The smoke check uses a temporary profile and stops its child on completion or
 interruption. Its debug build checks startup; release-only updater configuration
 checks still run in the guard compiled into the shipped build.</p>
-<p>On a pull request, lint and "Build and test" always run. The other jobs (E2E
-core, backend, Rust, containers, and the database and OIDC integration jobs)
-run only when the PR changes a path that feeds them; the <code>changes</code> job at the
+<p>On a pull request, lint, the build and the frontend tests always run. The other
+jobs (E2E core, backend, Rust, containers, and the database and OIDC integration
+jobs) run only when the PR changes a path that feeds them; the <code>changes</code> job at the
 top of <code>ci.yml</code> holds those path filters. A single <strong>CI passed</strong> job waits for
 all of them and fails if any job failed, so it is the one check to watch, and
 the one branch protection requires. A new CI job must be added to its <code>needs</code>
