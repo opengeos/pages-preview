@@ -3811,7 +3811,8 @@ the 2D map canvas, so Record is disabled there.</p>
   left/right split for imagery and 3D Tiles; GeoJSON overlays remain full-globe).</li>
 <li><strong>Route Animation</strong>: renders animated 2D ground-clamped and 3D Z-elevated
   trails and heading-rotated markers via a dedicated Cesium <code>CustomDataSource</code>
-  with <code>CallbackProperty</code> updates, 60 fps camera follow via <code>setCameraView</code>,
+  with <code>CallbackProperty</code> updates, 60 fps camera follow via <code>setCameraView</code>
+  (with <code>keepOnTerrain</code>, so a paused camera is corrected as terrain loads),
   and canvas video recording.</li>
 <li><strong>Deck.gl Layer</strong>: <code>CesiumLayerSync</code> draws all 14 deck.gl layer kinds
   natively on the globe (including Marching Squares <code>contour</code> isolines,
