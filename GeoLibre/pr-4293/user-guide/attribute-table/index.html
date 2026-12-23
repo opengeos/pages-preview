@@ -4046,7 +4046,7 @@ layer's actions menu):</p>
 </tr>
 <tr>
 <td><strong>Find similar features...</strong></td>
-<td>Pick one feature and list the features of its layer most like it by their attributes, selected on the map. See <a href="#finding-similar-features">Finding similar features</a>.</td>
+<td>Pick one feature and list the features of its layer most like it by their attributes, selected on the map. In the <strong>Edit</strong> menu only. See <a href="#finding-similar-features">Finding similar features</a>.</td>
 </tr>
 <tr>
 <td><strong>Export Selected Features as Layer</strong></td>
@@ -4096,7 +4096,8 @@ fields ticked are kept while you stay on the same layer.</p>
   number field. A field is compared as a number only when every value it holds
   is a number, so numbers stored as text, dates, and fields that mix numbers
   with text match exactly or do not, as text does.</li>
-<li>The percentage is the average over the fields compared, rounded. A feature
+<li>The percentage is the average over the fields compared, rounded. 100% and 0%
+  are kept for the exact ends, so a near match of 99.6% reads 99%. A feature
   with no value in a field is compared on the others, and its result says so
   ("Compared on 3 of 4 fields"). Features with the same average are listed by
   how many fields they were compared on, most first, then in the layer's own
@@ -4114,8 +4115,8 @@ fields ticked are kept while you stay on the same layer.</p>
   kept in its packed form. A vector tile layer and a DuckDB query layer hold
   no features to compare: with a feature of one selected, the panel says so.</li>
 <li>It compares every feature of the layer, including ones hidden on the map by
-  a filter, a quick filter, a floor choice or the Time Slider, and notes that
-  when one of them narrows the layer.</li>
+  a filter, a quick filter, a floor choice, the Time Slider or rule-based
+  symbology, and notes that when one of them narrows the layer.</li>
 <li>An OGC API Features, Iceberg or cloud warehouse layer whose download stopped
   at its feature limit is searched with a note that the features not loaded
   are left out. Other downloads that stop early, such as an ArcGIS layer added
