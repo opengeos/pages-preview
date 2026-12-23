@@ -4674,7 +4674,8 @@ layer's features under the value in the click popup, such as "12th highest of
 Features that share a value share a place, and a feature with no number in the
 field is left out of the ranking and its count. The rank is worked out from the
 layer's own features when the popup opens, so it reads a layer whose features
-GeoLibre holds. It is ignored on a layer drawn from tiles or a database query,
+GeoLibre holds. It is ignored on a layer drawn from vector tiles or a DuckDB
+query layer rendered by deck.gl (a SQL Workspace result is GeoJSON and ranks),
 on one that loads only the features in view (<code>metadata.viewportLoading</code>, an
 ArcGIS feature layer on the MapLibre map), on a field of any other <code>kind</code>, and
 in the hover tooltip. It counts every feature the layer holds, including ones a
