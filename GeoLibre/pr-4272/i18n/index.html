@@ -3930,6 +3930,10 @@ language live and records the choice so it survives reloads.</p>
   value like <code>"Remove {{name}}"</code>.</li>
 <li><strong>Pluralization:</strong> define <code>key_one</code> / <code>key_other</code> and call
   <code>t("settings.env.variablesCount", { count })</code>.</li>
+<li><strong>Ordinals:</strong> a place in an order ("3rd highest of 67") takes the ordinal
+  forms instead: define <code>key_ordinal_one</code> / <code>_two</code> / <code>_few</code> / <code>_other</code>
+  (English's 1st, 2nd, 3rd, 4th) and call
+  <code>t("map.rank.highest", { count, ordinal: true })</code>.</li>
 <li><strong>Counts:</strong> a number passed as <code>count</code> or <code>total</code> is shown with the active
   locale's digit grouping (1,284 in English, 1.284 in German, 12,34,567 in
   Hindi), so catalog strings need no <code>, number</code> format. Pass the number itself,
@@ -3975,7 +3979,10 @@ names/extensions, or persisted data values.</p>
    forms your language has (e.g. Indonesian/Japanese/Korean/Chinese/Thai drop
    <code>_one</code> and keep <code>_other</code>; Russian adds <code>_few</code>/<code>_many</code>; Arabic carries all
    six forms). The catalog test compares plural-normalized keys, so a locale
-   may carry more or fewer plural forms than <code>en</code> without failing.</li>
+   may carry more or fewer plural forms than <code>en</code> without failing. Ordinal
+   keys (<code>key_ordinal_*</code>) work the same way with the language's ordinal
+   categories, which are a different set: English has four, French and
+   Vietnamese <code>_one</code>/<code>_other</code>, Hindi five, and most others <code>_other</code> alone.</li>
 <li>If the code isn't already in <code>LANGUAGE_NAMES</code> (<code>languages.ts</code>), add an entry
    so the selector shows a friendly native name. (Optional — it falls back to
    the raw code.)</li>

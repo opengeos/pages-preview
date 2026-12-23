@@ -4646,7 +4646,8 @@ popup, and whether a hover tooltip follows the pointer:</p>
 <span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Population"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"number"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"thousands"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"suffix"</span><span class="p">:</span><span class="w"> </span><span class="s2">" people"</span><span class="w"> </span><span class="p">},</span>
-<span class="w">        </span><span class="nt">"hover"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">        </span><span class="nt">"hover"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"rank"</span><span class="p">:</span><span class="w"> </span><span class="s2">"highest"</span>
 <span class="w">      </span><span class="p">},</span>
 <span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"region"</span><span class="p">,</span><span class="w"> </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Region"</span><span class="w"> </span><span class="p">},</span>
 <span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"field"</span><span class="p">:</span><span class="w"> </span><span class="s2">"homepage"</span><span class="p">,</span><span class="w"> </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"link"</span><span class="p">,</span><span class="w"> </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"linkLabel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"City website"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
@@ -4667,6 +4668,19 @@ inline <code>data:image/*;base64</code> values as thumbnails), <code>text</code>
 <code>linkLabel</code>. <code>hover: true</code> on a field puts it in the tooltip's short subset; a
 tooltip with no flagged field shows the title alone, or nothing when the title
 is just the layer name.</p>
+<p><code>rank</code> on a <code>number</code> field adds where the feature's value stands among the
+layer's features under the value in the click popup, such as "12th highest of
+67": <code>"highest"</code> makes the largest value 1st and <code>"lowest"</code> the smallest.
+Features that share a value share a place, and a feature with no number in the
+field is left out of the ranking and its count. The rank is worked out from the
+layer's own features when the popup opens, so it reads a layer whose features
+GeoLibre holds. It is ignored on a layer drawn from vector tiles or a DuckDB
+query layer rendered by deck.gl (a SQL Workspace result is GeoJSON and ranks),
+on one that loads only the features in view (<code>metadata.viewportLoading</code>, an
+ArcGIS feature layer on the MapLibre map), on a field of any other <code>kind</code>, and
+in the hover tooltip. It counts every feature the layer holds, including ones a
+filter currently hides; for a layer whose download stopped at its feature
+limit, those are the features that loaded.</p>
 <p><code>maxWidth</code> (288-1200) is how wide the click popup may draw and <code>imageHeight</code>
 (40-1200) how tall an <code>image</code> field's thumbnail may draw inside it, both in CSS
 pixels; each is clamped to its range and <code>maxWidth</code> is capped by the viewport

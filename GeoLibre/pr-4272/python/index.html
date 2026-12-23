@@ -4742,7 +4742,7 @@ put every configured popup field in the tip, or <code>False</code> to turn it of
 </tr>
 <tr>
 <td><code>number</code></td>
-<td>A localized number; <code>decimals</code>, <code>thousands</code>, <code>prefix</code>, <code>suffix</code>.</td>
+<td>A localized number; <code>decimals</code>, <code>thousands</code>, <code>prefix</code>, <code>suffix</code>, <code>rank</code>.</td>
 </tr>
 <tr>
 <td><code>date</code></td>
@@ -4758,6 +4758,22 @@ put every configured popup field in the tip, or <code>False</code> to turn it of
 </tr>
 </tbody>
 </table>
+<p><code>rank</code> on a <code>number</code> field adds where the feature stands among the layer's
+features under the value in the click popup, such as "12th highest of 67".
+<code>"highest"</code> makes the largest value 1st and <code>"lowest"</code> the smallest:</p>
+<div class="highlight"><pre><span></span><code><span class="n">m</span><span class="o">.</span><span class="n">add_geojson</span><span class="p">(</span>
+    <span class="n">counties</span><span class="p">,</span>
+    <span class="n">popup</span><span class="o">=</span><span class="p">[</span>
+        <span class="s2">"name"</span><span class="p">,</span>
+        <span class="p">{</span><span class="s2">"field"</span><span class="p">:</span> <span class="s2">"pop"</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"number"</span><span class="p">,</span> <span class="s2">"thousands"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"rank"</span><span class="p">:</span> <span class="s2">"highest"</span><span class="p">},</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>Features that share a value share a place, and a feature with no number in the
+field is left out of the ranking. The app works the rank out from the layer's
+own features, so it shows on a layer that carries them, such as one added with
+<code>add_geojson</code> or <code>add_markers</code>, and not on a tile layer or one that loads only
+the features in view (<code>add_arcgis_layer</code>).</p>
 <h3 id="sizing-the-popup-and-its-pictures">Sizing the popup and its pictures<a class="headerlink" href="#sizing-the-popup-and-its-pictures" title="Permanent link">&para;</a></h3>
 <p>The popup is 520 px wide by default (420 px when it carries a picture, which it
 lets you drag wider), and a picture inside it draws at most <code>min(50vh, 420px)</code>
