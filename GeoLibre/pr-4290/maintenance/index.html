@@ -4193,10 +4193,11 @@ reads names from deck.gl's <code>project</code> shader module and the position e
 passes to <code>DECKGL_FILTER_GL_POSITION</code>. If one is renamed, the shader no longer
 compiles and these layers draw nothing.</p>
 <p>After bumping deck.gl, run <code>tests/upstream-contracts.test.ts</code>, which looks for
-those names, and <code>e2e/large-layer-globe.spec.ts</code>, which draws such layers. To see
-whether upstream has fixed this, drop the extension and compare zoom 7 to 12 on
-the globe on a real graphics card: the software renderer the browser tests use
-only lost features above zoom 11.</p>
+those names, and <code>e2e/large-layer-globe.spec.ts</code>, which draws such layers. CI
+runs the second one every night, and on a pull request only with the <code>full-e2e</code>
+label. To see whether upstream has fixed this, drop the extension and compare
+zoom 7 to 12 on the globe on a real graphics card: the software renderer the
+browser tests use only lost features above zoom 11.</p>
 <h3 id="loadersgltiles-via-deckglgeo-layers-tile-cache-cap"><code>@loaders.gl/tiles</code> (via <code>@deck.gl/geo-layers</code>) — tile cache cap<a class="headerlink" href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" title="Permanent link">&para;</a></h3>
 <p><code>applyThreeDTilesTilesetMemoryLimit</code> (<code>packages/plugins/src/plugins/arcgis-i3s-tiles.ts</code>)
 works around <code>Tileset3D</code> trimming its tile cache against a <code>maximumMemoryUsage</code>
