@@ -1,0 +1,1 @@
+var o="toolbar.plugin";function s(t,a){const n=typeof a.name=="string"&&a.name.length>0?a.name:a.id;return t(`${o}.${a.id}`,{defaultValue:n})}function r(t,a,n){return a.map(e=>({plugin:e,name:s(t,e)})).sort((e,m)=>e.name.localeCompare(m.name,n,{sensitivity:"base"})).map(({plugin:e})=>e)}export{r as n,s as t};
