@@ -1,1 +1,0 @@
-import{a}from"./plugin-ids-DfuQb75Y.js";import{a as s,i as o,n as e,o as t,r as i,t as m}from"./maplibre-basemap-control-DOpNdG0W.js";export{a as BASEMAP_CONTROL_PLUGIN_ID,m as PANEL_CREDENTIAL_FIELDS,e as getActiveBasemapControl,i as isCesiumSupportedBasemap,o as maplibreBasemapControlPlugin,s as setBasemapControlLabels,t as withoutMainlandChinaBasemaps};
