@@ -1,1 +1,0 @@
-import{i as n}from"./store-BTEWgy7m.js";import{f as l}from"./expressions-CSsfHaTK.js";function p(t,o,c){const e=n.getState(),r=e.selectedLayerId===t?e.selectedFeatureIds:[],s=l(r,o,c);return e.selectedLayerId!==t&&e.selectLayer(t),e.selectFeatures(s),s.length}export{p as t};
