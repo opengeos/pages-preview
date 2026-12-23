@@ -3421,6 +3421,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/mesh-layers</code> and <code>@luma.gl/webgl</code> — aircraft model hand-over
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3799,6 +3810,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — large layers on the globe
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/mesh-layers</code> and <code>@luma.gl/webgl</code> — aircraft model hand-over
       </span>
     </span>
   </a>
@@ -4202,6 +4224,14 @@ runs the second one every night, and on a pull request only with the <code>full-
 label. To see whether upstream has fixed this, drop the extension and compare
 zoom 7 to 12 on the globe on a real graphics card: the software renderer the
 browser tests use only lost features above zoom 11.</p>
+<h3 id="deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over"><code>@deck.gl/mesh-layers</code> and <code>@luma.gl/webgl</code> — aircraft model hand-over<a class="headerlink" href="#deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over" title="Permanent link">&para;</a></h3>
+<p><code>maplibre-route-animation.ts</code> keeps a simple mesh on the map until deck.gl can
+draw the detailed aircraft. It learns that from three things: <code>ScenegraphLayer</code>
+calls its <code>onFirstDraw</code> prop on the first draw after a model has loaded,
+<code>getModels()</code> returns the layer's <code>state.models</code>, which is emptied when the layer
+is dropped, and each model's <code>pipeline.linkStatus</code> ends at <code>success</code>. If one of
+them changes, the mesh stays drawn over the detailed model.
+<code>tests/upstream-contracts.test.ts</code> looks for them in the published packages.</p>
 <h3 id="loadersgltiles-via-deckglgeo-layers-tile-cache-cap"><code>@loaders.gl/tiles</code> (via <code>@deck.gl/geo-layers</code>) — tile cache cap<a class="headerlink" href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" title="Permanent link">&para;</a></h3>
 <p><code>applyThreeDTilesTilesetMemoryLimit</code> (<code>packages/plugins/src/plugins/arcgis-i3s-tiles.ts</code>)
 works around <code>Tileset3D</code> trimming its tile cache against a <code>maximumMemoryUsage</code>
