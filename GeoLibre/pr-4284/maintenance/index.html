@@ -3410,6 +3410,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#deckglcore-and-deckgllayers-large-layers-on-the-globe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — large layers on the globe
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/mesh-layers</code> and <code>@luma.gl/webgl</code> — aircraft model hand-over
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3777,6 +3799,28 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         <code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — small city models drawn in meters
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deckglcore-and-deckgllayers-large-layers-on-the-globe" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — large layers on the globe
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>@deck.gl/mesh-layers</code> and <code>@luma.gl/webgl</code> — aircraft model hand-over
       </span>
     </span>
   </a>
@@ -4153,6 +4197,13 @@ layers into a native <code>ArcgisDeckOverlay</code> without mounting the MapLibr
 The cast hides upstream changes from TypeScript. After either deck.gl package is
 bumped, run <code>tests/arcgis-control-adapters.test.ts</code> and confirm the overlay still
 exposes <code>_props</code> with the initial <code>DeckProps</code> object.</p>
+<p><code>followMapProjection</code> (<code>packages/plugins/src/plugins/shared-deck-overlay.ts</code>)
+calls <code>MapboxOverlay.setProps({})</code> when the map switches between the globe and
+the flat map, so that deck.gl picks its view again: MapLibre's <code>setProjection</code>
+fires no <code>styledata</code>, the only map event on which an interleaved overlay looks up
+the projection. <code>tests/shared-deck-overlay-projection.test.ts</code> runs the real
+overlay and fails if empty props stop doing that. Once a deck.gl release follows
+<code>projectiontransition</code> itself (visgl/deck.gl#11549), the helper can go.</p>
 <h3 id="deckglcore-and-deckgllayers-small-city-models-drawn-in-meters"><code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — small city models drawn in meters<a class="headerlink" href="#deckglcore-and-deckgllayers-small-city-models-drawn-in-meters" title="Permanent link">&para;</a></h3>
 <p><code>packages/plugins/src/plugins/deckgl-viz/local-frame.ts</code> inverts how deck.gl
 places <code>meter-offsets</code> positions (<code>unitsPerMeter</code> and the second-order
@@ -4162,6 +4213,34 @@ created. After bumping deck.gl, run <code>tests/city-local-frame.test.ts</code>:
 offsets with <code>addMetersToLngLat</code> and imports the unexported
 <code>@deck.gl/layers/dist/solid-polygon-layer/polygon.js</code>, so a moved file fails it
 at the import.</p>
+<h3 id="deckglcore-and-deckgllayers-large-layers-on-the-globe"><code>@deck.gl/core</code> and <code>@deck.gl/layers</code> — large layers on the globe<a class="headerlink" href="#deckglcore-and-deckgllayers-large-layers-on-the-globe" title="Permanent link">&para;</a></h3>
+<p><code>getGlobeSurfaceExtension</code> (<code>packages/plugins/src/plugins/shared-deck-overlay.ts</code>)
+adds GLSL to the deck.gl layers that draw files of more than 50,000 features.
+MapLibre writes the globe's surface into the depth buffer, and deck.gl features
+on the ground tie with it, so many of them went missing below zoom 12. The GLSL
+reads names from deck.gl's <code>project</code> shader module and the position each layer
+passes to <code>DECKGL_FILTER_GL_POSITION</code>. If one is renamed, the shader no longer
+compiles and these layers draw nothing.</p>
+<p>The layers take the front half of the depth range, so on the globe below zoom 12
+nothing written at its true depth can hide them. They write no depth there, or
+they would hide the 3D blocks and deck.gl models drawn above them. The extension
+turns that off in its <code>draw</code> hook, so deck.gl has to call the hook after it sets
+the parameters of a layer's models, and before it draws them.</p>
+<p>After bumping deck.gl, run <code>tests/upstream-contracts.test.ts</code>, which looks for
+those names, <code>tests/geoarrow-deck-layer.test.ts</code>, which has deck.gl call the
+hook, and <code>e2e/large-layer-globe.spec.ts</code>, which draws such layers. CI runs the
+last one every night, and on a pull request only with the <code>full-e2e</code> label. To
+see whether upstream has fixed this, drop the extension and compare zoom 7 to 12
+on the globe on a real graphics card: the software renderer the browser tests
+use only lost features above zoom 11.</p>
+<h3 id="deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over"><code>@deck.gl/mesh-layers</code> and <code>@luma.gl/webgl</code> — aircraft model hand-over<a class="headerlink" href="#deckglmesh-layers-and-lumaglwebgl-aircraft-model-hand-over" title="Permanent link">&para;</a></h3>
+<p><code>maplibre-route-animation.ts</code> keeps a simple mesh on the map until deck.gl can
+draw the detailed aircraft. It learns that from three things: <code>ScenegraphLayer</code>
+calls its <code>onFirstDraw</code> prop on the first draw after a model has loaded,
+<code>getModels()</code> returns the layer's <code>state.models</code>, which is emptied when the layer
+is dropped, and each model's <code>pipeline.linkStatus</code> ends at <code>success</code>. If one of
+them changes, the mesh stays drawn over the detailed model.
+<code>tests/upstream-contracts.test.ts</code> looks for them in the published packages.</p>
 <h3 id="loadersgltiles-via-deckglgeo-layers-tile-cache-cap"><code>@loaders.gl/tiles</code> (via <code>@deck.gl/geo-layers</code>) — tile cache cap<a class="headerlink" href="#loadersgltiles-via-deckglgeo-layers-tile-cache-cap" title="Permanent link">&para;</a></h3>
 <p><code>applyThreeDTilesTilesetMemoryLimit</code> (<code>packages/plugins/src/plugins/arcgis-i3s-tiles.ts</code>)
 works around <code>Tileset3D</code> trimming its tile cache against a <code>maximumMemoryUsage</code>
@@ -4764,6 +4843,19 @@ in <code>raster-symbology.ts</code> stays a hand-kept copy.
 <code>invertAdjustments</code> for every stretch and a range of gammas, so a reordered
 pipeline, a changed curve or a retuned log strength fails
 <code>npm run test:frontend</code>. Run <code>tests/raster-symbology.test.ts</code> too.</p>
+<h3 id="maplibre-gl-raster-split-view-pane-engine-switches"><code>maplibre-gl-raster</code>: split-view pane engine switches<a class="headerlink" href="#maplibre-gl-raster-split-view-pane-engine-switches" title="Permanent link">&para;</a></h3>
+<p><code>mountPaneRasterControl</code> (<code>packages/plugins/src/plugins/maplibre-raster.ts</code>)
+uses private fields of the control's <code>_layerManager</code>. Each is an optional call,
+so a rename fails silently. On a bump, check that these still exist:</p>
+<ul>
+<li><code>_cogEngine.sync([])</code> and <code>_titilerEngine.sync([])</code> empty the layer list of the
+  engine a pane leaves. Upstream's <code>setEngine</code> calls their <code>clear()</code>, which keeps
+  that list, so the next style change would draw the old raster again. Drop the
+  calls once <code>clear()</code> empties it.</li>
+<li><code>_rebuild()</code> sets the deck.gl layers again when the pane's projection changes.</li>
+</ul>
+<p>To check by hand, classify a raster in a split view, switch the map CRS to
+EPSG:4326 and back, and confirm the second map shows the classes again.</p>
 <h3 id="maplibre-gl-raster-pixel-inspector-click-filter"><code>maplibre-gl-raster</code>: pixel inspector click filter<a class="headerlink" href="#maplibre-gl-raster-pixel-inspector-click-filter" title="Permanent link">&para;</a></h3>
 <p><code>packages/plugins/src/plugins/maplibre-raster.ts</code> passes
 <code>rasterInspectorClickFilter</code> to the control's public <code>setInspectorClickFilter</code>
