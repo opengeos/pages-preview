@@ -1,0 +1,1 @@
+import{i as t}from"./store-BS2MZwim.js";import{b as p}from"./src-CvR3ocEs.js";function s(a){const r=t(i=>i.primaryRenderer),o=t(i=>i.preferences.map.projection),n=p(r,o),e=a?.current;return r==="arcgis"?n:e&&e.kind===r?e.capabilities:n}export{s as t};
