@@ -4843,6 +4843,19 @@ in <code>raster-symbology.ts</code> stays a hand-kept copy.
 <code>invertAdjustments</code> for every stretch and a range of gammas, so a reordered
 pipeline, a changed curve or a retuned log strength fails
 <code>npm run test:frontend</code>. Run <code>tests/raster-symbology.test.ts</code> too.</p>
+<h3 id="maplibre-gl-raster-split-view-pane-engine-switches"><code>maplibre-gl-raster</code>: split-view pane engine switches<a class="headerlink" href="#maplibre-gl-raster-split-view-pane-engine-switches" title="Permanent link">&para;</a></h3>
+<p><code>mountPaneRasterControl</code> (<code>packages/plugins/src/plugins/maplibre-raster.ts</code>)
+uses private fields of the control's <code>_layerManager</code>. Each is an optional call,
+so a rename fails silently. On a bump, check that these still exist:</p>
+<ul>
+<li><code>_cogEngine.sync([])</code> and <code>_titilerEngine.sync([])</code> empty the layer list of the
+  engine a pane leaves. Upstream's <code>setEngine</code> calls their <code>clear()</code>, which keeps
+  that list, so the next style change would draw the old raster again. Drop the
+  calls once <code>clear()</code> empties it.</li>
+<li><code>_rebuild()</code> sets the deck.gl layers again when the pane's projection changes.</li>
+</ul>
+<p>To check by hand, classify a raster in a split view, switch the map CRS to
+EPSG:4326 and back, and confirm the second map shows the classes again.</p>
 <h3 id="maplibre-gl-raster-pixel-inspector-click-filter"><code>maplibre-gl-raster</code>: pixel inspector click filter<a class="headerlink" href="#maplibre-gl-raster-pixel-inspector-click-filter" title="Permanent link">&para;</a></h3>
 <p><code>packages/plugins/src/plugins/maplibre-raster.ts</code> passes
 <code>rasterInspectorClickFilter</code> to the control's public <code>setInspectorClickFilter</code>
