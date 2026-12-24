@@ -1,0 +1,1 @@
+import{s}from"./plugin-ids-DfuQb75Y.js";import{a,i as o,n as l,o as i,r as t,s as e,t as r}from"./maplibre-clouds-GOOA4O2L.js";export{s as CLOUDS_PLUGIN_ID,r as buildDates,l as getCloudsAnimationState,t as maplibreCloudsPlugin,o as nasaTileUrl,a as setCloudsFrame,i as subscribeClouds,e as toggleCloudsPlaying};
