@@ -1,0 +1,1 @@
+import{J as e}from"./plugin-ids-DfuQb75Y.js";import{a as s,i as t,n as a,r as o,t as m}from"./maplibre-samgeo-BIVoYHWH.js";export{m as SAMGEO_API_DOCS_URL,e as SAMGEO_PLUGIN_ID,a as default,a as maplibreSamGeoPlugin,o as reprojectSamGeoResult,t as sanitizeSamGeoState,s as setSamGeoLabels};
