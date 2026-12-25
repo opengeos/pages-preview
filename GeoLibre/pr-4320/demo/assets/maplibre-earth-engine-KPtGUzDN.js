@@ -511,10 +511,6 @@ function pickDefaultBandIndex(sources, bands, firstSourcePoints) {
 */
 async function queryPixelTimeSeries(lngLat, options = {}) {
 	const { signal, onProgress, maxSteps = DEFAULT_MAX_STEPS } = options;
-	const seriesSources = getTimeSliderSeriesSources();
-	const sources = seriesSources.map((entry) => entry.spec);
-	const selectorLayers = getSelectorSeriesLayers();
-	if (sources.length === 0 && selectorLayers.length === 0) throw new Error("The Time Slider has no COG, mosaic or data cube layers to query.");
 	const { generateSteps, resolveUrl } = await __vitePreload(async () => {
 		const { generateSteps, resolveUrl } = await import("./dist-CzpNqvz6.js");
 		return {
@@ -522,6 +518,10 @@ async function queryPixelTimeSeries(lngLat, options = {}) {
 			resolveUrl
 		};
 	}, __vite__mapDeps([37,38,4]), import.meta.url);
+	const seriesSources = getTimeSliderSeriesSources();
+	const sources = seriesSources.map((entry) => entry.spec);
+	const selectorLayers = getSelectorSeriesLayers();
+	if (sources.length === 0 && selectorLayers.length === 0) throw new Error("The Time Slider has no COG, mosaic or data cube layers to query.");
 	const { steps, truncated, total: originalStepCount } = getTimeSliderSteps(maxSteps, generateSteps);
 	if (steps.length === 0) throw new Error("The Time Slider timeline has no steps to query.");
 	const readingCache = /* @__PURE__ */ new Map();
