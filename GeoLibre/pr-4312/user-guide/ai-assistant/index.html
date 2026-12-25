@@ -1236,6 +1236,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ollama-context-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ollama context length
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#managed-ai-in-a-password-protected-docker-deployment" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3730,6 +3741,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#ollama-context-length" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Ollama context length
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#managed-ai-in-a-password-protected-docker-deployment" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -3995,7 +4017,10 @@ providers in <strong>Settings → AI Providers</strong>:</p>
   automatically). In an Ollama profile, type any pulled model into the <strong>Model</strong>
   box, tag included (for example <code>qwen3:8b</code>), or pick one of the suggestions;
   <strong>Refresh model list</strong> suggests the models your server actually has. An
-  <code>OLLAMA_MODEL</code> set in the OS environment pre-fills the model of a new profile.</li>
+  <code>OLLAMA_MODEL</code> set in the OS environment pre-fills the model of a new profile.
+  Raise <code>OLLAMA_CONTEXT_LENGTH</code> on the server (for example <code>16384</code>) so Ollama
+  does not silently truncate the assistant's system prompt and tool definitions;
+  see <a href="#ollama-context-length">Ollama context length</a>.</li>
 <li><strong>Bedrock</strong> calls AWS from the browser using your credentials (and the model
   id is an inference-profile id such as <code>global.anthropic.claude-sonnet-4-6</code>; set
   <code>BEDROCK_MODEL</code> to choose another).</li>
@@ -4066,20 +4091,22 @@ is chosen.</p>
 computer. Prompts and responses do not pass through a GeoLibre server. Because
 the page origin is <code>https://web.geolibre.app</code>, Ollama must explicitly allow that
 origin before the browser can call its API.</p>
-<p>Set this environment variable for the Ollama server, then restart Ollama:</p>
+<p>Set these environment variables for the Ollama server, then restart Ollama:</p>
 <div class="highlight"><pre><span></span><code>OLLAMA_ORIGINS=https://web.geolibre.app
+OLLAMA_CONTEXT_LENGTH=16384
 </code></pre></div>
 <p>Then open <strong>Settings → AI Providers</strong>, add or edit an <strong>Ollama</strong> profile, and
 use this Base URL:</p>
 <div class="highlight"><pre><span></span><code>http://localhost:11434
 </code></pre></div>
-<p>Configure <code>OLLAMA_ORIGINS</code> for your operating system:</p>
+<p>Configure <code>OLLAMA_ORIGINS</code> and <code>OLLAMA_CONTEXT_LENGTH</code> for your operating system:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Linux (systemd)</label><label for="__tabbed_1_2">macOS</label><label for="__tabbed_1_3">Windows</label><label for="__tabbed_1_4">Docker</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p>Run <code>sudo systemctl edit ollama.service</code> and add:</p>
 <div class="highlight"><pre><span></span><code><span class="k">[Service]</span>
 <span class="na">Environment</span><span class="o">=</span><span class="s">"OLLAMA_ORIGINS=https://web.geolibre.app"</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">"OLLAMA_CONTEXT_LENGTH=16384"</span>
 </code></pre></div>
 <p>Save the file, then reload and restart the service:</p>
 <div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
@@ -4087,8 +4114,9 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class=
 </code></pre></div>
 </div>
 <div class="tabbed-block">
-<p>Set the variable for the Ollama application, then quit and reopen Ollama:</p>
+<p>Set the variables for the Ollama application, then quit and reopen Ollama:</p>
 <div class="highlight"><pre><span></span><code>launchctl<span class="w"> </span>setenv<span class="w"> </span>OLLAMA_ORIGINS<span class="w"> </span><span class="s2">"https://web.geolibre.app"</span>
+launchctl<span class="w"> </span>setenv<span class="w"> </span>OLLAMA_CONTEXT_LENGTH<span class="w"> </span><span class="s2">"16384"</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -4096,14 +4124,16 @@ sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class=
 <li>Quit Ollama from the taskbar.</li>
 <li>Open <strong>Edit environment variables for your account</strong>.</li>
 <li>Create a user variable named <code>OLLAMA_ORIGINS</code> with the value
-   <code>https://web.geolibre.app</code>.</li>
+   <code>https://web.geolibre.app</code>, and a user variable named
+   <code>OLLAMA_CONTEXT_LENGTH</code> with the value <code>16384</code>.</li>
 <li>Start Ollama again from the Start menu.</li>
 </ol>
 </div>
 <div class="tabbed-block">
-<p>Pass the allowed origin when starting the container:</p>
+<p>Pass the allowed origin and context length when starting the container:</p>
 <div class="highlight"><pre><span></span><code>docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-e<span class="w"> </span><span class="nv">OLLAMA_ORIGINS</span><span class="o">=</span>https://web.geolibre.app<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">OLLAMA_CONTEXT_LENGTH</span><span class="o">=</span><span class="m">16384</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-p<span class="w"> </span><span class="m">11434</span>:11434<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>ollama/ollama
 </code></pre></div>
@@ -4115,6 +4145,24 @@ exact origin shown in GeoLibre's error message, including its scheme and port,
 for example <code>http://192.168.1.98:4000</code>. This is an Ollama server permission and
 cannot be enabled automatically by a web page. See Ollama's
 <a href="https://docs.ollama.com/faq#how-can-i-allow-additional-web-origins-to-access-ollama">official server configuration and web-origin instructions</a>.</p>
+<h3 id="ollama-context-length">Ollama context length<a class="headerlink" href="#ollama-context-length" title="Permanent link">&para;</a></h3>
+<p>GeoLibre talks to Ollama through its OpenAI-compatible <code>/v1</code> endpoint, which has
+no per-request context-size (<code>num_ctx</code>) parameter. Models therefore run with the
+Ollama server's default context length (often <code>4096</code> tokens on CPU or GPUs with
+less than 24 GB of VRAM).</p>
+<p>Because the assistant sends its system prompt and tool schemas with every turn
+(roughly 8,000 to 10,000 tokens before conversation history), a 4,096-token
+context window causes Ollama to silently truncate the prompt. Ollama trims older
+conversation history first, and when the system prompt and tool definitions
+still do not fit, they are truncated too and the model answers as a plain chat
+model without calling any tools.</p>
+<p>Set <code>OLLAMA_CONTEXT_LENGTH=16384</code> (or higher for longer multi-turn sessions) on
+your Ollama server and restart Ollama (this applies to both the desktop app and
+the web app). Alternatively, bake a larger context into a custom model with
+<code>PARAMETER num_ctx 16384</code> in its <code>Modelfile</code>. If the running model reported by
+Ollama's <code>/api/ps</code> has a smaller context window than GeoLibre's estimated
+prompt, the assistant displays a warning in the transcript with a recommended
+<code>OLLAMA_CONTEXT_LENGTH</code> value.</p>
 <h3 id="managed-ai-in-a-password-protected-docker-deployment">Managed AI in a password-protected Docker deployment<a class="headerlink" href="#managed-ai-in-a-password-protected-docker-deployment" title="Permanent link">&para;</a></h3>
 <p>A deployment operator can provide AI without distributing provider API keys.
 In this configuration, the browser calls the same-origin <code>/ai</code> route. Docker's
