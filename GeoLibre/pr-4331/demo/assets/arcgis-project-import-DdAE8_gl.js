@@ -1,0 +1,1 @@
+export{t as arcgisWorkspaceIdentity,n as countArcgisUnloadedLayers,r as dropArcgisImportLayers,i as importArcgisProject,a as pruneArcgisImportGroups,o as readArcgisProject}from"./arcgis-project-import-C4OSaHZR.js";
