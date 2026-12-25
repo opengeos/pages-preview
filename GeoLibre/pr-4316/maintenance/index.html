@@ -4550,16 +4550,17 @@ wrapper goes back to covering the Measure/Colorbar/Legend/HTML/Bookmark panels
 (#2530).</p>
 <p><code>lidar-measure-mirror.ts</code> draws the Measure tool's line/polygon into that same
 overlay (<code>LidarControl.getDeckOverlay()</code>) with <code>depthTest: false</code>, the trick the
-plugin's own cross-section line uses to sit above the points. It is added with
-<code>addLayer(id, layer, { overlay: true })</code> (0.21+), which draws it after every
-point cloud chunk, including chunks that stream in later; the point cloud
-annotator's highlight, box and vector layers use the same flag. One thing is not
-compiler checked: the geometry is read from the MapLibre/Mapbox <code>geojson</code>
-source's <code>_data</code> field, since neither library exposes a public reader. Losing it
-costs only the mirror — the measured line goes back to being hidden inside the
-cloud, which is what #2533 was. <code>tests/upstream-contracts.test.ts</code> checks both
-shapes against the real libraries (a real MapLibre <code>GeoJSONSource</code>, and the
-mapbox-gl bundle's <code>setData</code>).</p>
+plugin's own cross-section line uses to sit above the points. The Measure and
+LiDAR modules are in the first view, so deck.gl loads only once both panels are
+open. The line is added with <code>addLayer(id, layer, { overlay: true })</code> (0.21+),
+which draws it after every point cloud chunk, including chunks that stream in
+later; the point cloud annotator's highlight, box and vector layers use the same
+flag. One thing is not compiler checked: the geometry is read from the
+MapLibre/Mapbox <code>geojson</code> source's <code>_data</code> field, since neither library exposes a
+public reader. Losing it costs only the mirror — the measured line goes back to
+being hidden inside the cloud, which is what #2533 was.
+<code>tests/upstream-contracts.test.ts</code> checks both shapes against the real libraries
+(a real MapLibre <code>GeoJSONSource</code>, and the mapbox-gl bundle's <code>setData</code>).</p>
 <p>The <strong>class</strong> is a hand-kept copy of the package's <code>DECK_CANVAS_CLASS</code>, not an
 import: <code>maplibre-gl-lidar</code> builds into its own lazy chunk, and importing even
 this one string would pull that chunk onto the startup path.
@@ -5695,21 +5696,21 @@ render when a deployment configures one.</p>
 </tr>
 <tr>
 <td><code>firstView.rawBytes</code></td>
-<td>10.5 MiB, minified</td>
-<td>~10.43 MiB</td>
+<td>9.5 MiB, minified</td>
+<td>~9.44 MiB</td>
 </tr>
 <tr>
 <td><code>firstView.gzipBytes</code></td>
-<td>3.25 MiB, gzip level 9</td>
-<td>~3.23 MiB</td>
+<td>3 MiB, gzip level 9</td>
+<td>~2.96 MiB</td>
 </tr>
 </tbody>
 </table>
 <p>The first-view budgets are the measured size rounded up to the next quarter
-MiB, so they act as a tight ratchet: about 0.6% raw and 0.5% gzip headroom on
+MiB, so they act as a tight ratchet: about 0.6% raw and 1.4% gzip headroom on
 the report's figures when set. The Tauri, embed, store and no-CDN builds measured
-the same or smaller. When a change makes the first view smaller, lower them in
-the same PR.</p>
+the same or smaller before deck.gl left the first view. When a change makes the
+first view smaller, lower them in the same PR.</p>
 <p>Gzip is the closer proxy for what a browser downloads; raw is what it parses.
 Most regressions trip both, because they come from a chunk-grouping change
 that drags a whole lazy package (Cesium, DuckDB, a <code>maplibre-gl-*</code> plugin) onto
