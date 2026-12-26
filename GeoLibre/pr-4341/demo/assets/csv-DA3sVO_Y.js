@@ -1,0 +1,1 @@
+function r(e){const t=String(e);return/[",\r\n]/.test(t)?`"${t.replace(/"/g,'""')}"`:t}var n=/^[+-](?:\d[\d.,]*|[.,]\d+)(?:e[+-]?\d+)?$/i;function s(e){return/^[=+\-@\t\r]/.test(e)&&!n.test(e)?`'${e}`:e}export{s as n,r as t};
