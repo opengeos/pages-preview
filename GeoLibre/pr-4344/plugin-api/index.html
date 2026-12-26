@@ -2707,6 +2707,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#recording-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording the map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#shared-projection-library" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -4406,6 +4417,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#recording-the-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording the map
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#shared-projection-library" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -5556,6 +5578,16 @@
 <span class="w">  </span><span class="nx">getDeckGL</span><span class="o">?:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">GeoLibreDeckGL</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="c1">// This plugin's layers on the shared interleaved deck.gl overlay (see below).</span>
 <span class="w">  </span><span class="nx">setDeckLayers</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">layers</span><span class="o">:</span><span class="w"> </span><span class="kt">import</span><span class="p">(</span><span class="s2">"@deck.gl/core"</span><span class="p">).</span><span class="nx">Layer</span><span class="p">[])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">  </span><span class="c1">// Record the live map to a video (see "Recording the map" below).</span>
+<span class="w">  </span><span class="nx">startMapRecording</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">options</span><span class="o">?:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">fps?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">title?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">caption?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">maxSeconds?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">  </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="p">{</span>
+<span class="w">    </span><span class="nx">stop</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">GeoLibreMapRecording</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">finished</span><span class="o">:</span><span class="w"> </span><span class="kt">Promise</span><span class="o">&lt;</span><span class="nx">GeoLibreMapRecording</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="nx">getProj4</span><span class="o">?:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">Proj4</span><span class="o">&gt;</span><span class="p">;</span>
 <span class="w">  </span><span class="c1">// The host's own maplibre-gl-lidar module (see "Point cloud layers" below).</span>
 <span class="w">  </span><span class="nx">getMaplibreGlLidar</span><span class="o">?:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="k">import</span><span class="p">(</span><span class="s2">"maplibre-gl-lidar"</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
@@ -5918,6 +5950,23 @@ submitting the change. If you also touched pages under <code>docs/</code>, build
 <span class="c1">// Animate by calling it again with updated layers; clear with app.setDeckLayers?.([]).</span>
 </code></pre></div>
 <p>Each call replaces the plugin's previous list. Layers draw after the built-in producers, in the order given, are scoped to the calling plugin (one plugin cannot change another's), and are removed when the plugin deactivates. Do not create an interleaved <code>MapboxOverlay</code> of your own: deck.gl keeps one interleaved Deck per map, so a second overlay makes every other plugin's interleaved layers disappear (see #1149). Layer ids must be unique across the whole overlay (deck.gl matches layers by id alone), so prefix them with your plugin id; a layer whose id is already drawn by another plugin, by a built-in producer, or earlier in your own list is skipped with a warning. Where the renderer has no interleaved overlay (the ArcGIS 3D global view) the layers are kept but nothing is drawn.</p>
+<h3 id="recording-the-map">Recording the map<a class="headerlink" href="#recording-the-map" title="Permanent link">&para;</a></h3>
+<p><code>app.startMapRecording(options)</code> records the live map to a video, with the same recorder as <strong>Controls → Record video…</strong>. It captures the map canvas, including layers drawn with <code>app.setDeckLayers</code>, but not HTML panels:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">recording</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">startMapRecording</span><span class="o">?</span><span class="p">.({</span><span class="w"> </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s2">"Morning peak"</span><span class="p">,</span><span class="w"> </span><span class="nx">maxSeconds</span><span class="o">:</span><span class="w"> </span><span class="kt">20</span><span class="w"> </span><span class="p">});</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">recording</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">playMyAnimation</span><span class="p">();</span><span class="w"> </span><span class="c1">// capture has begun</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">blob</span><span class="p">,</span><span class="w"> </span><span class="nx">extension</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">recording</span><span class="p">.</span><span class="nx">finished</span><span class="p">;</span><span class="w"> </span><span class="c1">// or: await recording.stop()</span>
+<span class="w">  </span><span class="k">await</span><span class="w"> </span><span class="nx">uploadSomewhere</span><span class="p">(</span><span class="nx">blob</span><span class="p">,</span><span class="w"> </span><span class="sb">`peak.</span><span class="si">${</span><span class="nx">extension</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>Options.</strong> <code>fps</code> is 10 to 60 (default 30). <code>title</code> and <code>caption</code> are burned into the video. The recording stops by itself after <code>maxSeconds</code>: 60 by default, 1 to 120, because the video is held in memory (about 90 MB a minute).</li>
+<li><strong>Ending.</strong> A recording can end before the plugin calls <code>stop()</code>: after <code>maxSeconds</code>, when the user presses <strong>Stop</strong>, when the plugin deactivates, or when the map renderer changes. <code>finished</code> settles in every case: it resolves with the same <code>{ blob, mimeType, extension }</code> as <code>stop()</code> (which can still be called afterwards) when recording ends by any of those means, and both reject when recording fails partway, for example in the video encoder. The <code>blob</code> is empty when the recording ended before its first frame. The browser draws no frames in a hidden tab, so the picture stands still there while <code>maxSeconds</code> keeps running.</li>
+<li><strong>Saving.</strong> GeoLibre does not save the video; the plugin decides what to do with the <code>Blob</code>.</li>
+<li><strong>Indicator.</strong> While a plugin records, GeoLibre shows the plugin's name, the elapsed time, and a <strong>Stop</strong> button. The API has no option to hide it.</li>
+<li><strong>One at a time.</strong> The promise rejects while another recording runs, whether from a plugin or from the Record video dialog. It also rejects when the browser cannot record the map, when the recording is stopped before capture begins, and for a plugin that is not active.</li>
+</ul>
+<p>Sandboxed plugins do not have this method.</p>
 <h3 id="shared-projection-library">Shared projection library<a class="headerlink" href="#shared-projection-library" title="Permanent link">&para;</a></h3>
 <p>External plugins can use <code>app.getProj4()</code> to resolve the host's proj4 module
 namespace. Its <code>default</code> export is the callable library:</p>
