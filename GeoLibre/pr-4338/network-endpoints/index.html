@@ -4126,6 +4126,12 @@ so and skips the relay; the table notes those cases.</p>
 <td>Direct</td>
 </tr>
 <tr>
+<td>Google Sheets (Delimited Text Layer)</td>
+<td><code>docs.google.com</code>, which sends the rows from a host under <code>googleusercontent.com</code>. A sheet that is not shared leads to Google's sign-in page (<code>accounts.google.com</code>) instead, which GeoLibre cannot read. Only for a sheet whose link the user adds, and again when its layer is refreshed.</td>
+<td>All</td>
+<td>Direct</td>
+</tr>
+<tr>
 <td>AI assistant</td>
 <td>The provider the user configures: Google Gemini (<code>generativelanguage.googleapis.com</code>), Anthropic (<code>api.anthropic.com</code>), OpenAI (<code>api.openai.com</code>), OpenRouter (<code>openrouter.ai</code>), Vercel AI Gateway (<code>ai-gateway.vercel.sh</code>), Amazon Bedrock (<code>bedrock-runtime.&lt;region&gt;.amazonaws.com</code>), a local Ollama, or any OpenAI-compatible URL. Web search uses <code>api.duckduckgo.com</code> or Tavily (<code>api.tavily.com</code>) when enabled. Or the operator's <code>/ai</code> proxy (see <code>ai.geolibre.app</code> above).</td>
 <td>All</td>

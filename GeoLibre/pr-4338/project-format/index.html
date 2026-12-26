@@ -4502,9 +4502,9 @@ restrict broader views with <code>allowed_roles</code> / <code>allowed_users</co
 authentication, and use database roles/grants whenever a user holds a direct
 libpq DSN (the sidecar accepts the connection string from the client and holds
 no database credentials of its own).</p>
-<p>For WFS GetFeature and GeoJSON URL layers, <code>metadata.refresh</code> can persist an
-optional auto-refresh interval. <code>intervalMs</code> can be any positive interval in
-milliseconds:</p>
+<p>For WFS GetFeature, GeoJSON URL, and delimited text URL layers,
+<code>metadata.refresh</code> can persist an optional auto-refresh interval. <code>intervalMs</code>
+can be any positive interval in milliseconds:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"refresh"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"intervalMs"</span><span class="p">:</span><span class="w"> </span><span class="mi">60000</span><span class="w"> </span><span class="p">}</span>
