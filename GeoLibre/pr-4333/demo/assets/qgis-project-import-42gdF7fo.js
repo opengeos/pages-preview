@@ -1,1 +1,0 @@
-export{t as GEOPACKAGE_TABLE_ROW_LIMIT,n as MAX_REMOTE_VECTOR_BYTES,r as QGIS_STYLE_NOTE_CODES,i as REMOTE_DOWNLOAD_TIMEOUT_MS,a as REMOTE_READ_TIMEOUT_MS,o as importQgisProject,s as materializeQgisFormRelations,c as materializeQgisRemoteLayers,l as withTimeout}from"./qgis-project-import-CNeGRmph.js";
