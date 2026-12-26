@@ -1,1 +1,0 @@
-import{m}from"./plugin-ids-DfuQb75Y.js";import{n as a,t as o}from"./maplibre-dynamical-DOsK7Swu.js";export{m as DYNAMICAL_PLUGIN_ID,a as default,a as maplibreDynamicalPlugin,o as followDynamicalArrows};
