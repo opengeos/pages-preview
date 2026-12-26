@@ -1,0 +1,1 @@
+export{t as createXyzTileUrlTemplate,n as fetchNativeWmsBytes,r as hasXyzTilePlaceholders,i as normalizeTileUrlTemplate,a as parseXyzTileJson,o as registerXyzTileProtocol,s as resolveProjectXyzLayers,c as resolveXyzTileUrlTemplate,l as routeWmsLayerThroughNativeProtocol}from"./xyz-url-DEM3m_qU.js";
