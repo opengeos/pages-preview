@@ -1,1 +1,0 @@
-var a="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",t="__story_start__",s="__story_end__";function n(r,_){return r==="black"?"#000000":r==="blank"?_==="light"?"#fafafa":"#444444":null}var o={center:[0,20],zoom:.6,pitch:0,bearing:0};export{n as a,t as i,o as n,a as r,s as t};
