@@ -1,1 +1,0 @@
-var r=class extends Error{constructor(e="Layer selection cancelled."){super(e),this.name="VectorLayerSelectionCancelledError"}};function n(e){return e instanceof r||e instanceof Error&&e.name==="VectorLayerSelectionCancelledError"}export{n,r as t};
