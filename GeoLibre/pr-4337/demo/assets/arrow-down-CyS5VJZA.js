@@ -1,1 +1,0 @@
-import{t as a}from"./createLucideIcon-CaGgaOzR.js";var e={name:"arrow-down",size:24,node:[["path",{d:"M12 5v14",key:"s699le"}],["path",{d:"m19 12-7 7-7-7",key:"1idqje"}]]};e.node;var o=a(e);export{o as t};
