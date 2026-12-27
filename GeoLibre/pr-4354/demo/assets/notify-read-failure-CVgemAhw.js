@@ -1,1 +1,0 @@
-import{t as o}from"./i18next-D4w1arVQ.js";import{n as t}from"./notify-DVbzfI_2.js";function a(i,e){const n=i.split(/[\\/]/).pop()||i;t.warning(o.t("notifications.fileReadFailed",{name:n}),{description:e instanceof Error?e.message:void 0,dedupeKey:`file-read:${i}`})}export{a as t};
