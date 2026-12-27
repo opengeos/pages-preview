@@ -3944,7 +3944,8 @@
 <li><strong>Copy public URL</strong> appears next to <strong>Copy URI</strong>.</li>
 </ul>
 <p>A plain base applies only when the connection names exactly one bucket. If it covers several, put <code>{bucket}</code> where the bucket name belongs, e.g. <code>https://cdn.example.com/{bucket}</code>.</p>
-<p>Public URLs are read without signing, so the public address needs its own <a href="#cors-for-private-buckets-web-app">CORS rule</a>. The setting does not make a bucket public, and layers already on the map keep the URL they were added with.</p>
+<p>Public URLs are read without signing, so the public address needs its own <a href="#cors-for-private-buckets-web-app">CORS rule</a>. GeoLibre does not fall back to the connection when a public read fails, since that would leave a layer that loads for you but not for the people you share it with. If files in the bucket are not public at that address, leave the base blank. The web app needs an <code>https://</code> address; <code>http://</code> works only in the desktop app or a local build.</p>
+<p>The setting does not make a bucket public, and layers already on the map keep the URL they were added with.</p>
 <h2 id="default-s3-browser-location">Default S3 Browser location<a class="headerlink" href="#default-s3-browser-location" title="Permanent link">&para;</a></h2>
 <p><strong>Settings → Cloud Storage → Default S3 Browser location</strong> (e.g. <code>s3://my-bucket/data/</code>) is where the S3 Browser opens. You can also browse to a folder and click <strong>Set as default</strong> in the browser. The setting is saved with your app settings. When it is blank, the browser reopens the last location you browsed.</p>
 <h2 id="s3-browser">S3 Browser<a class="headerlink" href="#s3-browser" title="Permanent link">&para;</a></h2>
