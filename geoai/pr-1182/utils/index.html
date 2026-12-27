@@ -32393,7 +32393,9 @@ export_geotiff_tiles('image.tif', 'output/', 'labels.tif',
 <span class="normal">2675</span>
 <span class="normal">2676</span>
 <span class="normal">2677</span>
-<span class="normal">2678</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_geotiff_tiles</span><span class="p">(</span>
+<span class="normal">2678</span>
+<span class="normal">2679</span>
+<span class="normal">2680</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_geotiff_tiles</span><span class="p">(</span>
     <span class="n">in_raster</span><span class="p">,</span>
     <span class="n">out_folder</span><span class="p">,</span>
     <span class="n">in_class_data</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -32506,9 +32508,11 @@ export_geotiff_tiles('image.tif', 'output/', 'labels.tif',
                 <span class="s2">"stride parameter is ignored when using tiling_strategy='flipnslide'. "</span>
                 <span class="s2">"FlipnSlide uses its own stride pattern (tile_size/2)."</span>
             <span class="p">)</span>
-        <span class="k">if</span> <span class="n">validated_class_to_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="s2">"class_to_id is ignored when using tiling_strategy='flipnslide'."</span>
+        <span class="k">if</span> <span class="n">validated_class_to_id</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">remap_classes</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="s2">"class_to_id and remap_classes=False are not supported with "</span>
+                <span class="s2">"tiling_strategy='flipnslide'. Use tiling_strategy='grid' "</span>
+                <span class="s2">"for explicit or preserved class ID mappings."</span>
             <span class="p">)</span>
 
         <span class="c1"># Use the dedicated FlipnSlide export function</span>
@@ -33539,9 +33543,7 @@ or if counts don't match when using masks_folder with match_by_name=False.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/utils/training.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2681</span>
-<span class="normal">2682</span>
-<span class="normal">2683</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">2683</span>
 <span class="normal">2684</span>
 <span class="normal">2685</span>
 <span class="normal">2686</span>
@@ -34085,7 +34087,9 @@ or if counts don't match when using masks_folder with match_by_name=False.</p>
 <span class="normal">3224</span>
 <span class="normal">3225</span>
 <span class="normal">3226</span>
-<span class="normal">3227</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_geotiff_tiles_batch</span><span class="p">(</span>
+<span class="normal">3227</span>
+<span class="normal">3228</span>
+<span class="normal">3229</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_geotiff_tiles_batch</span><span class="p">(</span>
     <span class="n">images_folder</span><span class="p">,</span>
     <span class="n">masks_folder</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
     <span class="n">masks_file</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -35108,28 +35112,7 @@ Ignored when <code>class_to_id</code> is provided. Defaults to True.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/utils/training.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3704</span>
-<span class="normal">3705</span>
-<span class="normal">3706</span>
-<span class="normal">3707</span>
-<span class="normal">3708</span>
-<span class="normal">3709</span>
-<span class="normal">3710</span>
-<span class="normal">3711</span>
-<span class="normal">3712</span>
-<span class="normal">3713</span>
-<span class="normal">3714</span>
-<span class="normal">3715</span>
-<span class="normal">3716</span>
-<span class="normal">3717</span>
-<span class="normal">3718</span>
-<span class="normal">3719</span>
-<span class="normal">3720</span>
-<span class="normal">3721</span>
-<span class="normal">3722</span>
-<span class="normal">3723</span>
-<span class="normal">3724</span>
-<span class="normal">3725</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">3725</span>
 <span class="normal">3726</span>
 <span class="normal">3727</span>
 <span class="normal">3728</span>
@@ -36050,7 +36033,28 @@ Ignored when <code>class_to_id</code> is provided. Defaults to True.</p>
 <span class="normal">4643</span>
 <span class="normal">4644</span>
 <span class="normal">4645</span>
-<span class="normal">4646</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_training_data</span><span class="p">(</span>
+<span class="normal">4646</span>
+<span class="normal">4647</span>
+<span class="normal">4648</span>
+<span class="normal">4649</span>
+<span class="normal">4650</span>
+<span class="normal">4651</span>
+<span class="normal">4652</span>
+<span class="normal">4653</span>
+<span class="normal">4654</span>
+<span class="normal">4655</span>
+<span class="normal">4656</span>
+<span class="normal">4657</span>
+<span class="normal">4658</span>
+<span class="normal">4659</span>
+<span class="normal">4660</span>
+<span class="normal">4661</span>
+<span class="normal">4662</span>
+<span class="normal">4663</span>
+<span class="normal">4664</span>
+<span class="normal">4665</span>
+<span class="normal">4666</span>
+<span class="normal">4667</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">export_training_data</span><span class="p">(</span>
     <span class="n">in_raster</span><span class="p">,</span>
     <span class="n">out_folder</span><span class="p">,</span>
     <span class="n">in_class_data</span><span class="p">,</span>
@@ -38202,28 +38206,7 @@ optionally tile files are copied or symlinked into <code>train/</code>,
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/utils/training.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4818</span>
-<span class="normal">4819</span>
-<span class="normal">4820</span>
-<span class="normal">4821</span>
-<span class="normal">4822</span>
-<span class="normal">4823</span>
-<span class="normal">4824</span>
-<span class="normal">4825</span>
-<span class="normal">4826</span>
-<span class="normal">4827</span>
-<span class="normal">4828</span>
-<span class="normal">4829</span>
-<span class="normal">4830</span>
-<span class="normal">4831</span>
-<span class="normal">4832</span>
-<span class="normal">4833</span>
-<span class="normal">4834</span>
-<span class="normal">4835</span>
-<span class="normal">4836</span>
-<span class="normal">4837</span>
-<span class="normal">4838</span>
-<span class="normal">4839</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">4839</span>
 <span class="normal">4840</span>
 <span class="normal">4841</span>
 <span class="normal">4842</span>
@@ -38659,7 +38642,28 @@ optionally tile files are copied or symlinked into <code>train/</code>,
 <span class="normal">5272</span>
 <span class="normal">5273</span>
 <span class="normal">5274</span>
-<span class="normal">5275</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">spatial_train_val_test_split</span><span class="p">(</span>
+<span class="normal">5275</span>
+<span class="normal">5276</span>
+<span class="normal">5277</span>
+<span class="normal">5278</span>
+<span class="normal">5279</span>
+<span class="normal">5280</span>
+<span class="normal">5281</span>
+<span class="normal">5282</span>
+<span class="normal">5283</span>
+<span class="normal">5284</span>
+<span class="normal">5285</span>
+<span class="normal">5286</span>
+<span class="normal">5287</span>
+<span class="normal">5288</span>
+<span class="normal">5289</span>
+<span class="normal">5290</span>
+<span class="normal">5291</span>
+<span class="normal">5292</span>
+<span class="normal">5293</span>
+<span class="normal">5294</span>
+<span class="normal">5295</span>
+<span class="normal">5296</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">spatial_train_val_test_split</span><span class="p">(</span>
     <span class="n">tile_paths</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="n">split_ratios</span><span class="p">:</span> <span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">),</span>
     <span class="n">method</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"block"</span><span class="p">,</span>
@@ -39371,28 +39375,7 @@ transform coefficients. Defaults to <code>1e-6</code>.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/utils/training.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5278</span>
-<span class="normal">5279</span>
-<span class="normal">5280</span>
-<span class="normal">5281</span>
-<span class="normal">5282</span>
-<span class="normal">5283</span>
-<span class="normal">5284</span>
-<span class="normal">5285</span>
-<span class="normal">5286</span>
-<span class="normal">5287</span>
-<span class="normal">5288</span>
-<span class="normal">5289</span>
-<span class="normal">5290</span>
-<span class="normal">5291</span>
-<span class="normal">5292</span>
-<span class="normal">5293</span>
-<span class="normal">5294</span>
-<span class="normal">5295</span>
-<span class="normal">5296</span>
-<span class="normal">5297</span>
-<span class="normal">5298</span>
-<span class="normal">5299</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">5299</span>
 <span class="normal">5300</span>
 <span class="normal">5301</span>
 <span class="normal">5302</span>
@@ -40111,7 +40094,28 @@ transform coefficients. Defaults to <code>1e-6</code>.</p>
 <span class="normal">6015</span>
 <span class="normal">6016</span>
 <span class="normal">6017</span>
-<span class="normal">6018</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate_training_dataset</span><span class="p">(</span>
+<span class="normal">6018</span>
+<span class="normal">6019</span>
+<span class="normal">6020</span>
+<span class="normal">6021</span>
+<span class="normal">6022</span>
+<span class="normal">6023</span>
+<span class="normal">6024</span>
+<span class="normal">6025</span>
+<span class="normal">6026</span>
+<span class="normal">6027</span>
+<span class="normal">6028</span>
+<span class="normal">6029</span>
+<span class="normal">6030</span>
+<span class="normal">6031</span>
+<span class="normal">6032</span>
+<span class="normal">6033</span>
+<span class="normal">6034</span>
+<span class="normal">6035</span>
+<span class="normal">6036</span>
+<span class="normal">6037</span>
+<span class="normal">6038</span>
+<span class="normal">6039</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">validate_training_dataset</span><span class="p">(</span>
     <span class="n">images_dir</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">],</span>
     <span class="n">labels_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">annotations_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
