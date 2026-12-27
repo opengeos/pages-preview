@@ -4268,15 +4268,19 @@ provider. Your choice is remembered across sessions.</p>
 <strong>Default</strong>, <strong>Low</strong>, <strong>Medium</strong>, <strong>High</strong>, or <strong>Extra high</strong>. Higher levels can
 help with complex, multi-step GIS tasks, but replies take longer and use more
 tokens. <strong>Default</strong> sends no level, so the model uses its own.</p>
-<p>The levels a model accepts vary:</p>
+<p>The levels a model accepts vary. For the <strong>Google Gemini</strong>, <strong>Anthropic</strong>, and
+<strong>Amazon Bedrock</strong> providers, GeoLibre adjusts the level to the model:</p>
 <ul>
-<li><strong>Extra high</strong> is sent as <strong>High</strong> to Gemini 3 models and Claude 4.6 models,
-  which have no higher level.</li>
-<li>Gemini 2 models, Claude models before 4.6, and Bedrock models other than Claude
-  are sent no level.</li>
-<li>For other models the level is sent as chosen. If the provider rejects it, set
-  the profile back to <strong>Default</strong>.</li>
+<li><strong>Extra high</strong> is sent as <strong>High</strong> to models whose levels stop there: Gemini 3,
+  Gemini 4 Carbon, Claude 4.6, Claude Opus 4.5, and Claude Mythos Preview. The
+  Gemini <code>-latest</code> aliases are treated the same way.</li>
+<li>Gemini 2 models, Claude models before 4.6 (except Opus 4.5), and Bedrock models
+  other than Claude are sent no level.</li>
+<li>Any other model is sent the level as chosen.</li>
 </ul>
+<p>Every other provider, including gateways such as OpenRouter, is always sent the
+level as chosen, whichever model you use. If a provider rejects the level, set the
+profile back to <strong>Default</strong>.</p>
 <p>The <strong>WebGPU</strong> provider has no reasoning effort setting.</p>
 <h3 id="reading-keys-from-your-system-environment-desktop">Reading keys from your system environment (desktop)<a class="headerlink" href="#reading-keys-from-your-system-environment-desktop" title="Permanent link">&para;</a></h3>
 <p>On the <strong>desktop app</strong>, GeoLibre also reads the assistant's keys directly from
