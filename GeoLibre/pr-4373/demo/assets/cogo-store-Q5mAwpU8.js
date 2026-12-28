@@ -1,0 +1,1 @@
+import{t as s}from"./react-SOx5tc7C.js";var r=s(e=>({open:!1,seed:null,request:0,openCogo:(o=null)=>e(l=>({open:!0,seed:o,request:l.request+1})),closeCogo:()=>e({open:!1,seed:null})}));export{r as t};
