@@ -4035,12 +4035,12 @@ file contents do not change.</p>
 <tr>
 <td><code>mapLayout</code></td>
 <td>object</td>
-<td>Optional multi-map grid (<code>rows</code>, <code>cols</code>, <code>syncView</code>, optional <code>syncLayers</code>); omitted for a single map</td>
+<td>Optional multi-map grid (<code>rows</code>, <code>cols</code>, <code>syncView</code>, optional <code>syncLayers</code>, optional <code>emptyCells</code>: how many of the last cells have no pane); omitted for a single map</td>
 </tr>
 <tr>
 <td><code>secondaryMapViews</code></td>
 <td>array</td>
-<td>Optional panes past the primary one, each with its own camera, <code>layerVisibility</code>, and optional <code>layerStyles</code> (<code>opacity</code>, <code>fillColor</code>, <code>strokeColor</code>); omitted for a single map</td>
+<td>Optional panes past the primary one, each with its own camera, <code>layerVisibility</code>, optional <code>layerStyles</code> (<code>opacity</code>, <code>fillColor</code>, <code>strokeColor</code>), and optional <code>layerFilters</code> (layer id → <a href="#layer-object">quick filters</a> that pane applies on top of the layer's own, as small multiples do); omitted for a single map</td>
 </tr>
 <tr>
 <td><code>primaryMapLabel</code></td>
