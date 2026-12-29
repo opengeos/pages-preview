@@ -5489,17 +5489,29 @@ duration. Password length is never below 8.</p>
   sign-in after the upgrade.</li>
 <li><strong>Administrator re-authentication:</strong> when the organization sets
   <code>adminReauthSeconds</code>, administrator mutations (organization settings,
-  members, invitations, security policy) from a credential whose sign-in is
-  older than that return <code>401 {"error":"reauthentication_required"}</code> with
+  members, invitations, security policy, and administrator-privileged
+  mutations, publications, or transfers of organization projects) from a
+  credential whose sign-in is older than that return
+  <code>401 {"error":"reauthentication_required"}</code> with
   <code>WWW-Authenticate: Bearer error="insufficient_user_authentication",
-  max_age="&lt;seconds&gt;"</code> (RFC 9470). Sign in again to continue. Reads are not
-  affected.</li>
+  max_age="&lt;seconds&gt;"</code> (RFC 9470). Sign in again to continue. Reads and
+  ordinary member/creator edits are not affected.</li>
 <li><strong>Administrator IP allowlist:</strong> when <code>adminIpAllowlist</code> is non-empty, every
-  administrator route of that organization from an address outside it returns
-  <code>403 administrative access is not allowed from this network</code>. The client
+  administrator route of that organization and every direct project or group
+  action relying on administrator authority (such as managing, publishing,
+  transferring, or reading another member's private organization project, or
+  publishing publicly under a restricted <code>publicSharingPolicy</code> or sharing with
+  external groups) from an address outside it returns
+  <code>403 administrative access is not allowed from this network</code>. Multi-item
+  listings (<code>GET /api/organizations/{id}/projects</code>,
+  <code>GET /api/projects?shared_with_me=true</code>, <code>GET /api/shares</code>) still return
+  <code>200</code> with administrator-only items omitted so ordinary member and creator
+  access is preserved, and on a password-protected or expired share link of
+  another member's project an excluded administrator does not receive the
+  manager bypass (receiving <code>401</code> or <code>410</code> like a non-manager). The client
   address is the direct peer unless the peer is listed in
-  <code>GEOLIBRE_TRUSTED_PROXIES</code> (comma-separated IPs or CIDRs); then the
-  rightmost untrusted <code>X-Forwarded-For</code> entry is used.</li>
+  <code>GEOLIBRE_TRUSTED_PROXIES</code> (comma-separated IPs or CIDRs); then the rightmost
+  untrusted <code>X-Forwarded-For</code> entry is used.</li>
 </ul>
 <h3 id="post-apiaccountpassword"><code>POST /api/account/password</code><a class="headerlink" href="#post-apiaccountpassword" title="Permanent link">&para;</a></h3>
 <p>Unauthenticated. Body:

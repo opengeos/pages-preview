@@ -5939,6 +5939,7 @@ submitting the change. If you also touched pages under <code>docs/</code>, build
 </code></pre></div>
 <p>Map control plugins can optionally expose <code>getMapControlPosition()</code> and <code>setMapControlPosition()</code> so the desktop Plugins menu can move the control between map corners. Position-aware plugins should remove and recreate or re-add their control when the position changes.</p>
 <p>Plugins with serializable runtime settings can expose <code>getProjectState()</code> and <code>applyProjectState()</code> so GeoLibre can save and restore those settings in the project file. A wrapper should use these hooks to adapt upstream control APIs such as <code>getState()</code> without requiring every upstream package to implement a GeoLibre-specific interface.</p>
+<p><code>applyProjectState()</code> is also called when only the map style was reloaded, such as after a basemap change. An active plugin then gets back what its own <code>getProjectState()</code> returns, not what the project last stored, so it can redraw the sources and layers the new style dropped. It is not called when <code>getProjectState()</code> returns <code>undefined</code>. Applying the state a plugin already has should therefore be safe to repeat.</p>
 <p>Plugins that render with deck.gl should call <code>app.getDeckGL()</code> (returns a promise) to obtain GeoLibre's own deck.gl modules — <code>core</code>, <code>layers</code>, <code>aggregationLayers</code>, <code>geoLayers</code>, <code>meshLayers</code>, and <code>mapbox</code> (a <code>mapbox.MapboxOverlay</code> you create yourself must use <code>interleaved: false</code>; for interleaved rendering use <code>app.setDeckLayers</code>, below). Render on the host's single deck.gl instance rather than bundling a second copy: deck.gl and luma.gl throw on a version mismatch and share global singletons, so a bundled copy fails to render. Call it with optional chaining (<code>app.getDeckGL?.()</code>) since a host variant may not ship deck.gl.</p>
 <p>To draw deck.gl layers in the map's depth buffer alongside Google 3D Tiles, COG rasters and GeoLibre's own Deck.gl layers, hand them to the host's shared interleaved overlay with <code>app.setDeckLayers(layers)</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">deck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">app</span><span class="p">.</span><span class="nx">getDeckGL</span><span class="o">?</span><span class="p">.();</span>
@@ -7758,7 +7759,10 @@ Declare <code>runtime</code> (<code>"iframe"</code> or <code>"worker"</code>) an
   verifiable and upgrade silently only when the manifest introduces no
   unreviewed <code>assistant</code> or <code>activeByDefault</code> declarations and matches any
   pinned plugin ID; otherwise the bundle is held back as <code>"changed"</code> for
-  explicit reload approval.</li>
+  explicit reload approval. A registry install that pins an announced <code>v1</code>
+  hash, for a URL with no <code>v2</code> pin, is the exception: its first load accepts
+  an <code>assistant</code> declaration, which that hash does not cover, when the hash
+  and the plugin ID match. <code>activeByDefault: true</code> is still held back.</li>
 </ul>
 
 
