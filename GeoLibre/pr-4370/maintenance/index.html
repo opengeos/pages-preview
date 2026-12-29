@@ -4941,6 +4941,14 @@ conversion). If upstream raises or lowers the ceiling, the notice fires for the
 wrong rasters; nothing errors. <code>tests/upstream-contracts.test.ts</code> checks the
 installed <code>cog-tiler.js</code> for the constant. When it fails, update the copy and
 re-check that a raster just over the new ceiling still stays blank zoomed out.</p>
+<h3 id="fontsource-variablevazirmatn-appsgeolibre-desktoppackagejson"><code>@fontsource-variable/vazirmatn</code> (<code>apps/geolibre-desktop/package.json</code>)<a class="headerlink" href="#fontsource-variablevazirmatn-appsgeolibre-desktoppackagejson" title="Permanent link">&para;</a></h3>
+<p>The Persian <code>@font-face</code> in <code>apps/geolibre-desktop/src/index.css</code> names the
+package's arabic font file and copies its <code>unicode-range</code>, because the package
+has no CSS entry point for a single subset. If the range moves and the copy does
+not, the browser asks the font for characters it lacks, or skips it for ones it
+has. After a bump, copy the arabic range from the package's <code>wght.css</code> again.
+<code>tests/upstream-contracts.test.ts</code> compares the two and checks that the file is
+still published.</p>
 <h3 id="epsg-axis-order-packagesmapsrcepsg-north-firstts">EPSG axis order (<code>packages/map/src/epsg-north-first.ts</code>)<a class="headerlink" href="#epsg-axis-order-packagesmapsrcepsg-north-firstts" title="Permanent link">&para;</a></h3>
 <p><code>resolveEpsgProjection</code> reports <code>northFirst</code> (a northing or a latitude first)
 for WMS 1.3.0 bounding boxes and GML URN positions. <code>geotiff-geokeys-to-proj4</code>
@@ -5731,8 +5739,8 @@ render when a deployment configures one.</p>
 </tr>
 <tr>
 <td><code>firstView.rawBytes</code></td>
-<td>7.25 MiB, minified</td>
-<td>~7.0 MiB</td>
+<td>7 MiB, minified</td>
+<td>~6.96 MiB</td>
 </tr>
 <tr>
 <td><code>firstView.gzipBytes</code></td>
