@@ -1,1 +1,0 @@
-import{i as t}from"./store-B1_BSJIS.js";import{S as p}from"./src-D5j9x199.js";function s(a){const r=t(i=>i.primaryRenderer),o=t(i=>i.preferences.map.projection),n=p(r,o),e=a?.current;return r==="arcgis"?n:e&&e.kind===r?e.capabilities:n}export{s as t};
