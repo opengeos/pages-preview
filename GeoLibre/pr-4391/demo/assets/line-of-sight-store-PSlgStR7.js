@@ -1,1 +1,0 @@
-import{t as n}from"./react-SOx5tc7C.js";var o=n(e=>({open:!1,seed:null,request:0,openLineOfSight:(t=null)=>e(l=>({open:!0,seed:t,request:l.request+1})),closeLineOfSight:()=>e({open:!1,seed:null})}));export{o as t};
