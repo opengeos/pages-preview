@@ -1,1 +1,0 @@
-function p(o){return o.replace(/&(?:#([0-9]+)|#[xX]([0-9a-fA-F]+)|(amp|lt|gt|quot|apos));/g,(n,t,a,r)=>{if(r)return u[r];const e=t?Number.parseInt(t,10):Number.parseInt(a??"",16);return e<=1114111?String.fromCodePoint(e):n})}var u={amp:"&",lt:"<",gt:">",quot:'"',apos:"'"};export{p as t};
