@@ -1,1 +1,0 @@
-var r=4e3;function s(e,t){return t.length>0?{type:"warning",message:`${e("layers.importStyleSuccess")} ${t.join(" ")}`}:{type:"success",message:e("layers.importStyleSuccess")}}function a(e,t){return t.reason==="invalid"?e("layers.importStyleInvalid"):t.warnings[0]??e("layers.importStyleNoMatch")}export{a as n,s as r,r as t};
