@@ -3986,6 +3986,7 @@ raster reads):</p>
 </code></pre></div>
 <h2 id="repository-layout">Repository layout<a class="headerlink" href="#repository-layout" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>apps/geolibre-desktop   # Tauri + React app (shell, composition, Tauri I/O)
+apps/geolibre-mcp-app   # Standalone MCP App map view (staged into python/)
 packages/core           # Domain types, Zustand store, project format
 packages/map            # MapLibre integration and layer sync
 packages/ui             # Tailwind + shadcn/ui primitives
@@ -4116,6 +4117,11 @@ are listed below.</p>
 <td><code>pytest</code> for the Python sidecar, gated on a <a href="../maintenance/#coverage-floors">coverage floor</a></td>
 </tr>
 <tr>
+<td>Server API tests</td>
+<td><code>npm run test:server-api:coverage</code></td>
+<td><code>pytest</code> for <code>backend/geolibre_server_api/tests</code>, gated on a <a href="../maintenance/#coverage-floors">coverage floor</a></td>
+</tr>
+<tr>
 <td>Docker tests</td>
 <td><code>npm run test:docker</code></td>
 <td><code>pytest</code> for the container's deployment and sidecar policy scripts under <code>docker/tests</code></td>
@@ -4129,9 +4135,9 @@ are listed below.</p>
 </table>
 <p>The middle of the table is grouped into two scripts, which you can also run on
 their own: <code>npm run ci:frontend</code> (i18n check through untested modules; Node only)
-and <code>npm run ci:backend</code> (backend and Docker tests; needs Python and the npm CLI
-to run the script, but no <code>npm install</code>). The steps of <code>ci:frontend</code> before the
-frontend tests have a script of their own too, <code>npm run ci:build</code>.</p>
+and <code>npm run ci:backend</code> (sidecar, server API, and Docker tests; needs Python and
+the npm CLI to run the script, but no <code>npm install</code>). The steps of <code>ci:frontend</code>
+before the frontend tests have a script of their own too, <code>npm run ci:build</code>.</p>
 <p>CI runs lint, <code>ci:build</code>, the frontend tests, <code>ci:backend</code> and <code>check:rust</code> as
 separate, parallel jobs in <code>.github/workflows/ci.yml</code> rather than one after
 another, with <code>check:shared-deps</code> and <code>typecheck:tests</code> running next to lint in
