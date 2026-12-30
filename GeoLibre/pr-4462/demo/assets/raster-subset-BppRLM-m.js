@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./tools-BfBBCbXh.js","./geolibre_wasm-v5Klgqtm.js"])))=>i.map(i=>d[i]);
+import{t as u}from"./preload-helper-BIRCEYpR.js";var a=null;function r(){return a??=u(()=>import("./tools-BfBBCbXh.js"),__vite__mapDeps([0,1]),import.meta.url).catch(t=>{throw a=null,t}),a}async function s(t,e){return(await r()).extractCogSubset(t,e)}async function n(t,e){return(await r()).extractWmsSubset(t,e)}async function o(t,e){return(await r()).extractXyzTileSubset(t,e)}export{n,o as r,s as t};
