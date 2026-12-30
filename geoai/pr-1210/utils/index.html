@@ -44737,10 +44737,7 @@ pending changes cannot be recovered.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>geoai/utils/vector.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1129</span>
-<span class="normal">1130</span>
-<span class="normal">1131</span>
-<span class="normal">1132</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1132</span>
 <span class="normal">1133</span>
 <span class="normal">1134</span>
 <span class="normal">1135</span>
@@ -44854,7 +44851,10 @@ pending changes cannot be recovered.</p>
 <span class="normal">1243</span>
 <span class="normal">1244</span>
 <span class="normal">1245</span>
-<span class="normal">1246</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_vector</span><span class="p">(</span>
+<span class="normal">1246</span>
+<span class="normal">1247</span>
+<span class="normal">1248</span>
+<span class="normal">1249</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">write_vector</span><span class="p">(</span>
     <span class="n">gdf</span><span class="p">:</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">],</span>
     <span class="n">driver</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -44948,7 +44948,7 @@ pending changes cannot be recovered.</p>
         <span class="n">gdf</span><span class="o">.</span><span class="n">to_file</span><span class="p">(</span><span class="n">out_path</span><span class="p">,</span> <span class="n">driver</span><span class="o">=</span><span class="n">resolved_driver</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">out_path</span>
 
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">use_parquet</span> <span class="ow">and</span> <span class="p">(</span><span class="n">resolved_driver</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"gpkg"</span> <span class="ow">or</span> <span class="n">ext</span> <span class="o">==</span> <span class="s2">".gpkg"</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">use_parquet</span> <span class="ow">and</span> <span class="n">resolved_driver</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="o">==</span> <span class="s2">"gpkg"</span><span class="p">:</span>
         <span class="n">_recover_geopackage</span><span class="p">(</span><span class="n">out_path</span><span class="p">)</span>
 
     <span class="c1"># Single-file formats can be written atomically inside a sibling temp</span>
