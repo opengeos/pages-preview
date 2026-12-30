@@ -1,0 +1,1 @@
+function r(t,o){let n=t[0],i=t[0];for(const e of t)e<n&&(n=e),e>i&&(i=e);let{min:f,max:l}=o;return f!=null&&l!=null&&f>l&&([f,l]=[l,f]),f!=null&&(n=f),l!=null&&(i=l),n>i&&(l==null?i=n:n=i),n===i&&(n-=1,i+=1),{min:n,max:i}}export{r as t};
