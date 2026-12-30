@@ -4222,6 +4222,11 @@ generated final policy; build-only grants do not configure its guards.</p>
 <td>Unprivileged container account used to run the bundled Python sidecar when the container starts as root. Must exist in the image and have a non-zero UID; unset defaults to <code>geolibre</code>.</td>
 </tr>
 <tr>
+<td><code>GEOLIBRE_SIDECAR_TOKEN</code></td>
+<td>unset (random per boot)</td>
+<td>Shared secret sent by nginx as <code>X-GeoLibre-Token</code> and verified by uvicorn on every <code>/sidecar/</code> request (never exposed to the browser). Unset auto-generates a fresh 32-character hex token (<code>secrets.token_hex(16)</code>) on every boot. An operator override must be non-empty and contain only <code>[A-Za-z0-9._-]</code>, or container startup fails.</td>
+</tr>
+<tr>
 <td><code>GEOLIBRE_POSTGIS_HOSTS</code></td>
 <td>unset unless needed</td>
 <td>The sidecar's PostGIS endpoints refuse every destination until this names the allowed databases, so a caller cannot aim them at hosts only the container can reach.</td>
@@ -4245,6 +4250,11 @@ generated final policy; build-only grants do not configure its guards.</p>
 <td><code>GEOLIBRE_TRUSTED_USER_HEADER</code> / <code>GEOLIBRE_TRUSTED_ROLES_HEADER</code></td>
 <td>unset (headers stripped)</td>
 <td>In Docker behind an authenticating gateway (when JWT mode is not used), names hyphenated proxy headers (no underscores; nginx ignores underscored headers by default) to forward as <code>X-GeoLibre-User</code> and <code>X-GeoLibre-Roles</code>, and enables <code>GEOLIBRE_TRUST_IDENTITY_HEADERS=1</code> on the sidecar. Unset by default so nginx strips untrusted client-supplied values and the sidecar ignores unsigned identity headers (fail closed). <strong>Security requirements:</strong> clients must not be able to reach nginx directly without passing through the authenticating gateway, header mode is only safe when the sidecar is reachable solely through that stripping proxy, and when <code>GEOLIBRE_TRUSTED_ROLES_HEADER</code> is set the gateway must unconditionally overwrite that header on every request (sending an empty value when the user has no roles) so clients cannot smuggle roles.</td>
+</tr>
+<tr>
+<td><code>GEOLIBRE_TRUSTED_TENANT_HEADER</code></td>
+<td>unset (header stripped)</td>
+<td>In Docker behind an authenticating reverse proxy or gateway, names the request header (matching <code>[A-Za-z][A-Za-z0-9_-]{0,63}</code>, for example <code>X-Auth-Request-User</code>; prefer hyphenated names because nginx ignores underscored headers by default) whose value nginx forwards to the sidecar as <code>X-GeoLibre-Tenant</code>. Unset by default so nginx strips untrusted client-supplied <code>X-GeoLibre-Tenant</code> values (and unconditionally clears <code>X-GeoLibre-Session</code>). Invalid header names fail container startup. Forwarded tenant values must match <code>^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$</code> (1 to 64 ASCII letters, digits, hyphens, or underscores, starting with a letter or digit); other values such as email addresses are rejected with HTTP 400, so map gateway identities to valid tenant IDs before forwarding. <strong>Security requirements:</strong> clients must not be able to reach nginx directly without passing through the authenticating proxy, which must strip or overwrite client-supplied values and set an authenticated, non-empty tenant value on every request. In multi-user deployments, also set <code>GEOLIBRE_MULTI_TENANT=1</code> so the sidecar rejects requests missing <code>X-GeoLibre-Tenant</code> with HTTP 400 instead of falling back to the shared default scope.</td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_ROW_HASH_SECRET</code></td>
@@ -4341,6 +4351,10 @@ least one listed capability must be granted.</p>
 <td><code>processing:run</code></td>
 </tr>
 <tr>
+<td><code>/sidecar/obia</code></td>
+<td><code>processing:run</code></td>
+</tr>
+<tr>
 <td><code>/sidecar/ml</code></td>
 <td><code>processing:run</code></td>
 </tr>
@@ -4367,10 +4381,12 @@ least one listed capability must be granted.</p>
 capabilities. If the final grant contains neither <code>processing:run</code> nor
 <code>data:add</code>, uvicorn is not started and all <code>/sidecar/</code> requests return that JSON
 403 response. <code>GEOLIBRE_DISABLE_SIDECAR=1</code> does the same regardless of the grant.</p>
-<p>When uvicorn runs, <code>/health</code>, <code>/token-check</code>, <code>/shutdown</code>, <code>/docs</code>,
-<code>/redoc</code>, and <code>/openapi.json</code> remain unguarded by capability grants. This is a
-route-family policy, not per-method authorization. Guards use nginx's normalized
-URI, including duplicate-slash merging and percent-decoded prefixes.</p>
+<p>When uvicorn runs, <code>/health</code>, <code>/token-check</code>, <code>/docs</code>, <code>/redoc</code>, and
+<code>/openapi.json</code> remain unguarded by capability grants. <code>/sidecar/shutdown</code> is
+unconditionally blocked with HTTP 403 in nginx (<code>docker/nginx.conf</code>), and the
+image sets <code>GEOLIBRE_DISABLE_SHUTDOWN=1</code> (<code>Dockerfile</code>). This is a route-family
+policy, not per-method authorization. Guards use nginx's normalized URI,
+including duplicate-slash merging and percent-decoded prefixes.</p>
 <p>The final policy also controls <code>/ai</code>: <code>ai.enabled: false</code>, or an absent
 <code>ai.enabled</code>, disables the proxy. Enabling it requires all three values:
 <code>GEOLIBRE_AI_URL=/ai</code>, <code>GEOLIBRE_AI_PROXY_URL=https://&lt;approved-origin&gt;</code>, and
