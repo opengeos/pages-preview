@@ -7132,7 +7132,18 @@ imagery with 12 spectral bands for agricultural field boundary detection.</p>
 <span class="normal">3250</span>
 <span class="normal">3251</span>
 <span class="normal">3252</span>
-<span class="normal">3253</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AgricultureFieldDelineator</span><span class="p">(</span><span class="n">ObjectDetector</span><span class="p">):</span>
+<span class="normal">3253</span>
+<span class="normal">3254</span>
+<span class="normal">3255</span>
+<span class="normal">3256</span>
+<span class="normal">3257</span>
+<span class="normal">3258</span>
+<span class="normal">3259</span>
+<span class="normal">3260</span>
+<span class="normal">3261</span>
+<span class="normal">3262</span>
+<span class="normal">3263</span>
+<span class="normal">3264</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">AgricultureFieldDelineator</span><span class="p">(</span><span class="n">ObjectDetector</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Agricultural field boundary delineation using a pre-trained Mask R-CNN model.</span>
 
@@ -7473,7 +7484,18 @@ imagery with 12 spectral bands for agricultural field boundary detection.</p>
 <span class="sd">            use_ndvi: Whether to include NDVI (None = use instance default)</span>
 <span class="sd">            filter_edges: Whether to filter out objects at the edges of the image</span>
 <span class="sd">            edge_buffer: Size of edge buffer in pixels to filter out objects</span>
-<span class="sd">            **kwargs: Additional parameters for processing</span>
+<span class="sd">            **kwargs: Additional parameters that override the instance defaults:</span>
+<span class="sd">                confidence_threshold: Minimum confidence score to keep an object</span>
+<span class="sd">                overlap: Overlap between adjacent chips, in the range [0, 1) and</span>
+<span class="sd">                    small enough to leave a stride of at least one pixel</span>
+<span class="sd">                chip_size: Size of the image chips as (height, width)</span>
+<span class="sd">                nms_iou_threshold: IoU threshold for non-maximum suppression</span>
+<span class="sd">                mask_threshold: Threshold for mask binarization</span>
+<span class="sd">                min_object_area: Minimum area in pixels to keep an object</span>
+<span class="sd">                max_object_area: Maximum area in pixels to keep an object</span>
+<span class="sd">                simplify_tolerance: Tolerance for polygon simplification</span>
+<span class="sd">                update_stats: Whether to recompute the band statistics from</span>
+<span class="sd">                    this raster first (default: True)</span>
 
 <span class="sd">        Returns:</span>
 <span class="sd">            GeoDataFrame with field boundaries</span>
@@ -8565,7 +8587,18 @@ imagery with 12 spectral bands for agricultural field boundary detection.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Additional parameters for processing</p>
+                <p>Additional parameters that override the instance defaults:
+confidence_threshold: Minimum confidence score to keep an object
+overlap: Overlap between adjacent chips, in the range [0, 1) and
+    small enough to leave a stride of at least one pixel
+chip_size: Size of the image chips as (height, width)
+nms_iou_threshold: IoU threshold for non-maximum suppression
+mask_threshold: Threshold for mask binarization
+min_object_area: Minimum area in pixels to keep an object
+max_object_area: Maximum area in pixels to keep an object
+simplify_tolerance: Tolerance for polygon simplification
+update_stats: Whether to recompute the band statistics from
+    this raster first (default: True)</p>
               </div>
             </td>
             <td>
@@ -8786,7 +8819,18 @@ imagery with 12 spectral bands for agricultural field boundary detection.</p>
 <span class="normal">3250</span>
 <span class="normal">3251</span>
 <span class="normal">3252</span>
-<span class="normal">3253</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_sentinel_raster</span><span class="p">(</span>
+<span class="normal">3253</span>
+<span class="normal">3254</span>
+<span class="normal">3255</span>
+<span class="normal">3256</span>
+<span class="normal">3257</span>
+<span class="normal">3258</span>
+<span class="normal">3259</span>
+<span class="normal">3260</span>
+<span class="normal">3261</span>
+<span class="normal">3262</span>
+<span class="normal">3263</span>
+<span class="normal">3264</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">process_sentinel_raster</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">raster_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">output_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -8808,7 +8852,18 @@ imagery with 12 spectral bands for agricultural field boundary detection.</p>
 <span class="sd">        use_ndvi: Whether to include NDVI (None = use instance default)</span>
 <span class="sd">        filter_edges: Whether to filter out objects at the edges of the image</span>
 <span class="sd">        edge_buffer: Size of edge buffer in pixels to filter out objects</span>
-<span class="sd">        **kwargs: Additional parameters for processing</span>
+<span class="sd">        **kwargs: Additional parameters that override the instance defaults:</span>
+<span class="sd">            confidence_threshold: Minimum confidence score to keep an object</span>
+<span class="sd">            overlap: Overlap between adjacent chips, in the range [0, 1) and</span>
+<span class="sd">                small enough to leave a stride of at least one pixel</span>
+<span class="sd">            chip_size: Size of the image chips as (height, width)</span>
+<span class="sd">            nms_iou_threshold: IoU threshold for non-maximum suppression</span>
+<span class="sd">            mask_threshold: Threshold for mask binarization</span>
+<span class="sd">            min_object_area: Minimum area in pixels to keep an object</span>
+<span class="sd">            max_object_area: Maximum area in pixels to keep an object</span>
+<span class="sd">            simplify_tolerance: Tolerance for polygon simplification</span>
+<span class="sd">            update_stats: Whether to recompute the band statistics from</span>
+<span class="sd">                this raster first (default: True)</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        GeoDataFrame with field boundaries</span>
@@ -14122,7 +14177,7 @@ channels for the default detector. Default is False.</p>
 <span class="sd">            simplify_tolerance: Tolerance for polygon simplification (default: self.simplify_tolerance)</span>
 <span class="sd">            mask_threshold: Threshold for mask binarization (default: self.mask_threshold)</span>
 <span class="sd">            min_object_area: Minimum area in pixels to keep an object (default: self.min_object_area)</span>
-<span class="sd">            max_object_area: Minimum area in pixels to keep an object (default: self.max_object_area)</span>
+<span class="sd">            max_object_area: Maximum area in pixels to keep an object (default: self.max_object_area)</span>
 <span class="sd">            nms_iou_threshold: IoU threshold for non-maximum suppression (default: self.nms_iou_threshold)</span>
 <span class="sd">            regularize: Whether to regularize objects to right angles (default: True)</span>
 <span class="sd">            angle_threshold: Maximum deviation from 90 degrees for regularization (default: 15)</span>
@@ -18092,7 +18147,7 @@ max_object_area: Maximum area in pixels to keep an object</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Minimum area in pixels to keep an object (default: self.max_object_area)</p>
+                <p>Maximum area in pixels to keep an object (default: self.max_object_area)</p>
               </div>
             </td>
             <td>
@@ -18420,7 +18475,7 @@ max_object_area: Maximum area in pixels to keep an object</p>
 <span class="sd">        simplify_tolerance: Tolerance for polygon simplification (default: self.simplify_tolerance)</span>
 <span class="sd">        mask_threshold: Threshold for mask binarization (default: self.mask_threshold)</span>
 <span class="sd">        min_object_area: Minimum area in pixels to keep an object (default: self.min_object_area)</span>
-<span class="sd">        max_object_area: Minimum area in pixels to keep an object (default: self.max_object_area)</span>
+<span class="sd">        max_object_area: Maximum area in pixels to keep an object (default: self.max_object_area)</span>
 <span class="sd">        nms_iou_threshold: IoU threshold for non-maximum suppression (default: self.nms_iou_threshold)</span>
 <span class="sd">        regularize: Whether to regularize objects to right angles (default: True)</span>
 <span class="sd">        angle_threshold: Maximum deviation from 90 degrees for regularization (default: 15)</span>
