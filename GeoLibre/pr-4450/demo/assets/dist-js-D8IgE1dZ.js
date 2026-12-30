@@ -1,0 +1,1 @@
+import{o as a}from"./core-DJxE_rbw.js";async function t(e={}){return typeof e=="object"&&Object.freeze(e),await a("plugin:dialog|open",{options:e})}async function n(e={}){return typeof e=="object"&&Object.freeze(e),await a("plugin:dialog|save",{options:e})}export{n,t};
