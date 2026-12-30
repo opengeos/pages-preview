@@ -1269,9 +1269,10 @@ if (Symbol.dispose) GeoTiffReader.prototype[Symbol.dispose] = GeoTiffReader.prot
 /**
  * Streaming, downsampling LiDAR reader for LAS, LAZ, and PLY point clouds.
  *
- * Keeps only the raw input bytes plus a streaming decoder cursor, allowing
- * large point clouds to be read in bounded chunks or downsampled by stride
- * without allocating all points at once.
+ * Holds an `Arc<[u8]>` of the raw input plus a persistent streaming decoder
+ * (`Box<dyn PointReader>`) so successive `read_chunk_*` calls advance forward
+ * in O(chunk) time (O(n) overall) without re-opening or re-decoding earlier
+ * points. Call `reset()` to rewind back to point 0.
  */
 export class LidarReader {
     __destroy_into_raw() {
@@ -1448,8 +1449,9 @@ export class LidarReader {
         }
     }
     /**
-     * Read a uniformly strided XYZ sample of at most `target_points` points
-     * across the entire cloud in bounded memory.
+     * Read a uniform XYZ sample of at most `target_points` points across the
+     * entire cloud in bounded memory. Uses strided sampling when the total
+     * point count is known, and deterministic reservoir sampling otherwise.
      * @param {number} target_points
      * @returns {Float64Array}
      */
@@ -1472,7 +1474,7 @@ export class LidarReader {
         }
     }
     /**
-     * Reset the chunk streaming cursor back to point 0.
+     * Reset the streaming decoder cursor back to point 0.
      */
     reset() {
         wasm.lidarreader_reset(this.__wbg_ptr);
@@ -1720,7 +1722,8 @@ export class PmtilesWriter {
         wasm.__wbg_pmtileswriter_free(ptr, 0);
     }
     /**
-     * Add one tile at `(z, x, y)`.
+     * Add one tile at `(z, x, y)`. Rejects out-of-range or duplicate `(z, x, y)`
+     * coordinates immediately.
      * @param {number} z
      * @param {number} x
      * @param {number} y
@@ -1745,7 +1748,8 @@ export class PmtilesWriter {
         }
     }
     /**
-     * Assemble and return the complete `.pmtiles` archive bytes.
+     * Assemble and return the complete `.pmtiles` archive bytes. Preserves
+     * buffered tiles if assembly fails so callers can inspect or retry.
      * @returns {Uint8Array}
      */
     finish() {
@@ -1810,13 +1814,24 @@ export class PmtilesWriter {
         }
     }
     /**
-     * Optional JSON metadata string (used for MVT archives).
+     * Optional JSON metadata string (used for MVT archives). Validated as JSON
+     * immediately so malformed metadata fails before `finish()`.
      * @param {string} metadata_json
      */
     set_metadata(metadata_json) {
-        const ptr0 = passStringToWasm0(metadata_json, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
-        const len0 = WASM_VECTOR_LEN;
-        wasm.pmtileswriter_set_metadata(this.__wbg_ptr, ptr0, len0);
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
+            const ptr0 = passStringToWasm0(metadata_json, wasm.__wbindgen_export2, wasm.__wbindgen_export3);
+            const len0 = WASM_VECTOR_LEN;
+            wasm.pmtileswriter_set_metadata(retptr, this.__wbg_ptr, ptr0, len0);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            if (r1) {
+                throw takeFromExternrefTable0(r0);
+            }
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+        }
     }
     /**
      * Number of tiles buffered so far.
@@ -3080,6 +3095,10 @@ export function morans_i(points_xy, values, distance_threshold) {
 /**
  * Fetch one tile `(z, x, y)` from an in-memory PMTiles v3 archive. Returns
  * `undefined` when the tile is not present.
+ *
+ * Tile bytes are returned verbatim as stored in the archive (they may still be
+ * compressed according to the `tile_compression` field reported by
+ * [`pmtiles_info`]).
  * @param {Uint8Array | number[]} data
  * @param {number} z
  * @param {number} x
