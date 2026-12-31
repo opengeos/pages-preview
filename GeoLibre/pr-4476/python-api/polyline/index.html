@@ -3684,6 +3684,9 @@
     <div class="doc doc-contents ">
 
         <p>Unescape double-escaped backslashes in a polyline string.</p>
+<p>A backslash is also an ordinary polyline character, so two can follow each
+other in a string that was never escaped. Escaping doubles every backslash,
+so an unpaired backslash means the string is raw and returned unchanged.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
