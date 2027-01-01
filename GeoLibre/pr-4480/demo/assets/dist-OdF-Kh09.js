@@ -1,0 +1,1 @@
+import{n as t}from"./preload-helper-BIRCEYpR.js";var r;(function(e){e.load=function(){return t(()=>import("./webdggrid-DXz4-rLn.js").then(o=>()=>o.Webdggrid.load()),[],import.meta.url)}})(r||(r={}));export{r as Webdggrid};
