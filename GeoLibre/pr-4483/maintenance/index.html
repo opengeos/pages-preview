@@ -5954,9 +5954,10 @@ output when a build actually runs. Rebuild, or delete the stale directory.</p>
 <p><strong>App icons.</strong> Every icon (desktop, MSIX, iOS, Android, PWA, Chrome extension,
   F-Droid, docs site) is drawn from
   <code>apps/geolibre-desktop/src-tauri/icons/geolibre.svg</code>. Edit the SVG, then run
-  <code>scripts/generate-icons.sh</code>; do not edit the PNG, ICO, or ICNS files, and do
-  not commit plain <code>tauri icon</code> output, which ignores the iOS and Android
-  padding the script applies.</p>
+  <code>scripts/generate-icons.sh</code> (needs <code>rsvg-convert</code>, ImageMagick 7, and
+  <code>npm install</code>); do not edit the PNG, ICO, or ICNS files, and do not commit
+  plain <code>tauri icon</code> output, which ignores the iOS and Android padding the script
+  applies.</p>
 </li>
 <li>
 <p><strong>The network endpoints page.</strong> <a href="../network-endpoints/"><code>network-endpoints.md</code></a>
