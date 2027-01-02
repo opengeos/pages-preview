@@ -4903,8 +4903,8 @@ such as <code>oauth2-proxy</code> or Authelia in front of the unmodified image i
 <a href="../self-hosting/#putting-both-behind-one-auth-layer">Self-Hosting &amp; Private Data</a>
 for a worked example that also covers the data behind it).
 Before exposing the image publicly, also set <code>GEOLIBRE_CSP_ALLOW_LOOPBACK=0</code>, so
-the page cannot connect to services on a visitor's own computer (see
-<a href="../self-hosting/">Self-Hosting &amp; Private Data</a>).</p>
+the page cannot connect over <code>http://</code> or <code>ws://</code> to services on a visitor's own
+computer (see <a href="../self-hosting/">Self-Hosting &amp; Private Data</a>).</p>
 <h4 id="clerk-sign-in-gate-optional">Clerk sign-in gate (optional)<a class="headerlink" href="#clerk-sign-in-gate-optional" title="Permanent link">&para;</a></h4>
 <p>For individual user accounts instead of one shared password, configure a Clerk
 application for the deployment domain and pass its publishable key. (If you

@@ -4220,7 +4220,7 @@ generated final policy; build-only grants do not configure its guards.</p>
 <tr>
 <td><code>GEOLIBRE_CSP_ALLOW_LOOPBACK</code></td>
 <td><code>0</code> on a public host</td>
-<td><code>0</code> or <code>false</code> removes the <code>localhost</code> and <code>127.0.0.1</code> sources from the app's Content-Security-Policy, so the page cannot connect to services on a visitor's own computer. Unset, <code>1</code>, or <code>true</code> keeps them for local development. Any other value stops the boot.</td>
+<td><code>0</code> or <code>false</code> removes the <code>localhost</code> and <code>127.0.0.1</code> sources from the app's Content-Security-Policy, so the page cannot connect over <code>http://</code> or <code>ws://</code> to services on a visitor's own computer. The policy still allows any <code>https://</code> address, including those two. Unset, <code>1</code>, or <code>true</code> keeps them for local development. Any other value stops the boot.</td>
 </tr>
 <tr>
 <td><code>GEOLIBRE_SIDECAR_USER</code></td>
@@ -4327,8 +4327,9 @@ generated final policy; build-only grants do not configure its guards.</p>
 another port. On a public host that lets the served JavaScript probe each
 visitor's loopback interface. Set <code>GEOLIBRE_CSP_ALLOW_LOOPBACK=0</code> to drop
 those allowances, and their <code>ws://</code> equivalents, for a public deployment.
-Visitors then cannot use a data server or an Ollama instance running on
-their own computer.</p>
+Visitors then cannot use a data server or an Ollama instance that runs on
+their own computer without HTTPS. <code>connect-src</code> still allows any <code>https://</code>
+address, so a local service with an HTTPS certificate stays reachable.</p>
 </div>
 <h3 id="container-policy-enforcement">Container policy enforcement<a class="headerlink" href="#container-policy-enforcement" title="Permanent link">&para;</a></h3>
 <p>The container uses the final deployment policy, after environment overrides,
