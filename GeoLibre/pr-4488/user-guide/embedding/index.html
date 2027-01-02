@@ -4939,6 +4939,7 @@ page can hold the controls instead, and the same layers recompute.</p>
 <p><code>getAppParameters</code> returns each parameter's <code>id</code>, <code>label</code>, <code>type</code>, <code>value</code>, and
 <code>defaultValue</code>, plus what its control needs: <code>min</code>, <code>max</code>, <code>step</code>, and <code>unit</code> for
 a number, <code>options</code> for a select list, <code>minDate</code> and <code>maxDate</code> for a date range.
+The two dates are hints for your date picker, and a value outside them is accepted.
 The array is empty when the project declares none, so call it after
 <code>projectLoaded</code> if you switch projects.</p>
 <p><code>setAppParameter</code> takes the <code>value</code> its type holds:</p>
@@ -4964,7 +4965,7 @@ The array is empty when the project declares none, so call it after
 </tr>
 <tr>
 <td><code>date-range</code></td>
-<td>A <code>[start, end]</code> pair of ISO 8601 dates.</td>
+<td>A <code>[start, end]</code> pair of ISO 8601 dates, earlier one first.</td>
 </tr>
 <tr>
 <td><code>aoi</code></td>
