@@ -1,0 +1,1 @@
+var r=null,e=new Set;function o(){for(const n of[...e])n()}function l(n){r=n,o()}function t(){r!==null&&(r=null,o())}function i(){return r}function a(n){return e.add(n),()=>{e.delete(n)}}export{a as i,i as n,l as r,t};
